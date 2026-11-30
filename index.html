@@ -581,6 +581,7 @@ $("adm").onclick=adminGate;
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
 if(TEST_MODE){$("rst").style.display="";$("rst").onclick=()=>{S={a:[]};saveRun();dp=tg=0;P=[];showStage();ask()}}
 requestAnimationFrame(tick);
+if(!window.claude)$("adm").style.display="none";
 (async()=>{
   try{if(window.claude&&claude.use)DB=await claude.use("db")}catch(e){DB=null}
   if(DB){try{const s=await DB.collection("days").get();s.docs.forEach(d=>{const v=d.data();if(v&&v.qs)DBDAYS[d.id]=v.qs});const keep=CUR?null:PLAY;loadDay(keep);startLabel()}catch(e){}}
