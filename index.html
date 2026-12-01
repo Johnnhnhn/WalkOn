@@ -47,8 +47,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .tbar{height:8px;border-radius:4px;background:var(--chip);margin:8px 0 10px;overflow:hidden}
 .tbar i{display:block;height:100%;width:100%;background:#2e9e5b;transition:width .1s linear}
 .tbar i.low{background:#d4331f}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tabs button{flex:1;font:8px "Press Start 2P",ui-monospace,monospace;padding:9px 4px;border-radius:6px;border:2px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{flex:1 1 auto;font:8px "Press Start 2P",ui-monospace,monospace;padding:9px 4px;border-radius:6px;border:2px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
 .tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .fl{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin-left:6px}
 .fl b{font:10px "Press Start 2P",ui-monospace,monospace;color:#ff8a1f}
@@ -404,14 +404,14 @@ function possHTML(i){
 function done(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();
   if(CUR&&S.a.length>=QS.length)finishToday();
-  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':'<button data-t="a">PAST GAMES</button>'}</div><div id="tc"></div>`;
+  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button></div><div id="tc"></div>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   showTab("r");
 }
 function showTab(t){
   if(!$("tc"))return;TAB=t;clearInterval(cdT);
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  ({r:resTab,l:lbTab,p:profTab,a:archiveTab})[t]();
+  ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab})[t]();
 }
 function resTab(){
   const s=score(),st=STOPS.filter(x=>x.p<=s).pop(),perfect=s===QS.length*100;
@@ -469,6 +469,15 @@ function profTab(msg){
   });
 }
 
+function skinsTab(msg){
+  const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
+    return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
+  $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    if(!PROF.name){$("pm").textContent="Save a display name first.";return}
+    PROF.skin=b.dataset.s;saveProf();skinsTab("Skin equipped.");
+  });
+}
 /* ===================== admin (password protected) ===================== */
 function showStage(){if($("start"))$("start").remove();document.body.classList.remove("pre")}
 function adminGate(){
