@@ -70,5 +70,77 @@
       "heisman": "Chan Gailey",
       "counts": {}
     }
+  ],
+  "2026-12-01": [
+    {
+      "q":"Name a School in the MAC, SWAC, or Sun Belt.",
+      "kind": "team"
+      "common":"Akron, Miami (OH), Kent State, Ball State, Ohio, Toledo, Appalachian State|App State|App St, James Madison, Lousiana, Troy, Coastal Carolina,"
+      "fcs": "Western Michigan, South Alabama, Eastern Michigan, Bowling Green, Southern Mississippi|Southern Miss, Lousiana-Monroe|ULM, Lousiana Tech, Marshall, Georgia Southern"
+      "mid": "Jackson State, Alabama State, Alabama A&M, Buffalo, Central Michigan, Old Dominion|ODU, Arkansas State, Georgia State, Massachusetts|Umass, Alcorn State"
+      "p4": "Bethune-Cookman, Florida A&M, Mississippi Valley State, Arkansas-Pine Bluff, Grambling State, Prairie View A&M, Texas Southern"
+      "heisman": "Southern, Sacramento State"
+      "counts":{}
+    },
+    {
+       "q":"Name a BIG 10 Coach.",
+      "kind": "team"
+      "common":"Curt Cignetti, Kyle Whittingham, Matt Rhule, Bob Chesney, Ryan Day"
+      "fcs": "Jess Fisch, Luke Fickell, Kirk Ferentz, Dan Lanning, Lincoln Riley"
+      "mid": "David Braun, Bret Bielema, P.J Fleck"
+      "p4": "Pat Fitzgerald, Mike Locksley, Matt Campbell, Greg Schiano"
+      "heisman": "Barry Odom"
+      "counts":{}
+    },
+     {
+       "q":"Name a FBS team that has a bird as a mascot.",
+      "kind": "team"
+      "common":"Iowa, Oregon, Kansas, South Carolina"
+      "fcs": "Louisville, Boston College, Florida Atlantic, UTSA, Air Force"
+      "mid": "Southern Mississippi|Southern Miss, Temple, Georgia Southern, Ball State,"
+      "p4": "Miami (OH), Delaware, Coastal Carolina, Jacksonville State, Eastern Michigan, Rice"
+      "heisman": "Kennesaw State"
+      "counts":{}
+     },
+    {
+    "q":"Name a BCS National Champion.",
+      "kind": "team"
+      "common":"Alabama, Southern California|USC,"
+      "fcs": "Texas, LSU, Florida State, Florida"
+      "mid": "Auburn, Miami"
+      "p4": "Oklahoma, Ohio State"
+      "heisman": "Tennessee"
+      "counts":{}
+     },
+    {
+    "q":"Name a starting BIG 12 Quarterback.",
+      "kind": "team"
+      "common":"DJ Lagway, Bear Bachmeier, Will Hammond"
+      "fcs": "Conner Weigman, Jaylen Raynor, Drew Mestemaker, Devon Dampier"
+      "mid": "Michael Hawkins, Julian Lewis, Cutter Boley, Noah Fifita, Cole Ballard"
+      "p4": "Alonza Barnett III|Alonza Barnett, Avery Johnson, Isaiah Marshall, JC French"
+      "heisman": "Blake Barnett"
+      "counts":{}
+     },
+    {
+    "q":"Name a Current FBS team that has Claimed a National Title (That title being FBS or FCS).",
+      "kind": "team"
+      "common":"Alabama, Michigan, Notre Dame, USC, Auburn, Ohio State"
+      "fcs": "Oklahoma, UCF, Washington, Florida, Clemson, Michigan State, Tennessee, Florida State, Miami (FL)|Miami, LSU, Texas, Nebraska, California, Georgia, Georgia Tech,"
+      "mid": "Pittsburg|Pitt, Illinois, Iowa, Penn State, Ole Miss, Texas A&M, SMU"
+      "p4": "Army, San Diego State, Troy, Appalachian State, TCU, Texas State, Marshall, Lousiana Tech, Southern Mississippi|Southern Miss, Stanford, Ul Monroe, Maryland, Missouri, Navy, Army, Arkansas, Arkansas State, Boise State, Boston College, BYU, Central Michigan, Colorado, Indiana, Kentucky, Northern Illinois, Ohio, Oklahoma State, Rutgers, UCLA, Umass|Massachusettes, Western Kentucky"
+      "heisman": "Bowling Green"
+      "counts":{}
+    },
+    {
+    "q":"Name a National Championship Winning Coach (2010-2025).",
+      "kind": "team"
+      "common":"Kirby Smart, Nick Saban, Curt Cignetti"
+      "fcs": "Urban Meyer, Ryan Day"
+      "mid": "Jim Harbaugh, Dabo Swinney"
+      "p4": "Jimbo Fisher, Ed Orgeron"
+      "heisman": "Gene Chizik"
+      "counts":{}
+    },
   ]
 }
