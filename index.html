@@ -87,6 +87,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/^the/,"");
+const FILL=["conf","conference","football","league","association","university","the"];
+const normStrip=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w&&!FILL.includes(w)).join("");
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY=dkey(new Date()),YK=dkey(new Date(Date.now()-864e5));
 const TIME=25,TEST_MODE=true,ADMIN_PW="WiscAu33$";
@@ -116,52 +118,8 @@ const STOPS=[
 {p:700,n:"Hancock Whitney Stadium",a:"#00205b",b:"#bf0d3e",w:184,h:68,c:0,arch:1}];
 const SKY=[["#3f9ae6","#c8ebff"],["#3689dc","#b3dcff"],["#5a9ad4","#ffdcae"],["#8aa3b8","#e8dccb"],["#e8605a","#ffc470"],["#4b2f86","#f58a4f"],["#050b1e","#1b2f63"]];
 
-/* ===================== answer data (2026-11-30) ===================== */
-const DAYS={
-"2026-11-30":[
-{q:"Name a school in the SEC.",kind:"team",
- common:"Alabama|Bama, Georgia|UGA, Texas|Longhorns, Florida|Gators, LSU, Tennessee|Vols, Auburn",
- fcs:"Oklahoma|OU, Ole Miss|Mississippi, Arkansas|Razorbacks, Texas A&M|A&M, South Carolina|Gamecocks",
- mid:"Missouri|Mizzou",
- p4:"Kentucky|UK, Mississippi State|Miss State",
- heisman:"Vanderbilt|Vandy",counts:{}},
-{q:"Name a Heisman Trophy winner from 2000 to 2024.",kind:"player",
- common:"Tim Tebow, Joe Burrow, Johnny Manziel|Johnny Football, Caleb Williams, Travis Hunter, Lamar Jackson, Cam Newton, Reggie Bush",
- fcs:"Baker Mayfield, Kyler Murray, Bryce Young, Jayden Daniels, Derrick Henry, Marcus Mariota",
- mid:"Jameis Winston, DeVonta Smith, Robert Griffin III|RG3|RGIII, Sam Bradford, Mark Ingram, Matt Leinart",
- p4:"Troy Smith, Carson Palmer, Jason White, Chris Weinke",
- heisman:"Eric Crouch",counts:{}},
-{q:"Name a famous college football rivalry game.",kind:"rivalry",
- common:"Iron Bowl, The Game|Ohio State-Michigan, Red River Rivalry|Red River Showdown|Red River Shootout, Army-Navy Game|Army-Navy, Florida-Georgia Game|Florida-Georgia, Egg Bowl",
- fcs:"Bedlam|Bedlam Series, Apple Cup, Civil War|Oregon-Oregon State, Big Game|Cal-Stanford, Backyard Brawl|Pitt-West Virginia",
- mid:"Border War|Kansas-Missouri, Little Brown Jug|Michigan-Minnesota, Floyd of Rosedale|Iowa-Minnesota, Paul Bunyan Axe|Paul Bunyan’s Axe, Old Oaken Bucket|Indiana-Purdue, Cy-Hawk Trophy|Cy-Hawk, Sunflower Showdown|Sunflower, Rocky Mountain Showdown, Bayou Classic",
- p4:"Palmetto Bowl, Holy War, Territorial Cup, Battle for the Golden Boot|Golden Boot, Clean Old-Fashioned Hate",
- heisman:"Commonwealth Cup",counts:{}},
-{q:"Name a college football conference (FBS or FCS).",kind:"conf",
- common:"SEC|Southeastern Conference, Big Ten|B1G, ACC|Atlantic Coast Conference, Big 12",
- fcs:"American|AAC|American Athletic Conference, Ivy League|Ivy, Mountain West|MWC, Big Sky",
- mid:"Sun Belt, MAC|Mid-American Conference, Conference USA|CUSA|C-USA, Coastal Athletic Association|CAA, Missouri Valley Football Conference|MVFC, Southland Conference|Southland, Southwestern Athletic Conference|SWAC, Mid-Eastern Athletic Conference|MEAC, Ohio Valley Conference|OVC, Big South Conference|Big South, Southern Conference|SoCon, Northeast Conference|NEC, Patriot League",
- p4:"Pac-12|Pac 12",
- heisman:"Pioneer Football League|Pioneer League|Pioneer",counts:{}},
-{q:"Name a college football team nicknamed the Tigers.",kind:"team",
- common:"Auburn, LSU, Clemson",
- fcs:"Princeton, Jackson State, Grambling State|Grambling",
- mid:"Memphis, Towson, Tennessee State",
- p4:"Missouri|Mizzou",
- heisman:"Texas Southern",counts:{}},
-{q:"Name a quarterback who has started for Auburn.",kind:"player",
- common:"Byrum Brown, Cam Newton, Bo Nix, Jason Campbell",
- fcs:"Jackson Arnold, Nick Marshall, Jarrett Stidham, Pat Sullivan, Payton Thorne, Robby Ashford",
- mid:"Stan White, Ben Leard, Dameyune Craig, Brandon Cox, Kodi Burns, Barrett Trotter, Clint Moseley, Jeremy Johnson, Joey Gatewood, Ashton Daniels, Deuce Knight",
- p4:"Patrick Nix",
- heisman:"Chris Todd",counts:{}},
-{q:"Name a team that has won the Rose Bowl Game.",kind:"team",
- common:"USC|Southern Cal|Southern California, Michigan, Ohio State|OSU, Alabama|Bama",
- fcs:"Washington|UW, Stanford, Wisconsin, Penn State, UCLA",
- mid:"Georgia, Illinois, Michigan State, Oregon, Northwestern, Arizona State",
- p4:"Georgia Tech, Washington State",
- heisman:"Columbia",counts:{}}
-]};
+/* ===================== answer data: loaded from questions.json (no built-in days) ===================== */
+const DAYS={};
 
 /* ===================== rivalry pairs (for "Alabama vs Auburn" style answers) ===================== */
 const RIV={"Iron Bowl":["Alabama","Auburn"],"The Game":["Ohio State","Michigan"],"Red River Rivalry":["Texas","Oklahoma"],"Egg Bowl":["Ole Miss","Mississippi State"],"Civil War":["Oregon","Oregon State"],"Apple Cup":["Washington","Washington State"],"Backyard Brawl":["Pitt","West Virginia"],"Bedlam":["Oklahoma","Oklahoma State"],"Palmetto Bowl":["Clemson","South Carolina"],"Holy War":["Utah","BYU"],"Big Game":["Cal","Stanford"],"Territorial Cup":["Arizona","Arizona State"],"Border War":["Kansas","Missouri"],"Battle for the Golden Boot":["Arkansas","LSU"],"Clean Old-Fashioned Hate":["Georgia","Georgia Tech"],"Commonwealth Cup":["Virginia","Virginia Tech"],"Old Oaken Bucket":["Indiana","Purdue"],"Paul Bunyan Axe":["Wisconsin","Minnesota"],"Floyd of Rosedale":["Iowa","Minnesota"],"Little Brown Jug":["Michigan","Minnesota"],"Army-Navy Game":["Army","Navy"],"Florida-Georgia Game":["Florida","Georgia"],"Cy-Hawk Trophy":["Iowa","Iowa State"],"Sunflower Showdown":["Kansas","Kansas State"],"Rocky Mountain Showdown":["Colorado","Colorado State"],"Bayou Classic":["Grambling State","Southern"]};
@@ -191,11 +149,11 @@ function fuzzyName(pool,raw){
   return c.length===1?c[0]:null;
 }
 function match(pool,raw){
-  const t=norm(raw);if(!t)return{};
+  const ts=[...new Set([norm(raw),normStrip(raw)])].filter(Boolean);if(!ts.length)return{};
   const rv=rival(pool,raw);if(rv)return{x:rv,fixed:true};
   let bd=99,c=[];
   for(const x of pool){let m=99;
-    for(const k of x.keys){const lim=k.length<4?0:k.length<6?1:k.length<9?2:k.length<12?3:4,d=lev(t,k);if(d<=lim&&d<m)m=d}
+    for(const t of ts)for(const k of x.keys){const lim=k.length<4?0:k.length<6?1:k.length<9?2:k.length<12?3:4,d=lev(t,k);if(d<=lim&&d<m)m=d}
     if(m<bd){bd=m;c=[x]}else if(m===bd&&m<99)c.push(x)}
   if(!c.length){const f=fuzzyName(pool,raw);return f?{x:f,fixed:true}:{}}
   if(c.length>1)return{amb:c.map(x=>x.name)};
@@ -205,8 +163,8 @@ function build(q){
   const L=[];
   KEYS.forEach((k,ti)=>(q[k]||"").split(",").map(s=>s.trim()).filter(Boolean).forEach(s=>{
     const a=s.split("|"),name=a[0];
-    if(q.kind==="player"){const w=name.split(" ");if(w.length>1)a.push(w[w.length-1])}
-    L.push({name,keys:a.map(norm),ti,c:(q.counts||{})[name]||0});
+    if(q.kind==="player"){const w=name.split(" ");if(w.length>1){a.push(w[w.length-1]);a.push(w[0])}}
+    L.push({name,keys:[...new Set([...a.map(norm),...a.map(normStrip)])],ti,c:(q.counts||{})[name]||0});
   }));
   if(L.reduce((s,x)=>s+x.c,0)>100){
     const s=[...L].sort((a,b)=>b.c-a.c||a.ti-b.ti),n=s.length;
@@ -236,7 +194,7 @@ function loadDay(key){
   CUR=!key;
   const k=key&&M[key]?key:Object.keys(M).sort().filter(x=>x<=TODAY).pop();
   PLAY=CUR?TODAY:key;
-  QS=M[k].map(q=>({q:q.q,pool:build(q)}));
+  QS=k?M[k].map(q=>({q:q.q,pool:build(q)})):[];
   SK="wo:run:"+PLAY;S=lsGet(SK,{a:[]});if(!S.a)S.a=[];
   dp=tg=score();P=[];
 }
@@ -573,9 +531,10 @@ function checkQs(qs){
 /* ===================== boot ===================== */
 loadDay(null);
 $("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
-const startLabel=()=>{$("sbtn").textContent=S.a.length>=QS.length?"VIEW RESULTS":S.a.length?"CONTINUE":"START"};
+const startLabel=()=>{$("sbtn").textContent=!QS.length?"NO QUESTIONS":S.a.length>=QS.length?"VIEW RESULTS":S.a.length?"CONTINUE":"START"};
+const noQ=()=>{showStage();$("stage").innerHTML=`<div class="q">Today’s questions didn’t load.</div><div class="msg">Make sure questions.json is in the same folder as index.html, then refresh the page.</div>`};
 startLabel();
-$("sbtn").onclick=()=>{snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
+$("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("adm").onclick=adminGate;
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
