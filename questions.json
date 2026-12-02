@@ -205,7 +205,7 @@
       "counts": {}
     },
     {
-      "q": "Name a Player whose played over 7 years of College Football.",
+      "q": "Name a Player whose rushed for over 2000 yards in a season.",
       "kind": "team",
       "common": "Barry Sanders|B Sanders, Ashton Jeanty|A Jeanty, Derrick Henry|D Henry, Marcus Allen|M Allen, Ricky Williams|R Williams, LaDainian Tomlinson|LT|L Tomlinson, Christian McCaffrey|CMC|C McCaffrey, Jonathan Taylor|JT|J Taylor",
       "fcs": "Melvin Gordon|M Gordon, Mike Rozier|M Rozier, Troy Davis|T Davis, Larry Johnson|L Johnson, Rashaan Salaam|R Salaam, J.K. Dobbins|JK Dobbins, Ray Rice|R Rice",
