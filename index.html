@@ -74,6 +74,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <div class="desc">The rarest answers get more points!</div>
   <button class="sb" id="sbtn">START</button>
   <button class="sb2" id="arc">ARCHIVE</button>
+  <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
 </div>
 <main>
@@ -383,6 +384,25 @@ function reveal(e,lastQ){
 const eff=p=>p&&(p.last===TODAY||p.last===YK)?p.streak:0;
 const FL=["...R....","..RR..R.","..RRR.RR",".RRORRRR",".RROORRR",".ROOYORR",".ROYYYOR",".ROYYYOR","..ROYOR.","...RRR.."],FC={R:"#e8341c",O:"#ff8a1f",Y:"#ffd23f"};
 const flame=n=>n>0?`<span class="fl"><svg viewBox="0 0 8 10" width="16" height="20" shape-rendering="crispEdges">${FL.map((r,y)=>[...r].map((c,x)=>c==="."?"":`<rect x="${x}" y="${y}" width="1" height="1" fill="${FC[c]}"/>`).join("")).join("")}</svg><b>${n}</b></span>`:"";
+/* ===================== shared play counters (Supabase) ===================== */
+const SB_URL="https://qmkalkfdoaxevotrwsef.supabase.co",SB_KEY="sb_publishable_rofzLB1x-fmYr90wYcMdLw_xhV1XUgi";
+const sbOn=()=>SB_URL.startsWith("https://");
+const sbHeaders={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+async function sbGet(path){const r=await fetch(SB_URL+"/rest/v1/"+path,{headers:sbHeaders});return r.ok?r.json():null}
+async function sbCount(){
+  if(!sbOn())return;
+  try{const [a,b]=await Promise.all([sbGet("plays?day=eq."+TODAY+"&select=count"),sbGet("totals?id=eq.1&select=count")]);
+    const today=a&&a[0]?a[0].count:0,total=b&&b[0]?b[0].count:0;
+    if($("counts"))$("counts").textContent="Plays today: "+today+" · Total plays: "+total;
+  }catch(e){}
+}
+async function sbBump(){
+  if(!sbOn())return;
+  const k="wo:counted:"+TODAY;
+  if(lsGet(k,null))return;
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/bump_play",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY})});
+    if(r.ok){lsSet(k,1);sbCount()}}catch(e){}
+}
 function finishToday(){
   if(!CUR)return;
   if(PROF.last!==TODAY){
@@ -390,6 +410,7 @@ function finishToday(){
     PROF.best=Math.max(PROF.best||0,PROF.streak);PROF.played=(PROF.played||0)+1;PROF.last=TODAY;saveProf();
   }
   pushLB();
+  sbBump();
 }
 async function pushLB(){
   if(!DB||!PROF.name)return false;
@@ -422,9 +443,11 @@ function resTab(){
   ${CUR?"":'<div class="sub">Past game: no leaderboard and no streak change.</div>'}
   <div class="sub">Tap a question to see every possible answer and its grade.</div>
   ${S.a.map((x,i)=>`<div class="li qr"><div>${i+1}. ${esc(x.n)}<small>${esc(QS[i].q)}</small></div><div><span class="tier t${Math.max(0,x.ti)}" style="font-size:9px">${tp(x).n.toUpperCase()}</span><br>+${tp(x).p}</div></div><div class="pa" hidden>${possHTML(i)}</div>`).join("")}
+  <div class="sub" id="counts" style="margin-top:10px"></div>
   <pre>${esc(share)}</pre><div class="row"><button class="go" id="cp">COPY RESULT</button></div><div class="msg" id="m"></div><div class="sub" id="cd"></div>`;
   document.querySelectorAll(".qr").forEach(el=>el.onclick=()=>{el.nextElementSibling.hidden=!el.nextElementSibling.hidden});
   $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("m").textContent="Copied!"}catch(e){$("m").textContent="Select the text above to copy."}};
+  sbCount();
   if(CUR){const cd=()=>{if(!$("cd"))return clearInterval(cdT);const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),d=t-n,p=v=>String(v).padStart(2,"0");
     $("cd").textContent="Next game in "+p(Math.floor(d/36e5))+":"+p(Math.floor(d/6e4)%60)+":"+p(Math.floor(d/1e3)%60)};
     cd();cdT=setInterval(cd,1000)}
@@ -550,6 +573,7 @@ $("adm").onclick=adminGate;
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
 if(TEST_MODE){$("rst").style.display="";$("rst").onclick=()=>{const pw=prompt("Enter the admin password to reset this run:");if(pw===null||pw!==ADMIN_PW){if(pw!==null)alert("Wrong password.");return}S={a:[]};saveRun();dp=tg=0;P=[];showStage();ask()}}
 requestAnimationFrame(tick);
+sbCount();
 if(!window.claude)$("adm").style.display="none";
 (async()=>{
   try{if(window.claude&&claude.use)DB=await claude.use("db")}catch(e){DB=null}
