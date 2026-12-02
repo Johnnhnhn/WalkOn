@@ -142,5 +142,77 @@
       "heisman": "Gene Chizik",
       "counts": {}
     }
+  ],
+     "2026-12-02": [
+    {
+      "q": "Name a team that has made the College Football Playoffs.",
+      "kind": "team",
+      "common": "Alabama, Ohio State, Georgia, Michigan, Notre Dame, Texas, Clemson",
+      "fcs": "Oklahoma, James Madison, Indiana, Boise State, Oregon, Miami, LSU",
+      "mid": "TCU|Texas Christian, Penn State, Ole Miss, Texas Tech, Washington, SMU| Southern Methodist",
+      "p4": "Arizona State|ASU, Florida State, Cincinnati, Tennessee, Texas A&M|TAMU, Tulane",
+      "heisman": "Michigan State",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team Whose Mascot is a Dog.",
+      "kind": "team",
+      "common": "Georgia, Mississippi State|Miss St",
+      "fcs": "NC State|North Carolina State, Uconn, Washington",
+      "mid": "Nevada, Fresno State",
+      "p4": "Louisiana Tech|LA Tech, Northern Illinois",
+      "heisman": "Tennessee, Texas A&M",
+      "counts": {}
+    },
+    {
+      "q": "Name a First Year At a New School FBS Coach (2026).",
+      "kind": "team",
+      "common": "Morgan Scalley, Will Stein, Pete Golding, Tavita Pritchard, Will Hall, Brian Hartline, JaMarcus Shephard, Collin Klein, Lane Kiffin, James Franklin",
+      "fcs": "Bob Chesney, Alex Golesh, Jon Sumrall, Jimmy Rogers, Eric Morris, Mike Jacobs, Kirby Moore",
+      "mid": "Billy Napier, Charles Huff, Jason Candle, Ryan Silverfield",
+      "p4": "Kyle Whittingham, Matt Campbell, Pat Fitzgerald, Jim Mora, Neal Brown",
+      "heisman": "Tosh Lupoi",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS school with a football team before 1910.",
+      "kind": "team",
+      "common": "Michigan, Navy, Kentucky, Indiana, Army, Alabama, Georgia, Georgia Tech, Auburn, LSU",
+      "fcs": "Michigan State, Maryland, Duke, Iowa, Illinois, Kansas, Colorado, Florida, Tulane, Arizona",
+      "mid": "Baylor, Colorado State, Iowa State, Arizona State, Kansas State, Arkansas, UConn, Western Michigan",
+      "p4": "Eastern Michigan, Akron, Delaware, Louisiana Tech, Jacksonville State, Troy",
+      "heisman": "Hawaiʻi|Hawaii",
+      "counts": {}
+    },
+    {
+      "q": "Name a American, C-USA, or Patroit League Team.",
+      "kind": "team",
+      "common": "Memphis, Tulane, Navy, Army, South Florida, East Carolina, UTSA, Liberty, Western Kentucky, North Texas",
+      "fcs": "UAB, Tulsa, Temple, Rice, Florida Atlantic, Charlotte, Jacksonville State, Middle Tennessee, New Mexico State, Sam Houston, FIU",
+      "mid": "Delaware, Kennesaw State, Missouri State, Lehigh, Lafayette, Holy Cross, Colgate, Fordham",
+      "p4": "Bucknell, Georgetown, Richmond, Villanova",
+      "heisman": "William & Mary|William and Mary",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team in Michigan, Ohio, Wisconsin, Minnesota, or Iowa.",
+      "kind": "team",
+      "common": "Ohio State|OSU, Michigan|UMich|Mich, Wisconsin|Wisc|UW, Iowa, Michigan State|Mich State|Mich St|Michigan St|MSU, Minnesota|Minn",
+      "fcs": "Iowa State|Iowa St|ISU, Cincinnati|Cincy|UC, Toledo, Ohio|Ohio U",
+      "mid": "Western Michigan|Western Mich|W Michigan|W Mich|WMU, Central Michigan|Central Mich|C Michigan|C Mich|CMU, Miami (OH)|Miami Ohio|Miami OH, Bowling Green|BGSU",
+      "p4": "Eastern Michigan|Eastern Mich|E Michigan|E Mich|EMU, Akron",
+      "heisman": "Kent State|Kent St|KSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a Player whose played over 7 years of College Football.",
+      "kind": "team",
+      "common": "Barry Sanders|B Sanders, Ashton Jeanty|A Jeanty, Derrick Henry|D Henry, Marcus Allen|M Allen, Ricky Williams|R Williams, LaDainian Tomlinson|LT|L Tomlinson, Christian McCaffrey|CMC|C McCaffrey, Jonathan Taylor|JT|J Taylor",
+      "fcs": "Melvin Gordon|M Gordon, Mike Rozier|M Rozier, Troy Davis|T Davis, Larry Johnson|L Johnson, Rashaan Salaam|R Salaam, J.K. Dobbins|JK Dobbins, Ray Rice|R Rice",
+      "mid": "Rashaad Penny|R Penny, Donnel Pumphrey|D Pumphrey, Matt Forte|M Forte, Bryce Love|B Love, Chuba Hubbard|C Hubbard, Tevin Coleman|T Coleman, D'Onta Foreman|D Foreman",
+      "p4": "Kevin Smith|K Smith, Andre Williams|A Williams, Byron Hanspard|B Hanspard, Donald Brown|D Brown, J.J. Arrington|JJ Arrington",
+      "heisman": "Malcolm Perry|M Perry",
+      "counts": {}
+    }
   ]
 }
