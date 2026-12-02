@@ -153,7 +153,7 @@ function match(pool,raw){
   const rv=rival(pool,raw);if(rv)return{x:rv,fixed:true};
   let bd=99,c=[];
   for(const x of pool){let m=99;
-    for(const t of ts)for(const k of x.keys){const lim=k.length<4?0:k.length<6?1:k.length<9?2:k.length<12?3:4,d=lev(t,k);if(d<=lim&&d<m)m=d}
+    for(const t of ts)for(const k of x.keys){const lim=k.length<4?0:k.length<6?2:4,d=lev(t,k);if(d<=lim&&d<m)m=d}
     if(m<bd){bd=m;c=[x]}else if(m===bd&&m<99)c.push(x)}
   if(!c.length){const f=fuzzyName(pool,raw);return f?{x:f,fixed:true}:{}}
   if(c.length>1)return{amb:c.map(x=>x.name)};
@@ -163,7 +163,8 @@ function build(q){
   const L=[];
   KEYS.forEach((k,ti)=>(q[k]||"").split(",").map(s=>s.trim()).filter(Boolean).forEach(s=>{
     const a=s.split("|"),name=a[0];
-    if(q.kind==="player"){const w=name.split(" ");if(w.length>1){a.push(w[w.length-1]);a.push(w[0])}}
+    const person=q.kind==="player"||/coach/i.test(q.q);
+    if(person){const w=name.split(" ");if(w.length>1){a.push(w[w.length-1]);if(q.kind==="player")a.push(w[0])}}
     L.push({name,keys:[...new Set([...a.map(norm),...a.map(normStrip)])],ti,c:(q.counts||{})[name]||0});
   }));
   if(L.reduce((s,x)=>s+x.c,0)>100){
