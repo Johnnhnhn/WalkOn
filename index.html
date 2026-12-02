@@ -548,7 +548,7 @@ $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("adm").onclick=adminGate;
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
-if(TEST_MODE){$("rst").style.display="";$("rst").onclick=()=>{S={a:[]};saveRun();dp=tg=0;P=[];showStage();ask()}}
+if(TEST_MODE){$("rst").style.display="";$("rst").onclick=()=>{const pw=prompt("Enter the admin password to reset this run:");if(pw===null||pw!==ADMIN_PW){if(pw!==null)alert("Wrong password.");return}S={a:[]};saveRun();dp=tg=0;P=[];showStage();ask()}}
 requestAnimationFrame(tick);
 if(!window.claude)$("adm").style.display="none";
 (async()=>{
