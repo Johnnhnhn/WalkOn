@@ -413,9 +413,8 @@ function finishToday(){
   sbBump();
 }
 async function pushLB(){
-  if(!DB||!PROF.name)return false;
-  const sc=CUR?score():0;
-  try{await DB.collection("lb").doc(DEV).set({name:PROF.name,score:sc,streak:PROF.streak,best:PROF.best,last:TODAY,skin:PROF.skin});return true}
+  if(!sbOn()||!PROF.name||!CUR)return false;
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_score",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,dv:DEV,n:PROF.name,s:score(),st:PROF.streak||0})});return r.ok}
   catch(e){return false}
 }
 
@@ -462,14 +461,14 @@ function archiveTab(){
   document.querySelectorAll(".arc").forEach(el=>el.onclick=()=>{loadDay(el.dataset.k);if(S.a.length>=QS.length)done();else ask()});
 }
 async function lbTab(){
-  $("tc").innerHTML=`<div class="sub">TODAY’S LEADERBOARD</div><div class="msg" id="lbm">Loading…</div><div id="lbl"></div>`;
-  if(!DB){$("lbm").textContent="The shared leaderboard isn’t reachable on this device right now. Your streak and skins still save here.";return}
+  $("tc").innerHTML=`<div class="sub">TODAY’S TOP 100</div><div class="msg" id="lbm">Loading…</div><div id="lbl"></div>`;
+  if(!sbOn()){$("lbm").textContent="The leaderboard isn’t connected yet.";return}
   try{
-    const q=await Promise.race([DB.collection("lb").where("last","==",TODAY).get(),new Promise((_,j)=>setTimeout(()=>j(0),10000))]);
+    const rows=await sbGet("lb_daily?day=eq."+TODAY+"&select=name,score,streak&order=score.desc&limit=100");
     if(TAB!=="l")return;
-    const rows=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.score-a.score).slice(0,50);
+    if(!rows){$("lbm").textContent="Couldn’t load the leaderboard. Try again in a moment.";return}
     $("lbm").textContent=rows.length?"":"No scores yet today. Pick a display name in Profile to be first!";
-    $("lbl").innerHTML=rows.map((r,i)=>`<div class="li ${r.id===DEV?"me":""}"><div>${i+1}. ${esc(r.name||"Player")}${flame(eff(r))}</div><div><b>${r.score}</b></div></div>`).join("");
+    $("lbl").innerHTML=rows.map((r,i)=>`<div class="li"><div>${i+1}. ${esc(r.name)}${flame(r.streak)}</div><div><b>${r.score}</b></div></div>`).join("");
   }catch(e){$("lbm").textContent="Couldn’t load the leaderboard. Try again in a moment."}
 }
 function profTab(msg){
