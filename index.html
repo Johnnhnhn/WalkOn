@@ -384,7 +384,7 @@ function ask(){
 function submit(i,to){
   const raw=$("in")?$("in").value:"",r=match(QS[i].pool,raw);
   if(!to){
-    if(r.amb){snd(150,.15,"sawtooth",.03);$("m").textContent="Be more specific: "+r.amb.join(" or ");return}
+    if(r.amb){snd(150,.15,"sawtooth",.03);$("m").textContent="Not in today’s answer pool. Try another.";return}
     if(!r.x){if(raw.trim()){snd(150,.15,"sawtooth",.03);$("m").textContent="Not in today’s answer pool. Try another."}return}
     if(r.fixed){$("in").value=r.x.name;$("m").textContent="Autocorrected. Press enter again to lock it in.";return}
   }
