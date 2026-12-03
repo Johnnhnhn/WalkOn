@@ -592,7 +592,8 @@ function checkQs(qs){
 loadDay(null);
 $("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
 const startLabel=()=>{$("sbtn").textContent=!QS.length?"NO QUESTIONS":S.a.length>=QS.length?"VIEW RESULTS":S.a.length?"CONTINUE":"START"};
-const noQ=()=>{showStage();$("stage").innerHTML=`<div class="q">Today’s questions didn’t load.</div><div class="msg">Make sure questions.json is in the same folder as index.html, then refresh the page.</div>`};
+let QERR="";
+const noQ=()=>{showStage();$("stage").innerHTML=`<div class="q">Today’s questions didn’t load.</div><div class="msg">Make sure questions.json is in the same folder as index.html, then refresh the page.</div><div class="sub" style="margin-top:8px">Details: ${esc(QERR||"no error reported")}</div>`};
 startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
@@ -614,7 +615,7 @@ if(!window.claude)$("adm").style.display="none";
 (async()=>{
   try{if(window.claude&&claude.use)DB=await claude.use("db")}catch(e){DB=null}
   if(DB){try{const s=await DB.collection("days").get();s.docs.forEach(d=>{const v=d.data();if(v&&v.qs)DBDAYS[d.id]=v.qs});const keep=CUR?null:PLAY;loadDay(keep);startLabel()}catch(e){}}
-  try{const r=await fetch("questions.json",{cache:"no-store"});if(r.ok){const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}}catch(e){}
+  try{const r=await fetch("questions.json",{cache:"no-store"});if(!r.ok)throw new Error("file returned HTTP "+r.status);const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}catch(e){QERR=String(e.message||e);startLabel()}
 })();
 </script>
 </body>
