@@ -64,6 +64,14 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .sb:active{transform:translateY(4px);box-shadow:0 2px 0 #0c2340}
 .sb2{font:11px "Press Start 2P",ui-monospace,monospace;padding:12px 18px;border:3px solid #0c2340;border-radius:8px;background:#1f5fbf;color:#fff;cursor:pointer;box-shadow:0 4px 0 #0c2340}
 @keyframes bl{50%{background:#ffb04d}}
+.pop{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.pop[hidden]{display:none}
+.pbox{background:var(--glass);border:2px solid var(--line);border-radius:12px;padding:18px;max-width:420px;width:100%}
+#cel{position:fixed;left:0;right:0;top:28%;z-index:30;text-align:center;pointer-events:none}
+#cel[hidden]{display:none}
+.cel-t{font:clamp(14px,4vw,22px) "Press Start 2P",ui-monospace,monospace;color:#ffd34d;text-shadow:3px 3px 0 #0c2340;animation:pulse .6s steps(2) infinite}
+.cel-s{font:10px "Press Start 2P",ui-monospace,monospace;color:#fff;margin-top:10px;text-shadow:2px 2px 0 #0c2340}
+@keyframes pulse{50%{transform:scale(1.08)}}
 </style>
 </head>
 <body class="pre">
@@ -83,6 +91,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 <section class="card" id="stage"></section>
 </main>
 <button class="adm" id="adm" aria-label="Admin">admin</button>
+<div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button><button class="go" id="pnskip" style="background:#7b818c">SKIP</button></div><div class="msg" id="pnm"></div></div></div>
+<div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
 /* ===================== constants ===================== */
 const $=id=>document.getElementById(id);
@@ -328,6 +338,19 @@ function frame(){
   ground(cam,d);
   P=P.filter(p=>(p.l-=.03)>0);P.forEach(p=>R(p.x-cam,p.y-(1-p.l)*8,3,3,"rgba(232,222,190,"+p.l*.7+")"));
   drawPlayer(px-cam,feet,skinOf(),fr,d);
+  drawCel();
+}
+let CEL=[],CEL_END=0,celT=null;
+function celebrate(names){
+  $("celS").textContent=names.join(" · ");$("cel").hidden=false;
+  CEL_END=T+5;clearTimeout(celT);celT=setTimeout(()=>{$("cel").hidden=true},5000);
+}
+function drawCel(){
+  if(T<CEL_END&&Math.random()<.4)CEL.push({k:Math.random()<.6?"b":"f",x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*12,t0:T,c:["#ff3b3b","#ffd23f","#3b82f6","#22c55e","#ff8a1f","#e879f9"][Math.floor(Math.random()*6)]});
+  CEL=CEL.filter(p=>T-p.t0<6);
+  CEL.forEach(p=>{const age=T-p.t0,x=p.x+p.vx*age,y=p.k==="b"?p.y-age*40:p.y-age*30+age*age*25;
+    if(p.k==="b"){R(x-3,y-4,6,8,p.c);R(x-2,y+4,4,2,p.c);R(x,y+6,1,8,"#ffffff")}
+    else{R(x-4,y-2,8,4,"#8b4513");R(x-2,y-3,4,6,"#8b4513");R(x-1,y-1,2,1,"#ffffff");R(x-1,y+1,2,1,"#ffffff")}});
 }
 function lbl(){
   const n=S.a.length,stop=STOPS.filter(x=>x.p<=dp+.01).pop().n;
@@ -406,8 +429,11 @@ async function sbBump(){
 function finishToday(){
   if(!CUR)return;
   if(PROF.last!==TODAY){
+    const oldBest=PROF.best||0;
     PROF.streak=PROF.last===YK?PROF.streak+1:1;
-    PROF.best=Math.max(PROF.best||0,PROF.streak);PROF.played=(PROF.played||0)+1;PROF.last=TODAY;saveProf();
+    PROF.best=Math.max(oldBest,PROF.streak);PROF.played=(PROF.played||0)+1;PROF.last=TODAY;saveProf();
+    const newly=Object.entries(SKINS).filter(([k,v])=>v.need>0&&v.need>oldBest&&v.need<=PROF.best).map(([k,v])=>v.name);
+    if(newly.length)setTimeout(()=>celebrate(newly),700);
   }
   pushLB();
   sbBump();
@@ -428,12 +454,14 @@ function done(){
   $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button></div><div id="tc"></div>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   showTab("r");
+  if(CUR&&S.a.length>=QS.length&&!PROF.name)showNamePopup();
 }
 function showTab(t){
   if(!$("tc"))return;TAB=t;clearInterval(cdT);
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab})[t]();
 }
+function showNamePopup(){$("pop").hidden=false;setTimeout(()=>$("pn").focus(),50)}
 function resTab(){
   const s=score(),st=STOPS.filter(x=>x.p<=s).pop(),perfect=s===QS.length*100;
   const share=`Walk On ${PLAY}\n${s}/${QS.length*100} · ${st.n}\n`+S.a.map(x=>tp(x).e).join("");
@@ -475,7 +503,7 @@ function profTab(msg){
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
     return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
   $("tc").innerHTML=`<div class="sub">YOUR PROFILE</div>
-  ${PROF.name?`<div class="big" style="font-size:16px">${esc(PROF.name)}${flame(eff(PROF))}</div><div class="sub">Name is paired with this device.</div>`:`<div class="row" style="margin:8px 0"><input id="nm" maxlength="20" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div><div class="sub">Saving your name adds you to the leaderboard. It can’t be changed on this device.</div>`}
+  ${PROF.name?`<div class="big" style="font-size:16px">${esc(PROF.name)}${flame(eff(PROF))}</div>`:""}<div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div><div class="sub">Your name shows on the leaderboard. You can change it anytime.</div>
   <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div><div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div><div class="li"><span>Days played</span><b>${PROF.played||0}</b></div>
   <div class="sub" style="margin-top:12px">SKINS</div>${sk}
   <div class="msg" id="pm">${msg||""}</div>`;
@@ -569,6 +597,15 @@ startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("adm").onclick=adminGate;
+$("pns").onclick=async()=>{
+  const v=$("pn").value.trim().slice(0,20);
+  if(v.length<2){$("pnm").textContent="Use at least 2 characters.";return}
+  PROF.name=v;saveProf();$("pnm").textContent="Saving…";
+  const ok=await pushLB();
+  $("pop").hidden=true;
+  if($("m"))$("m").textContent=ok?"You’re on the leaderboard!":"Name saved. The leaderboard couldn’t be reached right now.";
+};
+$("pnskip").onclick=()=>{$("pop").hidden=true};
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
 if(TEST_MODE){$("rst").style.display="";$("rst").onclick=()=>{const pw=prompt("Enter the admin password to reset this run:");if(pw===null||pw!==ADMIN_PW){if(pw!==null)alert("Wrong password.");return}S={a:[]};saveRun();dp=tg=0;P=[];showStage();ask()}}
 requestAnimationFrame(tick);
