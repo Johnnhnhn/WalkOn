@@ -534,8 +534,24 @@ function showStage(){if($("start"))$("start").remove();document.body.classList.r
 function adminGate(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);showStage();
   $("stage").innerHTML=`<div class="sub">ADMIN</div><div class="row" style="margin:8px 0"><input id="pw" type="password" placeholder="Password"><button class="go" id="pwgo">ENTER</button></div><div class="msg" id="pm"></div>`;
-  const go=()=>{if($("pw").value===ADMIN_PW)openAdmin();else $("pm").textContent="Wrong password."};
+  const go=()=>{if($("pw").value===ADMIN_PW){window.claude?openAdmin():openLBAdmin()}else $("pm").textContent="Wrong password."};
   $("pwgo").onclick=go;$("pw").onkeydown=e=>{if(e.key==="Enter")go()};$("pw").focus();
+}
+async function openLBAdmin(){
+  $("stage").innerHTML=`<div class="sub">REMOVE FROM LEADERBOARD · today</div><div class="msg" id="am">Loading…</div><div id="ral"></div><div class="row" style="margin-top:8px"><button class="go sm" id="axb">BACK</button></div>`;
+  $("axb").onclick=()=>location.reload();
+  try{
+    const rows=await sbGet("lb_daily?day=eq."+TODAY+"&select=device,name,score&order=score.desc&limit=100");
+    $("am").textContent=rows.length?"Tap REMOVE to delete a player’s score for today.":"No scores on the leaderboard today.";
+    $("ral").innerHTML=rows.map(r=>`<div class="li"><div>${esc(r.name)}<small>${r.score} pts</small></div><button class="go sm" data-dv="${esc(r.device)}" data-n="${esc(r.name)}">REMOVE</button></div>`).join("");
+    document.querySelectorAll("[data-dv]").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Remove "+b.dataset.n+" from today’s leaderboard?"))return;
+      try{const r=await fetch(SB_URL+"/rest/v1/rpc/remove_score",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,dv:b.dataset.dv,pw:ADMIN_PW})});
+        if(r.ok){b.closest(".li").remove();$("am").textContent="Removed "+b.dataset.n+"."}
+        else $("am").textContent="Couldn’t remove. Check the database setup."}
+      catch(e){$("am").textContent="Couldn’t reach the database."}
+    });
+  }catch(e){$("am").textContent="Couldn’t load the leaderboard."}
 }
 const blankQs=()=>Array.from({length:7},()=>({q:"",kind:"team",common:"",fcs:"",mid:"",p4:"",heisman:""}));
 async function openAdmin(){
@@ -611,7 +627,6 @@ $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
 if(TEST_MODE){$("rst").style.display="";$("rst").onclick=()=>{if(!CUR){alert("Past games can’t be replayed.");return}const pw=prompt("Enter the admin password to reset this run:");if(pw===null||pw!==ADMIN_PW){if(pw!==null)alert("Wrong password.");return}S={a:[]};saveRun();dp=tg=0;P=[];showStage();ask()}}
 requestAnimationFrame(tick);
 sbCount();
-if(!window.claude)$("adm").style.display="none";
 (async()=>{
   try{if(window.claude&&claude.use)DB=await claude.use("db")}catch(e){DB=null}
   if(DB){try{const s=await DB.collection("days").get();s.docs.forEach(d=>{const v=d.data();if(v&&v.qs)DBDAYS[d.id]=v.qs});const keep=CUR?null:PLAY;loadDay(keep);startLabel()}catch(e){}}
