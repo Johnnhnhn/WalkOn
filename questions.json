@@ -286,5 +286,77 @@
       "heisman": "Braden Atkinson|Atkinson",
       "counts": {}
     }
+  ],
+  "2026-12-04": [
+    {
+      "q": "Name a team that has left the FBS at any point in time.",
+      "kind": "team",
+      "common": "Idaho|UI, UAB|Alabama Birmingham|University of Alabama at Birmingham, SMU|Southern Methodist, Pacific|PAC, Cal State Fullerton|CSF, Long Beach State|LBSU, Harvard|HAR",
+      "fcs": "Yale|YAL, Princeton|PRI, Brown|BRO, Columbia|COL, Cornell|COR, Dartmouth|DAR, Penn|PEN, Wichita State|WICH, Appalachian State|APP, Marshall|MAR, North Texas|UNT, Louisiana Tech|LTU, Arkansas State|ARST, Louisiana–Monroe|ULM, Chicago|CHI, Sewanee|SEW, Villanova|NOVA, Cincinnati|CIN",
+      "mid": "Chattanooga|UTC, Citadel|CIT, Colgate|CLG, East Tennessee State|ETSU, Furman|FUR, Holy Cross|HCR, Illinois State|ILST, Indiana State|INST, Lamar|LAM, McNeese|MCN, Richmond|RIC, Southern Illinois|SIU, UT Arlington|UTA, VMI, Western Carolina|WCU, William & Mary|W&M, Drake|DRK, West Texas A&M|WTAM, Ball State|BSU, Bowling Green|BGSU, Eastern Michigan|EMU, Kent State|KSU, Miami (OH)|MOH, Northern Illinois|NIU, Ohio, Fordham|FOR, Georgetown|GTWN, Gonzaga|GONZ, Marquette|MARQ, Xavier|XAV, Dayton|DAY, San Francisco|USF, Saint Mary's|SMC",
+      "p4": "Alcorn State|ALCN, Arizona State|ASU, Boston University|BOS, Bucknell|BUCK, Buffalo|UB, Carnegie Tech|CMU, Case Tech|CWRU, Centenary|CENT, Colorado College|COLC, Creighton|CREI, Davidson|DAV, Denver|DEN, Detroit|DET, Duquesne|DUQ, George Washington|GWU, Grambling|GSU, Hardin–Simmons|HSU, Jackson State|JKST, Lafayette|LAF, Lehigh|LEH, Louisville|LOU, Loyola Marymount|LMU, Loyola (Chicago)|LUC, Manhattan|MAN, Merchant Marine|USMMA, Montana|MONT, Montana State|MTST, Nevada|NEV, New Hampshire|UNH, New Mexico State|NMSU, Northern Arizona|NAU, Northern Colorado|UNCO, Northwestern State|NWST, NYU, Portland|PORT, Saint Louis|SLU, San Jose State|SJSU, Santa Clara|SCU, Southern Miss|USM, Southern U.|SOU, Tampa|UTP, Temple|TEM, Tennessee State|TNST, Texas Southern|TXSO, Trinity (TX)|TRIN, Washington (MO)|WUSTL, Washington & Lee|W&L",
+      "heisman": "Haskell|HINU",
+      "counts": {}
+    },
+    {
+      "q": "Name an FCS team.",
+      "kind": "team",
+      "common": "South Dakota State|SDSU, Montana State|MTST, Montana|MONT, Idaho|UI, Villanova|NOVA, Harvard|HAR, Yale|YAL, Youngstown State|YSU, Eastern Washington|EWU, North Dakota|UND",
+      "fcs": "Princeton|PRI, Brown|BRO, Columbia|COL, Cornell|COR, Dartmouth|DAR, Penn|PEN, Jackson State|JKST, Grambling State|GSU, Florida A&M|FAMU, Southern|SOU, South Dakota|USD, Northern Iowa|UNI, Illinois State|ILST, Southern Illinois|SIU, William & Mary|W&M, UC Davis|UCD, Weber State|WEB, New Hampshire|UNH, Rhode Island|URI, Northern Arizona|NAU, Chattanooga|UTC, Eastern Kentucky|EKU, Stephen F. Austin|SFA, Tarleton State|TAR",
+      "mid": "Cal Poly|CPOL, Idaho State|IDST, Northern Colorado|UNCO, Portland State|PRST, Southern Utah|SUU, Towson|TOW, Maine|MNE, Stony Brook|SBU, UAlbany|ALB, Monmouth|MONM, North Carolina A&T|NCAT, Elon, Hampton|HAMP, Howard|HOW, South Carolina State|SCST, North Carolina Central|NCCU, Norfolk State|NSU, Morgan State|MORG, Delaware State|DSU, Indiana State|INST, Murray State|MUR, Eastern Illinois|EIU, Western Illinois|WIU, Southeast Missouri State|SEMO, Tennessee State|TNST, UT Martin|UTM, Colgate|CLG, Bucknell|BUCK, The Citadel|CIT, VMI, Mercer|MER, Samford|SAM, Western Carolina|WCU, Wofford|WOF, Tennessee Tech|TNTC, Nicholls|NICH, Southeastern Louisiana|SELA, Lamar|LAM, UIW, Alabama A&M|AAMU, Alabama State|ALST, Alcorn State|ALCN, Bethune-Cookman|BCU, Prairie View A&M|PVAM, Texas Southern|TXSO, Arkansas-Pine Bluff|UAPB, Mississippi Valley State|MVSU, Abilene Christian|ACU, Austin Peay|APSU, Central Arkansas|UCA, North Alabama|UNA, Dayton|DAY, Drake|DRK, Davidson|DAV, Butler|BUT, San Diego|USDG, Duquesne|DUQ",
+      "p4": "Utah Tech|UTU, Bryant|BRY, Campbell|CAMP, Sacred Heart|SHU, Merrimack|MRMK, Central Connecticut State|CCSU, FDU, Le Moyne|LEM, LIU, Mercyhurst|MERC, New Haven|UNHV, Stonehill|STO, Lindenwood|LIN, Morehead State|MORE, Marist|MAR, Presbyterian|PRES, St. Thomas (MN)|STMN, Stetson|STET, Valparaiso|VALP, UT Rio Grande Valley|UTRGV, West Florida|UWF, West Georgia|UWG",
+      "heisman": "Chicago State|CSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team with a cat as a mascot.",
+      "kind": "team",
+      "common": "LSU, Auburn|AUB, Clemson|CLEM, Kentucky|UK, Kansas State|KSU",
+      "fcs": "Missouri|MIZZ, BYU, Washington State|WSU, Arizona|ARIZ, Northwestern|NU, Pittsburgh|PITT",
+      "mid": "Houston|HOU, Memphis|MEM, Cincinnati|CIN",
+      "p4": "Ohio, Texas State|TXST, FIU",
+      "heisman": "Georgia State|GSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a Year Where an SEC or BIG 10 school didn’t win the National Title (Texas, Oklahoma, TXAM Now Count as SEC)",
+      "kind": "team",
+      "common": "2018, 2016, 2013, 2001, 1988, 1984",
+      "fcs": "1999, 1993, 1991, 1990, 1989, 1987, 1983, 1981",
+      "mid": "1977, 1976, 1966, 1959, 1945, 1944, 1943",
+      "p4": "1953, 1949, 1947, 1946, 1938",
+      "heisman": "1937",
+      "counts": {}
+    },
+    {
+      "q": "Name a top 15 FBS all time point leader.",
+      "kind": "team",
+      "common": "Will Reichard|Reichard, Keenan Reynolds|Reynolds, Montee Ball|Ball, Travis Etienne|Etienne",
+      "fcs": "Kenneth Dixon|Dixon, Daniel Carlson|Carlson, Dustin Hopkins|Hopkins, Austin Seibert|Seibert",
+      "mid": "Jonah Dalmas|Dalmas, Zane Gonzalez|Gonzalez, Travis Prentice|Prentice",
+      "p4": "Christopher Dunn|Dunn, Chandler Staton|Staton, Collin Rogers|Rogers",
+      "heisman": "Jonathan Barnes|Barnes",
+      "counts": {}
+    },
+    {
+      "q": "Name a school who has reached number one on the AP Poll.",
+      "kind": "team",
+      "common": "Alabama|ALA, Ohio State|OSU, Oklahoma|OU, Notre Dame|ND, USC, Florida State|FSU, Miami (FL)|MIA, Nebraska|NEB, Georgia|UGA, Texas|TEX, Florida|UF, LSU, Michigan|MICH",
+      "fcs": "Michigan State|MSU, Army, Clemson|CLEM, Penn State|PSU, Pittsburgh|PITT, Minnesota|MINN, Tennessee|TENN, Oregon|ORE, Washington|WASH",
+      "mid": "Iowa, Auburn|AUB, Colorado|COLO, Syracuse|SYR, Texas A&M|TAMU, UCLA, Maryland|MD, Mississippi State|MSST, Northwestern|NU, Ole Miss|MISS, Purdue|PUR",
+      "p4": "BYU, California|CAL, Virginia|UVA, Indiana|IND, Missouri|MIZZ, SMU, TCU, Arkansas|ARK, Boston College|BC, North Carolina|UNC, Wisconsin|WIS",
+      "heisman": "Cornell|COR",
+      "counts": {}
+    },
+    {
+      "q": "Name a First Round Draft Pick to Come out of Alabama (Post 2000)",
+      "kind": "player",
+      "common": "Bryce Young|Young, Julio Jones|Jones, Tua Tagovailoa|Tagovailoa, DeVonta Smith|Smith, Jaylen Waddle|Waddle, Patrick Surtain II|Surtain, Will Anderson Jr.|Anderson, Jahmyr Gibbs|Gibbs, Amari Cooper|Cooper, Mark Ingram II|Ingram, Minkah Fitzpatrick|Fitzpatrick, Quinnen Williams|Williams, Josh Jacobs|Jacobs, Mac Jones, Najee Harris|Harris, Calvin Ridley|Ridley",
+      "fcs": "Jerry Jeudy|Jeudy, Jameson Williams, Marlon Humphrey|Humphrey, Trent Richardson|Richardson, Dont'a Hightower|Hightower, C.J. Mosley|Mosley, Jonathan Allen|Allen, Daron Payne|Payne, Dallas Turner|Turner, Terrion Arnold|Arnold, Evan Neal|Neal, Henry Ruggs III|Ruggs, Ty Simpson|Simpson, Kadyn Proctor|Proctor, Jihaad Campbell|Campbell, Tyler Booker|Booker",
+      "mid": "Ha Ha Clinton-Dix|Clinton-Dix, Marcell Dareus|Dareus, Rolando McClain|McClain, Shaun Alexander|Alexander, JC Latham|Latham, Jedrick Wills Jr.|Wills, Jonah Williams, O.J. Howard|Howard, Reuben Foster|Foster, Ryan Kelly|Kelly, Alex Leatherwood|Leatherwood, Dre Kirkpatrick|Kirkpatrick, Mark Barron|Barron",
+      "p4": "Andre Smith, Chris Samuels|Samuels, D.J. Fluker|Fluker, Chance Warmack|Warmack, Dee Milliner|Milliner, Kareem Jackson|Jackson, Rashaan Evans|Evans",
+      "heisman": "James Carpenter|Carpenter",
+      "counts": {}
+    }
   ]
 }
