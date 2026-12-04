@@ -277,7 +277,7 @@
       "counts": {}
     },
     {
-      "q": "Name a player who has passed for over 3000 yards in this (2026) season.",
+      "q": "Name a player who has passed for over 3000 yards in a season.",
       "kind": "player",
       "common": "Sam Leavitt|Leavitt, Trinidad Chambliss|Chambliss, Jayden Maiava|Maiava, Noah Fifita|Fifita",
       "fcs": "Darian Mensah|Mensah, Drew Mestemaker|Mestemaker, Kevin Jennings|Jennings, Austin Simmons|Simmons",
@@ -313,7 +313,7 @@
       "kind": "team",
       "common": "LSU, Auburn|AUB, Clemson|CLEM, Kentucky|UK, Kansas State|KSU",
       "fcs": "Missouri|MIZZ, BYU, Washington State|WSU, Arizona|ARIZ, Northwestern|NU, Pittsburgh|PITT",
-      "mid": "Houston|HOU, Memphis|MEM, Cincinnati|CIN",
+      "mid": "Houston|HOU, Memphis|MEM",
       "p4": "Ohio, Texas State|TXST, FIU",
       "heisman": "Georgia State|GSU",
       "counts": {}
@@ -330,7 +330,7 @@
     },
     {
       "q": "Name a top 15 FBS all time point leader.",
-      "kind": "team",
+      "kind": "player",
       "common": "Will Reichard|Reichard, Keenan Reynolds|Reynolds, Montee Ball|Ball, Travis Etienne|Etienne",
       "fcs": "Kenneth Dixon|Dixon, Daniel Carlson|Carlson, Dustin Hopkins|Hopkins, Austin Seibert|Seibert",
       "mid": "Jonah Dalmas|Dalmas, Zane Gonzalez|Gonzalez, Travis Prentice|Prentice",
@@ -358,35 +358,35 @@
       "heisman": "James Carpenter|Carpenter",
       "counts": {}
     }
-  ]
-    "2026-12-05": [
+  ],
+  "2026-12-05": [
     {
-      "q": "Name a FBS team with a Mascot That's Changed In the Past 40 Years.",
+      "q": "Name an FBS team that has changed its nickname in the past 40 years.",
       "kind": "team",
-      "common": "Ole Miss|MISS|Mississippi, Illinois|ILL, Syracuse|SYR",
-      "fcs": "Miami (OH)|M-OH|Miami Ohio, Arkansas State|ARST, UCF|Central Florida",
-      "mid": "Eastern Michigan|EMU, Louisiana–Monroe|ULM, UNLV|Las Vegas, Hawaiʻi|HAW|Hawaii",
-      "p4": "Utah|UTAH, San Diego State|SDSU, Delaware|DEL",
-      "heisman": "FIU|Florida International",
+      "common": "Arkansas State|Red Wolves, Hawaiʻi|Hawaii|Rainbow Warriors",
+      "fcs": "Miami (OH)|Miami Ohio|RedHawks",
+      "mid": "UCF|Central Florida|Knights",
+      "p4": "FIU|Florida International|Panthers",
+      "heisman": "Louisiana–Monroe Warhawks|Warhawks",
       "counts": {}
     },
     {
       "q": "Name a FCS or FBS team whose nickname/mascot doesn't end in S.",
       "kind": "team",
       "common": "Alabama|ALA|Bama, Notre Dame|ND, Stanford|STAN, Syracuse|SYR, Illinois|ILL",
-      "fcs": "NC State|NCST, Navy|NAVY, Marshall|MRSH, Tulane|TULN, Harvard|HARV",
-      "mid": "Nevada|NEV, North Texas|UNT, Tulsa|TLSA, UMass|UMASS, North Dakota State|NDSU, Cornell|COR, Dartmouth|DART",
-      "p4": "William & Mary|W&M, Elon|ELON, Howard|HOW, Bucknell|BUCK, Lamar|LAM, Presbyterian|PRES",
+      "fcs": "NC State|NCST, Navy, Marshall|MRSH, Tulane|TULN, Harvard|HARV",
+      "mid": "Nevada|NEV, North Texas|UNT, Tulsa|TLSA, UMass, North Dakota State|NDSU, Cornell|COR, Dartmouth|DART",
+      "p4": "William & Mary|W&M, Elon, Howard|HOW, Bucknell|BUCK, Presbyterian|PRES",
       "heisman": "Saint Francis|SFU|St. Francis",
       "counts": {}
     },
     {
       "q": "Name a FBS Team With an S Anywhere in Their Name.",
       "kind": "team",
-      "common": "Ohio State|OSU, Texas|TEX, Michigan State|MSU, Penn State|PSU, Florida State|FSU, Clemson|CLEM, Tennessee|TENN, Oklahoma State|OKST, Texas A&M|TAMU, USC|USC",
+      "common": "Ohio State|OSU, Texas|TEX, Michigan State|MSU, Penn State|PSU, Florida State|FSU, Clemson|CLEM, Tennessee|TENN, Oklahoma State|OKST, Texas A&M|TAMU, USC",
       "fcs": "Arizona State|ASU, Arkansas|ARK, Illinois|ILL, Iowa State|ISU, Kansas|KU, Kansas State|KSU, Louisville|LOU, Minnesota|MINN, Mississippi State|MSST, Missouri|MIZ, NC State|NCST, Nebraska|NEB, Northwestern|NW, Ole Miss|MISS, Oregon State|ORST, Pittsburgh|PITT, Rutgers|RUT, South Carolina|SC, Stanford|STAN, Syracuse|SYR, Texas Tech|TTU, Washington|WASH, Washington State|WSU, West Virginia|WVU, Wisconsin|WIS",
-      "mid": "Appalachian State|APP, Arkansas State|ARST, Boise State|BSU, Boston College|BC, Coastal Carolina|CCU, Colorado State|CSU, East Carolina|ECU, Eastern Michigan|EMU, Fresno State|FRES, Houston|HOU, James Madison|JMU, LSU|LSU, Marshall|MRSH, Memphis|MEM, North Texas|UNT, Northern Illinois|NIU, SMU|SMU, South Florida|USF, Southern Miss|USM, Tulsa|TLSA, UMass|UMASS, Utah State|USU, Wake Forest|WAKE, Western Kentucky|WKU, Western Michigan|WMU",
-      "p4": "Ball State|BALL, Georgia Southern|GASO, Georgia State|GAST, Jacksonville State|JSU, Kennesaw State|KENN, Kent State|KENT, Louisiana|ULL, Louisiana Tech|LATECH, Louisiana–Monroe|ULM, Middle Tennessee|MTSU, Missouri State|MOST, New Mexico State|NMSU, North Dakota State|NDSU, Sacramento State|SAC, San Diego State|SDSU, San Jose State|SJSU, South Alabama|USA, Texas State|TXST, UTSA|UTSA",
+      "mid": "Appalachian State|APP, Arkansas State|ARST, Boise State|BSU, Boston College|BC, Coastal Carolina|CCU, Colorado State|CSU, East Carolina|ECU, Eastern Michigan|EMU, Fresno State|FRES, Houston|HOU, James Madison|JMU, LSU|Louisiana State, Marshall|MRSH, Memphis|MEM, North Texas|UNT, Northern Illinois|NIU, SMU|Southern Methodist, South Florida|USF, Southern Miss|USM, Tulsa|TLSA, UMass, Utah State|USU, Wake Forest|WAKE, Western Kentucky|WKU, Western Michigan|WMU",
+      "p4": "Ball State|BALL, Georgia Southern|GASO, Georgia State|GAST, Jacksonville State|JSU, Kennesaw State|KENN, Kent State|KENT, Louisiana|ULL, Louisiana Tech|LATECH, Louisiana–Monroe|ULM, Middle Tennessee|MTSU, Missouri State|MOST, New Mexico State|NMSU, North Dakota State|NDSU, Sacramento State|SAC, San Diego State|SDSU, San Jose State|SJSU, South Alabama|USA, Texas State|TXST, UTSA",
       "heisman": "Sam Houston|SHSU",
       "counts": {}
     },
@@ -401,33 +401,33 @@
       "counts": {}
     },
     {
-      "q": "Name a current FBS team that has never won a conference championship in football (ONLY MODERN FBS TITLES COUNT).",
+      "q": "Name a current FBS team that has never won a conference championship in football.",
       "kind": "team",
-      "common": "Notre Dame|ND, Vanderbilt|VAN, South Florida|USF, Iowa State|ISU",
-      "fcs": "Navy|NAVY, Rutgers|RUT",
-      "mid": "Texas State|TXST, FIU|Florida International, Georgia State|GAST, South Alabama|USA, UMass|Massachusetts",
-      "p4": "Charlotte|CHAR, Old Dominion|ODU, Kennesaw State|KENN, Delaware|DEL, Missouri State|MOST, North Dakota State|NDSU, Sacramento State|SAC",
-      "heisman": "New Mexico State|NMSU",
+      "common": "Notre Dame|Fighting Irish, USF|Bulls",
+      "fcs": "Navy|Midshipmen, South Alabama|Jaguars",
+      "mid": "Old Dominion|Monarchs",
+      "p4": "Charlotte|49ers",
+      "heisman": "Georgia State|Panthers",
       "counts": {}
     },
     {
-      "q": "Name a Special Guest of the College Football Gameday in 2026.",
+      "q": "Name a celebrity guest picker on College GameDay in 2026.",
       "kind": "team",
-      "common": "Dwayne Johnson|The Rock|Johnson, Caitlin Clark|Clark, Druski|Drew Desbordes",
-      "fcs": "Glen Powell|Powell, Morgan Freeman|Freeman, Lainey Wilson|Wilson",
-      "mid": "Bryce Young, Steve Young, Jason Sudeikis|Sudeikis, Johnny Knoxville|Knoxville",
-      "p4": "Chris Paul|Paul, Isiah Thomas|Thomas, Dalton Kincaid|Kincaid",
-      "heisman": "Ian Johnson|Johnson",
+      "common": "Caitlin Clark|Clark, Morgan Freeman|Freeman, Johnny Knoxville|Knoxville",
+      "fcs": "Lainey Wilson|Wilson, Glen Powell|Powell",
+      "mid": "Bryce Young|Young",
+      "p4": "Steve Young|Young, Dalton Kincaid|Kincaid, Chris Paul|Paul, Ian Johnson|Johnson",
+      "heisman": "Jason Sudeikis|Sudeikis",
       "counts": {}
     },
     {
-      "q": "Name a Team With an Undefeated Season After 1970",
-      "kind": "player",
-      "common": "Notre Dame|Notre Dame, Alabama|Alabama, Michigan|Mich, Indiana|IU, Georgia|UGA, Ohio State|OSU, Oklahoma|Oklahoma",
-      "fcs": "Miami (FL)|Miami, Nebraska|Nebraska, Florida State|FSU, Texas|Texas, Tennessee|Tennessee, Washington|Wash, USC|Southern Cal|Southern California, Auburn|Auburn, Penn State|Penn State, Clemson|Clemson, LSU|LSU",
-      "mid": "Boise State|Boise, TCU|Texas Christian, Utah|Utah, Tulane|Tulane, Marshall|Marshall, UCF|Central Florida",
-      "p4": "BYU|Bringham Young, SMU|Southern Methodist, Georgia Tech|GT, Syracuse|Syracuse, Texas A&M|TAMU, Central Michigan|Central Michigan, Fresno State|Fresno",
-      "heisman": "Toledo",
+      "q": "Name a team with an undefeated season after 1970.",
+      "kind": "team",
+      "common": "Notre Dame|Fighting Irish, Alabama|Crimson Tide, Michigan|Wolverines, Georgia|Bulldogs, Ohio State|Buckeyes, Oklahoma|Sooners",
+      "fcs": "Miami (FL)|Miami Hurricanes, Nebraska|Cornhuskers, Florida State|FSU|Seminoles, Texas|Longhorns, Tennessee|Volunteers, Washington|Huskies, USC|Southern Cal|Southern California, Auburn, Penn State|Nittany Lions, Clemson, LSU",
+      "mid": "Boise State|Broncos, TCU|Horned Frogs, Utah|Utes, Marshall|Thundering Herd, UCF|Central Florida|Knights, Tulane|Green Wave",
+      "p4": "BYU|Cougars",
+      "heisman": "Georgia Tech|Yellow Jackets",
       "counts": {}
     }
   ]
