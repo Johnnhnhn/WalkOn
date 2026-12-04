@@ -151,8 +151,9 @@ function fuzzyName(pool,raw){
   const tk=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
   const it=tk(raw);if(it.length<2)return null;
   const same=(a,b)=>{if(a===b||NICK[a]===b||NICK[b]===a)return true;
-    const s=a.length<b.length?a:b,l=s===a?b:a;if(s.length>=2&&l.startsWith(s))return true;
+    const s=a.length<b.length?a:b,l=s===a?b:a;if(s.length>=3&&l.startsWith(s))return true;
     return lev(a,b)<=(l.length<5?0:l.length<8?1:2)};
+  if(/^\d+$/.test(raw.trim()))return null;
   const f=it[0],l=it[it.length-1],c=[];
   for(const x of pool){const nt=tk(x.name);if(nt.length<2)continue;
     const nf=nt[0],nl=nt[nt.length-1];
@@ -164,7 +165,7 @@ function match(pool,raw){
   const rv=rival(pool,raw);if(rv)return{x:rv,fixed:true};
   let bd=99,c=[];
   for(const x of pool){let m=99;
-    for(const t of ts)for(const k of x.keys){const lim=k.length<4?0:k.length<6?2:4,d=lev(t,k);if(d<=lim&&d<m)m=d}
+    for(const t of ts)for(const k of x.keys){const lim=/^\d+$/.test(k)?0:k.length<4?0:k.length<6?1:k.length<9?2:3,d=lev(t,k);if(d<=lim&&d<m)m=d}
     if(m<bd){bd=m;c=[x]}else if(m===bd&&m<99)c.push(x)}
   if(!c.length){const f=fuzzyName(pool,raw);return f?{x:f,fixed:true}:{}}
   if(c.length>1)return{amb:c.map(x=>x.name)};
