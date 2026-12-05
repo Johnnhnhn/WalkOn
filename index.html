@@ -72,6 +72,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .cel-t{font:clamp(14px,4vw,22px) "Press Start 2P",ui-monospace,monospace;color:#ffd34d;text-shadow:3px 3px 0 #0c2340;animation:pulse .6s steps(2) infinite}
 .cel-s{font:10px "Press Start 2P",ui-monospace,monospace;color:#fff;margin-top:10px;text-shadow:2px 2px 0 #0c2340}
 @keyframes pulse{50%{transform:scale(1.08)}}
+#rsFeed{position:fixed;top:12%;left:0;right:0;z-index:6;text-align:center;pointer-events:none}
+.rsw{font:12px "Press Start 2P",ui-monospace,monospace;color:#4ade80;text-shadow:2px 2px 0 #052e16;margin:6px 0}
 </style>
 </head>
 <body class="pre">
@@ -82,6 +84,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <div class="desc">The rarest answers get more points!</div>
   <button class="sb" id="sbtn">START</button>
   <button class="sb2" id="arc">ARCHIVE</button>
+  <button class="sb2" id="rsb" style="background:#15803d">REDSHIRT</button>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
@@ -365,12 +368,13 @@ function tick(ts){
   else fr=0;
   const cs=STOPS.filter(x=>x.p<=dp+.01).pop().n;
   if(cs!==lastStop){if(lastStop)[659,880,1175].forEach((q,i)=>snd(q,.2,"square",.04,i*.1));lastStop=cs;lbl()}
-  frame();requestAnimationFrame(tick);
+  if(RS_ON)rsFrame();else frame();requestAnimationFrame(tick);
 }
 
 /* ===================== HUD and questions ===================== */
 function hud(){lbl();$("sc").textContent=score()+" / "+QS.length*100}
 function ask(){
+  clearInterval(RS_TIMER);RS_ON=false;
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();const i=S.a.length;
   if(S.qi!==i){S.qi=i;S.t=Date.now();saveRun()}
   $("stage").innerHTML=`<div class="tb"><span class="sub">QUESTION ${i+1} OF ${QS.length}</span><b id="tm">${TIME}</b></div><div class="tbar"><i id="tf"></i></div><h2 class="q">${esc(QS[i].q)}</h2>
@@ -549,10 +553,128 @@ function suggest(qi){
     }catch(e){$("sgm").textContent="Couldn’t send right now. Try again."}
   };
 }
+/* ===================== REDSHIRT mode (name as many as you can in 90 seconds) ===================== */
+let RS_ON=false,RS_END=0,RS_TIMER=null,RS_FOUND=[],RS_SCORE=0,RS_POOL=[],RS_LEN=90;
+const RS_DAYS={};   // Redshirt question pools by date, filled in when the questions are added
+const RS_QUESTION={
+  q:"TEST (mechanics only): Name a school.",
+  pool:build({kind:"team",common:"Ohio State|OSU, Michigan|UM",fcs:"Oklahoma|OU",mid:"Iowa|IA, Rutgers|RU",p4:"Penn State|PSU",heisman:"Minnesota|MINN"})
+};
+function rsQuestion(){
+  const d=RS_DAYS[TODAY];
+  return d?{q:d.q,pool:build(d)}:RS_QUESTION;
+}
+function rsFrame(){
+  const hz=HY;
+  for(let k=0;k<20;k++){const c=mix("#ffd27a","#ff5e62",k/19);R(0,k*hz/20,W,Math.ceil(hz/20)+1,k>12?mix(c,"#2a1450",(k-12)/10):c)}
+  g.fillStyle="#ffe9a8";g.beginPath();g.arc(W*0.5,hz*0.62,14,0,7);g.fill();
+  for(let x=0;x<W;x+=3){const y=hz-22-12*Math.sin(x*0.03)-6*Math.sin(x*0.11);R(x,y,3,hz-y,"#5a3b6e")}
+  const cols=["#e8661c","#ffffff","#0c2340","#ffd34d","#c0392b","#2e86de","#e0a96d"];
+  for(let r=0;r<8;r++){
+    const y=hz-6-r*9,inset=r*6;
+    R(inset,y,W-2*inset,8,"#3a2f5a");
+    for(let x=inset+2;x<W-inset-2;x+=3){const k=x*7+r*131,bob=Math.floor(T*4+hash(k)*4)%2;R(x,y-3+bob,2,3,cols[Math.floor(hash(k+5)*cols.length)])}
+  }
+  R(0,hz,W,H-hz,"#2f9a52");
+  for(let x=0;x<W;x+=40)R(x,hz,20,H-hz,"rgba(255,255,255,.06)");
+  const cy=hz+(H-hz)*0.4;
+  g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=2;g.beginPath();g.arc(W/2,cy,26,0,7);g.stroke();
+  R(0,cy,W,1,"rgba(255,255,255,.35)");
+  drawPlayer(W/2,H-14,skinOf(),0,0);
+}
+function rsOpen(){
+  showStage();
+  if(lsGet("wo:rs:"+TODAY,null)){rsView(TODAY);return}
+  rsStart();
+}
+function rsStart(){
+  clearInterval(tmr);clearInterval(chk);clearInterval(cdT);
+  clearInterval(RS_TIMER);RS_ON=true;RS_FOUND=[];RS_SCORE=0;
+  const Q=rsQuestion();RS_POOL=Q.pool;
+  RS_END=Date.now()+RS_LEN*1000;
+  $("stage").innerHTML=`<div class="tb"><span class="sub">REDSHIRT</span><b id="tm">${RS_LEN}</b></div><div class="tbar"><i id="tf"></i></div><h2 class="q">${esc(Q.q)}</h2>
+  <div class="row"><input id="in" placeholder="Type a school" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="go" id="go">ENTER</button></div>
+  <div class="msg" id="m">Rarer answers earn more points. Typos are fine.</div>`;
+  if(!$("rsFeed")){const d=document.createElement("div");d.id="rsFeed";document.body.appendChild(d)}
+  $("rsFeed").innerHTML="";
+  $("in").focus();
+  $("in").onkeydown=e=>{if(e.key==="Enter")rsSubmit()};
+  $("go").onclick=rsSubmit;
+  $("sc").textContent="0 pts";
+  RS_TIMER=setInterval(()=>{
+    const left=Math.max(0,(RS_END-Date.now())/1000);
+    if($("tm"))$("tm").textContent=Math.ceil(left);
+    if($("tf"))$("tf").style.width=(left/RS_LEN*100)+"%";
+    if(left<=0)rsEnd();
+  },100);
+}
+function rsSubmit(){
+  if(!RS_ON)return;
+  const raw=$("in").value;if(!raw.trim())return;
+  const r=match(RS_POOL,raw);
+  if(r.amb){$("m").textContent="Too close to call. Type the full name.";$("in").value="";return}
+  if(!r.x){$("m").textContent="Not on the list. Try another.";$("in").value="";return}
+  if(r.fixed){$("in").value=r.x.name;$("m").textContent="Autocorrected. Press enter again to lock it in.";return}
+  if(RS_FOUND.some(f=>f.n===r.x.name)){$("m").textContent="Already got "+r.x.name+".";$("in").value="";return}
+  const pts=TIERS[r.x.ti].p;
+  RS_FOUND.push({n:r.x.name,ti:r.x.ti,p:pts});RS_SCORE+=pts;
+  $("in").value="";
+  $("m").textContent="+"+pts+"  "+TIERS[r.x.ti].n;
+  const w=document.createElement("div");w.className="rsw";w.textContent=r.x.name+"  +"+pts;
+  $("rsFeed").appendChild(w);
+  while($("rsFeed").children.length>5)$("rsFeed").firstChild.remove();
+  $("sc").textContent=RS_SCORE+" pts";
+  chime(r.x.ti);
+}
+function rsEnd(){
+  if(!RS_ON)return;
+  RS_ON=false;clearInterval(RS_TIMER);
+  $("rsFeed").innerHTML="";
+  lsSet("wo:rs:"+TODAY,{score:RS_SCORE,found:RS_FOUND,q:rsQuestion().q});
+  rsView(TODAY);
+}
+function rsView(key){
+  const rr=lsGet("wo:rs:"+key,null);
+  if(!rr){rsStart();return}
+  $("stage").innerHTML=`<div class="tabs"><button data-r="r" class="on">RESULTS</button><button data-r="l">LEADERBOARD</button><button data-r="a">ARCHIVE</button></div><div id="tc"></div>`;
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===b));
+    b.dataset.r==="r"?rsResTab(key,rr):b.dataset.r==="l"?rsLbTab():rsArcTab();
+  });
+  rsResTab(key,rr);
+}
+function rsResTab(key,rr){
+  const found=(rr.found||[]).map(f=>`<div class="li"><div>${esc(f.n)}</div><div>+${f.p}</div></div>`).join("")||"<div class='msg'>No schools named.</div>";
+  $("tc").innerHTML=`<div class="sub">REDSHIRT · ${esc(key)}</div><div class="big">${rr.score} pts</div><div class="msg">${(rr.found||[]).length} schools in 90 seconds</div>${found}
+  ${key===TODAY?`<div class="row" style="margin-top:10px"><button class="go sm" id="rsSub">SUBMIT SCORE</button></div><div class="msg" id="rsm"></div>`:""}`;
+  if($("rsSub"))$("rsSub").onclick=()=>rsPush(rr);
+}
+async function rsPush(rr){
+  if(!PROF.name){$("rsm").textContent="Save a display name in Profile first.";return}
+  if(!sbOn()){$("rsm").textContent="The leaderboard isn’t connected.";return}
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_rs",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,dv:DEV,n:PROF.name,s:rr.score,c:(rr.found||[]).length})});
+    if(!r.ok)throw new Error(r.status);$("rsm").textContent="On the Redshirt leaderboard!";
+  }catch(e){$("rsm").textContent="Couldn’t reach the leaderboard. Try again."}
+}
+async function rsLbTab(){
+  $("tc").innerHTML=`<div class="sub">REDSHIRT · TODAY’S TOP 100</div><div class="msg" id="rlm">Loading…</div><div id="rll"></div>`;
+  if(!sbOn()){$("rlm").textContent="The leaderboard isn’t connected.";return}
+  try{const rows=await sbGet("rs_daily?day=eq."+TODAY+"&select=name,score,found&order=score.desc&limit=100");
+    $("rlm").textContent=rows.length?"":"No scores yet today.";
+    $("rll").innerHTML=rows.map((r,i)=>`<div class="li"><div>${i+1}. ${esc(r.name)}<small>${r.found} schools</small></div><div><b>${r.score}</b></div></div>`).join("");
+  }catch(e){$("rlm").textContent="Couldn’t load the leaderboard."}
+}
+function rsArcTab(){
+  const keys=Object.keys(localStorage).filter(k=>k.startsWith("wo:rs:")&&k!=="wo:rs:"+TODAY).map(k=>k.slice(6)).sort().reverse();
+  $("tc").innerHTML=`<div class="sub">REDSHIRT · PAST DAYS</div>`+(keys.length?keys.map(k=>{const rr=lsGet("wo:rs:"+k,{score:0});return `<div class="li rsa" data-k="${esc(k)}"><div>${esc(k)}</div><div><b>${rr.score}</b> pts</div></div>`}).join(""):"<div class='msg'>No past Redshirt games yet.</div>");
+  document.querySelectorAll(".rsa").forEach(el=>el.onclick=()=>rsView(el.dataset.k));
+}
 /* ===================== admin (password protected) ===================== */
 function showStage(){if($("start"))$("start").remove();document.body.classList.remove("pre")}
 function adminGate(){
-  clearInterval(tmr);clearInterval(chk);clearInterval(cdT);showStage();
+  clearInterval(tmr);clearInterval(chk);clearInterval(cdT);
+  clearInterval(RS_TIMER);RS_ON=false;if($("rsFeed"))$("rsFeed").innerHTML="";
+  showStage();
   $("stage").innerHTML=`<div class="sub">ADMIN</div><div class="row" style="margin:8px 0"><input id="pw" type="password" placeholder="Password"><button class="go" id="pwgo">ENTER</button></div><div class="msg" id="pm"></div>`;
   const go=()=>{if($("pw").value===ADMIN_PW){window.claude?openAdmin():openLBAdmin()}else $("pm").textContent="Wrong password."};
   $("pwgo").onclick=go;$("pw").onkeydown=e=>{if(e.key==="Enter")go()};$("pw").focus();
@@ -647,6 +769,7 @@ const noQ=()=>{showStage();$("stage").innerHTML=`<div class="q">Today’s questi
 startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
+$("rsb").onclick=rsOpen;
 $("adm").onclick=adminGate;
 $("pns").onclick=async()=>{
   const v=$("pn").value.trim().slice(0,20);
