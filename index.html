@@ -400,8 +400,8 @@ function reveal(e,lastQ){
   hud();const t=tp(e);if(e.ti>=0)chime(e.ti);else snd(150,.2,"sawtooth",.03);
   $("stage").innerHTML=`<div class="sub">${e.ti<0?"TIME’S UP":"LOCKED IN"}</div><h2 class="q">${esc(e.n)}</h2>
   <span class="tier t${Math.max(0,e.ti)}">${t.n.toUpperCase()}</span><div class="big">+${t.p}</div>
-  <div id="sugbox"><button class="go sm" id="sug">ADD AN ANSWER WE MISSED</button></div>
-  <button class="go" id="nx">${lastQ?"SEE RESULTS":"NEXT QUESTION"}</button>`;
+  <button class="go" id="nx">${lastQ?"SEE RESULTS":"NEXT QUESTION"}</button>
+  <div id="sugbox" style="text-align:right;margin-top:10px"><button class="go sm" id="sug" style="font-size:7px;padding:5px 7px">ADD AN ANSWER WE MISSED</button></div>`;
   $("sug").onclick=()=>suggest(S.a.length-1);
   $("nx").onclick=()=>lastQ?done():ask();
 }
@@ -560,7 +560,13 @@ async function loadSug(){
   const el=$("sugl");if(!el)return;
   try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_suggestions",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
     if(!r.ok)throw new Error(r.status);const rows=await r.json();
-    el.innerHTML=rows.length?rows.map(x=>`<div class="li"><div>${x.times}× · ${esc(x.answer)}<small>Q${x.qi} · ${esc(x.day)} · ${esc(x.question)}</small></div></div>`).join(""):"No suggestions yet.";
+    el.innerHTML=rows.length?rows.map(x=>`<div class="li" data-row><div>${x.times}× · ${esc(x.answer)}<small>Q${x.qi} · ${esc(x.day)} · ${esc(x.question)}</small></div><button class="go sm" style="font-size:7px;padding:5px 7px;background:#7b818c" data-res data-d="${esc(x.day)}" data-qi="${x.qi}" data-a="${esc(x.answer)}">RESOLVE</button></div>`).join(""):"No suggestions yet.";
+    el.querySelectorAll("[data-res]").forEach(b=>b.onclick=async()=>{
+      try{const r=await fetch(SB_URL+"/rest/v1/rpc/resolve_suggestion",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW,d:b.dataset.d,qi:+b.dataset.qi,a:b.dataset.a})});
+        if(!r.ok)throw new Error(r.status);b.closest("[data-row]").remove();
+        if(!el.querySelector("[data-row]"))el.textContent="No suggestions yet.";
+      }catch(e){b.textContent="Failed"}
+    });
   }catch(e){el.textContent="Couldn’t load suggestions. Check the database setup."}
 }
 async function openLBAdmin(){
