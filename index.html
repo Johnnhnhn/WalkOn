@@ -72,8 +72,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .cel-t{font:clamp(14px,4vw,22px) "Press Start 2P",ui-monospace,monospace;color:#ffd34d;text-shadow:3px 3px 0 #0c2340;animation:pulse .6s steps(2) infinite}
 .cel-s{font:10px "Press Start 2P",ui-monospace,monospace;color:#fff;margin-top:10px;text-shadow:2px 2px 0 #0c2340}
 @keyframes pulse{50%{transform:scale(1.08)}}
-#rsFeed{position:fixed;top:12%;left:0;right:0;z-index:6;text-align:center;pointer-events:none}
-.rsw{font:12px "Press Start 2P",ui-monospace,monospace;color:#4ade80;text-shadow:2px 2px 0 #052e16;margin:6px 0}
+#rsFeed{position:fixed;left:0;right:0;bottom:calc(var(--ch,260px) + 14px);z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:0 10px;pointer-events:none}
+.rsw{font:11px "Press Start 2P",ui-monospace,monospace;color:#4ade80;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;white-space:nowrap}
 </style>
 </head>
 <body class="pre">
@@ -84,7 +84,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <div class="desc">The rarest answers get more points!</div>
   <button class="sb" id="sbtn">START</button>
   <button class="sb2" id="arc">ARCHIVE</button>
-  <button class="sb2" id="rsb" style="background:#15803d">REDSHIRT</button>
+  <button class="sb2" id="rsb" style="background:#b91c1c">REDSHIRT</button>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
@@ -259,13 +259,13 @@ const UPPER=[
 "jjjJJJJJJJJjjj","jjJJJJJJJJJJjj","AjJJJNNJJJJjA.","AjJJJNNNNJJjA.","AAJJJNNJJJJjAA","AAJJJJJJJJJJAA","..JJJJJJJJJJ.."];
 const LEG_A=["..PPPPPPPPPP..","..PPPPPPPPPP..",".PPP.PPPPPP.PP","...PPP..PPP...","...SSS..SSS...","..KKKK..KKKK.."];
 const LEG_B=["..PPPPPPPPPP..","..PPPPPPPPPP..","..PPPP....PPP.","..PPP....PPP..","..SSS....SSS..",".KKKK....KKKK."];
-function drawPlayer(cx,feet,sk,fr,d){
+function drawPlayer(cx,feet,sk,fr,d,sc=2){
   const pal={H:sk.H,h:sk.h,M:sk.M,E:"#e0a96d",A:"#d4955a",J:sk.J,j:sk.j,N:sk.N,P:sk.P,S:sk.S,K:sk.K};
   const rows=[...UPPER,...(fr?LEG_B:LEG_A)];
-  const ox=Math.round(cx-14),oy=Math.round(feet-rows.length*2);
-  R(cx-14,feet+1,28,3,"rgba(0,0,0,.3)");
-  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*2,oy+r*2,2,2,dark(pal[ch]||"#ff00ff",d*.4))}));
-  R(ox+4,oy+2*2,2,2,"rgba(255,255,255,.35)");
+  const ox=Math.round(cx-7*sc),oy=Math.round(feet-rows.length*sc);
+  R(cx-7*sc,feet+1,14*sc,3,"rgba(0,0,0,.3)");
+  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4))}));
+  R(ox+4*sc,oy+2*sc,sc,sc,"rgba(255,255,255,.35)");
 }
 
 /* ===================== scene ===================== */
@@ -367,14 +367,14 @@ function tick(ts){
     if(Math.floor(dp/8)!==o){fr^=1;snd(fr?190:250,.05,"triangle",.07);P.push({x:120+dp*3-14,y:HY+FEET,l:1})}}
   else fr=0;
   const cs=STOPS.filter(x=>x.p<=dp+.01).pop().n;
-  if(cs!==lastStop){if(lastStop)[659,880,1175].forEach((q,i)=>snd(q,.2,"square",.04,i*.1));lastStop=cs;lbl()}
-  if(RS_ON)rsFrame();else frame();requestAnimationFrame(tick);
+  if(cs!==lastStop){if(lastStop)[659,880,1175].forEach((q,i)=>snd(q,.2,"square",.04,i*.1));lastStop=cs;if(!RS_SCENE)lbl()}
+  if(RS_SCENE)rsFrame();else frame();requestAnimationFrame(tick);
 }
 
 /* ===================== HUD and questions ===================== */
 function hud(){lbl();$("sc").textContent=score()+" / "+QS.length*100}
 function ask(){
-  clearInterval(RS_TIMER);RS_ON=false;
+  clearInterval(RS_TIMER);RS_ON=false;RS_SCENE=false;
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();const i=S.a.length;
   if(S.qi!==i){S.qi=i;S.t=Date.now();saveRun()}
   $("stage").innerHTML=`<div class="tb"><span class="sub">QUESTION ${i+1} OF ${QS.length}</span><b id="tm">${TIME}</b></div><div class="tbar"><i id="tf"></i></div><h2 class="q">${esc(QS[i].q)}</h2>
@@ -554,7 +554,7 @@ function suggest(qi){
   };
 }
 /* ===================== REDSHIRT mode (name as many as you can in 90 seconds) ===================== */
-let RS_ON=false,RS_END=0,RS_TIMER=null,RS_FOUND=[],RS_SCORE=0,RS_POOL=[],RS_LEN=90;
+let RS_ON=false,RS_SCENE=false,RS_END=0,RS_TIMER=null,RS_FOUND=[],RS_SCORE=0,RS_POOL=[],RS_LEN=90;
 const RS_DAYS={};   // Redshirt question pools by date, filled in when the questions are added
 const RS_QUESTION={
   q:"TEST (mechanics only): Name a school.",
@@ -565,25 +565,40 @@ function rsQuestion(){
   return d?{q:d.q,pool:build(d)}:RS_QUESTION;
 }
 function rsFrame(){
-  const hz=HY;
-  for(let k=0;k<20;k++){const c=mix("#ffd27a","#ff5e62",k/19);R(0,k*hz/20,W,Math.ceil(hz/20)+1,k>12?mix(c,"#2a1450",(k-12)/10):c)}
-  g.fillStyle="#ffe9a8";g.beginPath();g.arc(W*0.5,hz*0.62,14,0,7);g.fill();
-  for(let x=0;x<W;x+=3){const y=hz-22-12*Math.sin(x*0.03)-6*Math.sin(x*0.11);R(x,y,3,hz-y,"#5a3b6e")}
-  const cols=["#e8661c","#ffffff","#0c2340","#ffd34d","#c0392b","#2e86de","#e0a96d"];
-  for(let r=0;r<8;r++){
-    const y=hz-6-r*9,inset=r*6;
-    R(inset,y,W-2*inset,8,"#3a2f5a");
-    for(let x=inset+2;x<W-inset-2;x+=3){const k=x*7+r*131,bob=Math.floor(T*4+hash(k)*4)%2;R(x,y-3+bob,2,3,cols[Math.floor(hash(k+5)*cols.length)])}
+  // Camera looks one way: sunset sky and mountains, a stadium bowl behind, the field and the player in front.
+  const cx=W/2, hz=HY;                 // hz = the back of the field (where the stands meet the grass)
+  // sky: sunset bands
+  for(let k=0;k<16;k++){R(0,k*hz/16,W,Math.ceil(hz/16)+1,mix("#ffe08a","#ff4e6b",k/15))}
+  // sun
+  g.fillStyle="rgba(255,243,176,.25)";g.beginPath();g.arc(cx,hz*0.36,hz*0.30,0,7);g.fill();
+  g.fillStyle="#fff3b0";g.beginPath();g.arc(cx,hz*0.36,hz*0.16,0,7);g.fill();
+  // mountains behind the stadium
+  for(let x=0;x<W;x+=3){const y=hz*0.52-hz*0.20*Math.sin(x*0.02)-hz*0.09*Math.sin(x*0.07)-hz*0.04*Math.sin(x*0.19);R(x,y,3,hz-y,"#6b3f7a")}
+  // stadium bowl: stands rise behind the field, curved top edge, packed with crowd
+  const topY=x=>hz*0.42+hz*0.12*Math.pow((x-cx)/(W/2),2);
+  const rowH=Math.max(3,Math.round(hz*0.06));
+  const cols=["#e8661c","#ffffff","#0c2340","#ffd34d","#c0392b","#2e86de","#e0a96d","#4ade80"];
+  for(let x=0;x<W;x+=3){
+    const ty=topY(x);
+    R(x,ty,3,hz-ty,"#3a2f5a");
+    for(let y=ty+2,row=0;y<hz-2;y+=rowH,row++){
+      R(x,y,3,rowH-1,row%2?"#2a2148":"#463a6a");
+      for(let s=0;s<rowH-2;s+=3){const k=x*13+row*71+s*7,bob=Math.floor(T*3+hash(k)*4)%2;
+        if(hash(k+3)>0.25)R(x,y+s+bob,3,2,cols[Math.floor(hash(k+5)*cols.length)])}
+    }
   }
+  R(0,hz-2,W,2,"#cfd5dd");
+  // field
   R(0,hz,W,H-hz,"#2f9a52");
-  for(let x=0;x<W;x+=40)R(x,hz,20,H-hz,"rgba(255,255,255,.06)");
-  const cy=hz+(H-hz)*0.4;
-  g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=2;g.beginPath();g.arc(W/2,cy,26,0,7);g.stroke();
-  R(0,cy,W,1,"rgba(255,255,255,.35)");
-  drawPlayer(W/2,H-14,skinOf(),0,0);
+  for(let y=hz,i=0;y<H;y+=6,i++){if(i%2)R(0,y,W,6,"rgba(255,255,255,.05)")}
+  g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=2;
+  g.beginPath();g.moveTo(cx,hz);g.lineTo(-W*0.2,H);g.moveTo(cx,hz);g.lineTo(W*1.2,H);g.stroke();
+  g.beginPath();g.ellipse(cx,hz+(H-hz)*0.35,W*0.12,(H-hz)*0.10,0,0,7);g.stroke();
+  // the player at center field, facing you (sits just above the white box)
+  drawPlayer(cx,hz+60,skinOf(),Math.floor(T*2)%2,0,2.6);
 }
 function rsOpen(){
-  showStage();
+  showStage();RS_SCENE=true;
   if(lsGet("wo:rs:"+TODAY,null)){rsView(TODAY);return}
   rsStart();
 }
@@ -601,6 +616,7 @@ function rsStart(){
   $("in").onkeydown=e=>{if(e.key==="Enter")rsSubmit()};
   $("go").onclick=rsSubmit;
   $("sc").textContent="0 pts";
+  $("qn").textContent="REDSHIRT · ROSE BOWL";
   RS_TIMER=setInterval(()=>{
     const left=Math.max(0,(RS_END-Date.now())/1000);
     if($("tm"))$("tm").textContent=Math.ceil(left);
@@ -622,7 +638,7 @@ function rsSubmit(){
   $("m").textContent="+"+pts+"  "+TIERS[r.x.ti].n;
   const w=document.createElement("div");w.className="rsw";w.textContent=r.x.name+"  +"+pts;
   $("rsFeed").appendChild(w);
-  while($("rsFeed").children.length>5)$("rsFeed").firstChild.remove();
+  while($("rsFeed").children.length>30)$("rsFeed").firstChild.remove();
   $("sc").textContent=RS_SCORE+" pts";
   chime(r.x.ti);
 }
@@ -635,6 +651,7 @@ function rsEnd(){
 }
 function rsView(key){
   const rr=lsGet("wo:rs:"+key,null);
+  $("qn").textContent="REDSHIRT · ROSE BOWL";if($("rsFeed"))$("rsFeed").innerHTML="";
   if(!rr){rsStart();return}
   $("stage").innerHTML=`<div class="tabs"><button data-r="r" class="on">RESULTS</button><button data-r="l">LEADERBOARD</button><button data-r="a">ARCHIVE</button></div><div id="tc"></div>`;
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
@@ -662,7 +679,7 @@ async function rsLbTab(){
   try{const rows=await sbGet("rs_daily?day=eq."+TODAY+"&select=name,score,found&order=score.desc&limit=100");
     $("rlm").textContent=rows.length?"":"No scores yet today.";
     $("rll").innerHTML=rows.map((r,i)=>`<div class="li"><div>${i+1}. ${esc(r.name)}<small>${r.found} schools</small></div><div><b>${r.score}</b></div></div>`).join("");
-  }catch(e){$("rlm").textContent="Couldn’t load the leaderboard."}
+  }catch(e){$("rlm").textContent="Couldn’t load the Redshirt leaderboard ("+(e.message||e)+"). Check that the Redshirt database setup has been run."}
 }
 function rsArcTab(){
   const keys=Object.keys(localStorage).filter(k=>k.startsWith("wo:rs:")&&k!=="wo:rs:"+TODAY).map(k=>k.slice(6)).sort().reverse();
@@ -673,7 +690,7 @@ function rsArcTab(){
 function showStage(){if($("start"))$("start").remove();document.body.classList.remove("pre")}
 function adminGate(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);
-  clearInterval(RS_TIMER);RS_ON=false;if($("rsFeed"))$("rsFeed").innerHTML="";
+  clearInterval(RS_TIMER);RS_ON=false;RS_SCENE=false;if($("rsFeed"))$("rsFeed").innerHTML="";
   showStage();
   $("stage").innerHTML=`<div class="sub">ADMIN</div><div class="row" style="margin:8px 0"><input id="pw" type="password" placeholder="Password"><button class="go" id="pwgo">ENTER</button></div><div class="msg" id="pm"></div>`;
   const go=()=>{if($("pw").value===ADMIN_PW){window.claude?openAdmin():openLBAdmin()}else $("pm").textContent="Wrong password."};
