@@ -99,7 +99,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/^the/,"");
-const FILL=["conf","conference","football","league","association","university","the"];
+const FILL=["conf","conference","football","league","association","university","the","game","trophy","rivalry","showdown","field"];
 const normStrip=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w&&!FILL.includes(w)).join("");
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const TODAY=dkey(new Date()),YK=dkey(new Date(Date.now()-864e5));
