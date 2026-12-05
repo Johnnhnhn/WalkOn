@@ -400,7 +400,9 @@ function reveal(e,lastQ){
   hud();const t=tp(e);if(e.ti>=0)chime(e.ti);else snd(150,.2,"sawtooth",.03);
   $("stage").innerHTML=`<div class="sub">${e.ti<0?"TIME’S UP":"LOCKED IN"}</div><h2 class="q">${esc(e.n)}</h2>
   <span class="tier t${Math.max(0,e.ti)}">${t.n.toUpperCase()}</span><div class="big">+${t.p}</div>
+  <div id="sugbox"><button class="go sm" id="sug">ADD AN ANSWER WE MISSED</button></div>
   <button class="go" id="nx">${lastQ?"SEE RESULTS":"NEXT QUESTION"}</button>`;
+  $("sug").onclick=()=>suggest(S.a.length-1);
   $("nx").onclick=()=>lastQ?done():ask();
 }
 
@@ -530,6 +532,22 @@ function skinsTab(msg){
     PROF.skin=b.dataset.s;saveProf();skinsTab("Skin equipped.");
   });
 }
+function suggest(qi){
+  const q=QS[qi];
+  $("sugbox").innerHTML=`<div class="sub" style="margin:8px 0">Type an answer you think is correct:</div><div class="row"><input id="sgi" maxlength="40" placeholder="Your answer"><button class="go sm" id="sgs">SEND</button></div><div class="msg" id="sgm"></div>`;
+  $("sgi").focus();
+  $("sgi").onkeydown=e=>{if(e.key==="Enter")$("sgs").click()};
+  $("sgs").onclick=async()=>{
+    const v=$("sgi").value.trim();
+    if(v.length<2){$("sgm").textContent="Type at least 2 letters.";return}
+    if(q.pool.some(p=>p.keys.includes(norm(v)))){$("sgm").textContent="That one’s already on our list!";return}
+    $("sgm").textContent="Sending…";
+    try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_suggestion",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:PLAY,qi:qi+1,qt:q.q,a:v})});
+      if(!r.ok)throw new Error(r.status);
+      $("sugbox").innerHTML='<div class="msg" style="color:#4ade80">Thanks! Your answer was sent.</div>';
+    }catch(e){$("sgm").textContent="Couldn’t send right now. Try again."}
+  };
+}
 /* ===================== admin (password protected) ===================== */
 function showStage(){if($("start"))$("start").remove();document.body.classList.remove("pre")}
 function adminGate(){
@@ -538,9 +556,17 @@ function adminGate(){
   const go=()=>{if($("pw").value===ADMIN_PW){window.claude?openAdmin():openLBAdmin()}else $("pm").textContent="Wrong password."};
   $("pwgo").onclick=go;$("pw").onkeydown=e=>{if(e.key==="Enter")go()};$("pw").focus();
 }
+async function loadSug(){
+  const el=$("sugl");if(!el)return;
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_suggestions",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
+    if(!r.ok)throw new Error(r.status);const rows=await r.json();
+    el.innerHTML=rows.length?rows.map(x=>`<div class="li"><div>${x.times}× · ${esc(x.answer)}<small>Q${x.qi} · ${esc(x.day)} · ${esc(x.question)}</small></div></div>`).join(""):"No suggestions yet.";
+  }catch(e){el.textContent="Couldn’t load suggestions. Check the database setup."}
+}
 async function openLBAdmin(){
-  $("stage").innerHTML=`<div class="sub">REMOVE FROM LEADERBOARD · today</div><div class="msg" id="am">Loading…</div><div id="ral"></div><div class="row" style="margin-top:8px"><button class="go sm" id="axb">BACK</button></div>`;
+  $("stage").innerHTML=`<div class="sub">REMOVE FROM LEADERBOARD · today</div><div class="msg" id="am">Loading…</div><div id="ral"></div><div class="row" style="margin-top:8px"><button class="go sm" id="axb">BACK</button></div><div class="sub" style="margin-top:12px">PLAYER-SUGGESTED ANSWERS</div><div id="sugl" class="msg">Loading…</div>`;
   $("axb").onclick=()=>location.reload();
+  loadSug();
   try{
     const rows=await sbGet("lb_daily?day=eq."+TODAY+"&select=device,name,score&order=score.desc&limit=100");
     $("am").textContent=rows.length?"Tap REMOVE to delete a player’s score for today.":"No scores on the leaderboard today.";
