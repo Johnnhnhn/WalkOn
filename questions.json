@@ -13,11 +13,11 @@
     {
       "q": "Name a Starting Quarterback in the SEC in 2026.",
       "kind": "player",
-      "common": "Arch Manning, Gunner Stockton, LaNorris Sellers, Marcel Reed",
-      "fcs": "Trinidad Chambliss, John Mateer, Sam Leavitt, Byrum Brown",
-      "mid": "Keelon Russell, KJ Jackson, Austin Simmons, Aaron Philo",
-      "p4": "Kamario Taylor, Kenny Minchey, Faizon Brandon",
-      "heisman": "Blaze Berlowitz",
+      "common": "Arch Manning|Manning, Gunner Stockton|Stockton, LaNorris Sellers|Sellers, Marcel Reed|Reed",
+      "fcs": "Trinidad Chambliss|Chambliss, John Mateer|Mateer, Sam Leavitt|Leavitt, Byrum Brown|Brown",
+      "mid": "Keelon Russell|Russell, KJ Jackson|Jackson, Austin Simmons|Simmons, Aaron Philo|Philo",
+      "p4": "Kamario Taylor|Taylor, Kenny Minchey|Minchey, Faizon Brandon|Brandon",
+      "heisman": "Blaze Berlowitz|Berlowitz",
       "counts": {}
     },
     {
@@ -53,11 +53,11 @@
     {
       "q": "Name an FCS National Champion.",
       "kind": "player",
-      "common": "North Dakota State, Georgia Southern, Appalachian State, Montana, Youngstown State",
-      "fcs": "Montana State, South Dakota State, James Madison, Marshall, Delaware",
-      "mid": "Sam Houston, Boise State, Eastern Washington, Villanova, Richmond, Western Kentucky",
-      "p4": "Eastern Kentucky, Massachusetts, Furman, Idaho State, Louisiana-Monroe, Southern Illinois",
-      "heisman": "Florida A&M",
+      "common": "North Dakota State|State, Georgia Southern|Southern, Appalachian State|State, Montana, Youngstown State|State",
+      "fcs": "Montana State|State, South Dakota State|State, James Madison|Madison, Marshall, Delaware",
+      "mid": "Sam Houston|Houston, Boise State|State, Eastern Washington|Washington, Villanova, Richmond, Western Kentucky|Kentucky",
+      "p4": "Eastern Kentucky|Kentucky, Massachusetts, Furman, Idaho State|State, Louisiana-Monroe, Southern Illinois|Illinois",
+      "heisman": "Florida A&M|A&M",
       "counts": {}
     },
     {
@@ -207,11 +207,11 @@
     {
       "q": "Name a Player whose rushed for over 2000 yards in a season.",
       "kind": "player",
-      "common": "Barry Sanders|B Sanders, Ashton Jeanty|A Jeanty, Derrick Henry|D Henry, Marcus Allen|M Allen, Ricky Williams|R Williams, LaDainian Tomlinson|LT|L Tomlinson, Christian McCaffrey|CMC|C McCaffrey, Jonathan Taylor|JT|J Taylor",
-      "fcs": "Melvin Gordon|M Gordon, Mike Rozier|M Rozier, Troy Davis|T Davis, Larry Johnson|L Johnson, Rashaan Salaam|R Salaam, J.K. Dobbins, Ray Rice|R Rice",
-      "mid": "Rashaad Penny|R Penny, Donnel Pumphrey|D Pumphrey, Matt Forte|M Forte, Bryce Love|B Love, Chuba Hubbard|C Hubbard, Tevin Coleman|T Coleman, D'Onta Foreman|D Foreman",
-      "p4": "Kevin Smith|K Smith, Andre Williams|A Williams, Byron Hanspard|B Hanspard, Donald Brown|D Brown, J.J. Arrington",
-      "heisman": "Malcolm Perry|M Perry",
+      "common": "Barry Sanders|B Sanders|Sanders, Ashton Jeanty|A Jeanty|Jeanty, Derrick Henry|D Henry|Henry, Marcus Allen|M Allen|Allen, Ricky Williams|R Williams|Williams, LaDainian Tomlinson|LT|L Tomlinson|Tomlinson, Christian McCaffrey|CMC|C McCaffrey|McCaffrey, Jonathan Taylor|JT|J Taylor|Taylor",
+      "fcs": "Melvin Gordon|M Gordon|Gordon, Mike Rozier|M Rozier|Rozier, Troy Davis|T Davis|Davis, Larry Johnson|L Johnson|Johnson, Rashaan Salaam|R Salaam|Salaam, J.K. Dobbins|Dobbins, Ray Rice|R Rice|Rice",
+      "mid": "Rashaad Penny|R Penny|Penny, Donnel Pumphrey|D Pumphrey|Pumphrey, Matt Forte|M Forte|Forte, Bryce Love|B Love|Love, Chuba Hubbard|C Hubbard|Hubbard, Tevin Coleman|T Coleman|Coleman, D'Onta Foreman|D Foreman|Foreman",
+      "p4": "Kevin Smith|K Smith|Smith, Andre Williams|A Williams|Williams, Byron Hanspard|B Hanspard|Hanspard, Donald Brown|D Brown|Brown, J.J. Arrington|Arrington",
+      "heisman": "Malcolm Perry|M Perry|Perry",
       "counts": {}
     }
   ],
@@ -281,8 +281,8 @@
       "kind": "player",
       "common": "Sam Leavitt|Leavitt, Trinidad Chambliss|Chambliss, Jayden Maiava|Maiava, Noah Fifita|Fifita",
       "fcs": "Darian Mensah|Mensah, Drew Mestemaker|Mestemaker, Kevin Jennings|Jennings, Austin Simmons|Simmons",
-      "mid": "Davis Warren|Warren, Tayven Jackson|Tayven, Ethan Grunkemeyer|Grunkemeyer",
-      "p4": "Caden Veltkamp|Veltkamp, Marcus Stokes|Stokes, Brad Jackson",
+      "mid": "Davis Warren|Warren, Tayven Jackson|Tayven|Jackson, Ethan Grunkemeyer|Grunkemeyer",
+      "p4": "Caden Veltkamp|Veltkamp, Marcus Stokes|Stokes, Brad Jackson|Jackson",
       "heisman": "Braden Atkinson|Atkinson",
       "counts": {}
     }
@@ -351,10 +351,10 @@
     {
       "q": "Name a First Round Draft Pick to Come out of Alabama (Post 2000)",
       "kind": "player",
-      "common": "Bryce Young|Young, Julio Jones|Jones, Tua Tagovailoa|Tagovailoa, DeVonta Smith|Smith, Jaylen Waddle|Waddle, Patrick Surtain II|Surtain, Will Anderson Jr.|Anderson, Jahmyr Gibbs|Gibbs, Amari Cooper|Cooper, Mark Ingram II|Ingram, Minkah Fitzpatrick|Fitzpatrick, Quinnen Williams|Williams, Josh Jacobs|Jacobs, Mac Jones, Najee Harris|Harris, Calvin Ridley|Ridley",
-      "fcs": "Jerry Jeudy|Jeudy, Jameson Williams, Marlon Humphrey|Humphrey, Trent Richardson|Richardson, Dont'a Hightower|Hightower, C.J. Mosley|Mosley, Jonathan Allen|Allen, Daron Payne|Payne, Dallas Turner|Turner, Terrion Arnold|Arnold, Evan Neal|Neal, Henry Ruggs III|Ruggs, Ty Simpson|Simpson, Kadyn Proctor|Proctor, Jihaad Campbell|Campbell, Tyler Booker|Booker",
-      "mid": "Ha Ha Clinton-Dix|Clinton-Dix, Marcell Dareus|Dareus, Rolando McClain|McClain, Shaun Alexander|Alexander, JC Latham|Latham, Jedrick Wills Jr.|Wills, Jonah Williams, O.J. Howard|Howard, Reuben Foster|Foster, Ryan Kelly|Kelly, Alex Leatherwood|Leatherwood, Dre Kirkpatrick|Kirkpatrick, Mark Barron|Barron",
-      "p4": "Andre Smith, Chris Samuels|Samuels, D.J. Fluker|Fluker, Chance Warmack|Warmack, Dee Milliner|Milliner, Kareem Jackson|Jackson, Rashaan Evans|Evans",
+      "common": "Bryce Young|Young, Julio Jones|Jones, Tua Tagovailoa|Tagovailoa, DeVonta Smith|Smith, Jaylen Waddle|Waddle, Patrick Surtain II|Surtain, Will Anderson Jr.|Anderson, Jahmyr Gibbs|Gibbs, Amari Cooper|Cooper, Mark Ingram II|Ingram, Minkah Fitzpatrick|Fitzpatrick, Quinnen Williams|Williams, Josh Jacobs|Jacobs, Mac Jones|Jones, Najee Harris|Harris, Calvin Ridley|Ridley",
+      "fcs": "Jerry Jeudy|Jeudy, Jameson Williams|Williams, Marlon Humphrey|Humphrey, Trent Richardson|Richardson, Dont'a Hightower|Hightower, C.J. Mosley|Mosley, Jonathan Allen|Allen, Daron Payne|Payne, Dallas Turner|Turner, Terrion Arnold|Arnold, Evan Neal|Neal, Henry Ruggs III|Ruggs, Ty Simpson|Simpson, Kadyn Proctor|Proctor, Jihaad Campbell|Campbell, Tyler Booker|Booker",
+      "mid": "Ha Ha Clinton-Dix|Clinton-Dix, Marcell Dareus|Dareus, Rolando McClain|McClain, Shaun Alexander|Alexander, JC Latham|Latham, Jedrick Wills Jr.|Wills, Jonah Williams|Williams, O.J. Howard|Howard, Reuben Foster|Foster, Ryan Kelly|Kelly, Alex Leatherwood|Leatherwood, Dre Kirkpatrick|Kirkpatrick, Mark Barron|Barron",
+      "p4": "Andre Smith|Smith, Chris Samuels|Samuels, D.J. Fluker|Fluker, Chance Warmack|Warmack, Dee Milliner|Milliner, Kareem Jackson|Jackson, Rashaan Evans|Evans",
       "heisman": "James Carpenter|Carpenter",
       "counts": {}
     }
@@ -428,6 +428,78 @@
       "mid": "Boise State|Broncos, TCU|Horned Frogs, Utah|Utes, Marshall|Thundering Herd, UCF|Central Florida|Knights, Tulane|Green Wave",
       "p4": "BYU|Cougars",
       "heisman": "Georgia Tech|Yellow Jackets",
+      "counts": {}
+    }
+  ],
+  "2026-12-06": [
+    {
+      "q": "Name a Team in the Sun Belt.",
+      "kind": "team",
+      "common": "Louisiana|ULL|Ragin' Cajuns, Appalachian State|App State|APP, Troy|TROY|Trojans, Arkansas State|ARST|A-State",
+      "fcs": "Georgia Southern|GASO|Eagles, Coastal Carolina|CCU|Chanticleers, James Madison|JMU|Dukes, Marshall|MRSH|Thundering Herd, Old Dominion|ODU|Monarchs",
+      "mid": "Georgia State|GSU|Panthers, South Alabama|USA|Jaguars, Southern Miss|USM|Golden Eagles",
+      "p4": "UL Monroe|ULM|Warhawks",
+      "heisman": "Louisiana Tech|LT|LA Tech|Bulldogs",
+      "counts": {}
+    },
+    {
+      "q": "Name a State With No Division I FBS Schools (Football Only).",
+      "kind": "team",
+      "common": "Alaska|AK, Montana|MT, Idaho|ID",
+      "fcs": "Maine|ME, South Dakota|SD",
+      "mid": "New Hampshire|NH",
+      "p4": "Vermont|VT",
+      "heisman": "Rhode Island|RI",
+      "counts": {}
+    },
+    {
+      "q": "Name a School That Moved From FCS to FBS in the Last 20 Years.",
+      "kind": "team",
+      "common": "Appalachian State|App State|APP, Georgia Southern|GASO, James Madison|JMU, Coastal Carolina|CCU",
+      "fcs": "Georgia State|GSU, Liberty|LIB, Texas State|TXST, Charlotte|CLT",
+      "mid": "Sam Houston|SHSU, Jacksonville State|JSU, Kennesaw State|KSU, Delaware|UD|Blue Hens, Old Dominion|ODU",
+      "p4": "Missouri State|MOST, North Dakota State|NDSU",
+      "heisman": "Sacramento State|SAC|Hornets",
+      "counts": {}
+    },
+    {
+      "q": "Name a Quarterback Who Started a National Championship Game (Post 2000).",
+      "kind": "player",
+      "common": "Tim Tebow|Tebow, Joe Burrow|Burrow, Cam Newton|Newton, Tua Tagovailoa|Tagovailoa, Bryce Young|Young, Jameis Winston|Winston",
+      "fcs": "Vince Young|Young, Matt Leinart|Leinart, Deshaun Watson|Watson, Trevor Lawrence|Lawrence, Jalen Hurts|Hurts, Marcus Mariota|Mariota, Sam Bradford|Bradford, Colt McCoy|McCoy, Justin Fields|Fields, Troy Smith|Smith",
+      "mid": "Mac Jones|Jones, Stetson Bennett|Bennett, Josh Heupel|Heupel, Chris Leak|Leak, AJ McCarron|McCarron, Eric Crouch|Crouch, Chris Weinke|Weinke, Michael Penix Jr.|Penix, Max Duggan|Duggan, Jake Fromm|Fromm, Jason White|White, Ken Dorsey|Dorsey",
+      "p4": "Craig Krenzel|Krenzel, Matt Flynn|Flynn, Greg McElroy|McElroy, Cardale Jones|Jones, Jake Coker|Coker, J.J. McCarthy|McCarthy, Will Howard|Howard, Fernando Mendoza|Mendoza, Todd Boeckman|Boeckman, Jordan Jefferson|Jefferson, Nick Marshall|Marshall, Darron Thomas|Thomas, Riley Leonard|Leonard, Carson Beck|Beck, Everett Golson|Golson",
+      "heisman": "Matt Mauck|Mauck",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS School That Has Had a Football Program for Over 100 Years.",
+      "kind": "team",
+      "common": "Michigan|UM, Ohio State|OSU, Notre Dame|ND, Nebraska|NEB|Cornhuskers",
+      "fcs": "Minnesota|MINN, Penn State|PSU, Iowa|IA, Texas|UT|Longhorns",
+      "mid": "Alabama|ALA|Crimson Tide, Georgia|UGA|Bulldogs, Auburn|AUB|Tigers, Vanderbilt|VU|VAN|Commodores",
+      "p4": "Kansas|KU|Jayhawks, Missouri|MIZ|Mizzou|Tigers, Wisconsin|UW|WIS|Badgers, Pittsburgh|PITT|Panthers",
+      "heisman": "Wyoming|WYO|Cowboys",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team That Has Won a College Football National Championship Since 2000.",
+      "kind": "team",
+      "common": "Alabama|ALA|Bama|Crimson Tide, Ohio State|OSU|Buckeyes, LSU|LSU|Tigers, Georgia|UGA|Bulldogs",
+      "fcs": "Florida|UF|Gators, Clemson|CLEM|Tigers, Texas|UT|Longhorns, USC|Southern Cal|Trojans",
+      "mid": "Florida State|FSU|Seminoles, Oklahoma|OU|Sooners, Michigan|UM|Wolverines",
+      "p4": "Auburn|AUB|War Eagles, Indiana|IU|Hoosiers",
+      "heisman": "Miami (FL)|MIA|Miami|Hurricanes",
+      "counts": {}
+    },
+    {
+      "q": "Name a State That Has a School in the Big Ten.",
+      "kind": "team",
+      "common": "Michigan|MI, Ohio|OH, California|CA, Pennsylvania|PA",
+      "fcs": "Illinois|IL, Wisconsin|WI, Indiana|IN, Minnesota|MN",
+      "mid": "Iowa|IA, Nebraska|NE, New Jersey|NJ",
+      "p4": "Oregon|OR, Washington|WA",
+      "heisman": "Maryland|MD",
       "counts": {}
     }
   ]
