@@ -74,6 +74,12 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 @keyframes pulse{50%{transform:scale(1.08)}}
 #rsFeed{position:fixed;left:0;right:0;bottom:calc(var(--ch,260px) + 14px);z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:0 10px;pointer-events:none}
 .rsw{font:11px "Press Start 2P",ui-monospace,monospace;color:#4ade80;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;white-space:nowrap}
+.hl{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:0 12px}
+.hl a{font:9px "Press Start 2P",ui-monospace,monospace;color:#fff;text-shadow:2px 2px 0 #0c2340;text-decoration:underline;cursor:pointer}
+#help .pbox{max-width:460px;max-height:82vh;overflow:auto}
+.hp{font:13px/1.6 system-ui,sans-serif;color:var(--ink);text-align:left}
+.hp b{color:var(--acc)}
+.hp .ex{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
 </style>
 </head>
 <body class="pre">
@@ -88,6 +94,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
+  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a></div>
 </div>
 <main>
 <header><div><h1>WALK <b>ON</b></h1><div id="date"></div></div><div class="hb"><button class="ib" id="rst" title="Reset this run (testing)" style="display:none">↻</button><button class="ib" id="mute" aria-label="Toggle sound">🔊</button></div></header>
@@ -96,6 +103,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 </main>
 <button class="adm" id="adm" aria-label="Admin">admin</button>
 <div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button><button class="go" id="pnskip" style="background:#7b818c">SKIP</button></div><div class="msg" id="pnm"></div></div></div>
+<div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
 /* ===================== constants ===================== */
@@ -797,6 +805,27 @@ startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("rsb").onclick=rsOpen;
+const HELP={
+ daily:{t:"HOW TO PLAY WALK ON DAILY",b:`
+<p>Seven college football questions every day. You have <b>25 seconds</b> for each one.</p>
+<p><b>1. Type an answer</b> and press <b>Enter</b> or <b>LOCK IN</b>. Typos are fine. If the game fixes a misspelling, press Enter again to lock it in.</p>
+<p><b>2. Rarer answers score more.</b> The rarity tiers are:</p>
+<p>&bull; <b>Common Ball</b> (most people guess it): 10 pts<br>&bull; <b>FCS</b>: 30 pts<br>&bull; <b>Mid Major</b>: 50 pts<br>&bull; <b>Power Four</b>: 80 pts<br>&bull; <b>Heisman</b> (one per question, the rarest): 100 pts</p>
+<div class="ex"><b>Example:</b> "Name a school in the SEC."<br>Georgia = <b>10 pts</b> (Common Ball)<br>Mississippi State = <b>80 pts</b> (Power Four)<br>Vanderbilt = <b>100 pts</b> (Heisman)</div>
+<p><b>3. Your player walks.</b> Every point you earn moves him forward through the stadiums. A perfect 700 unlocks Hancock Whitney Stadium.</p>
+<p><b>4. One run a day.</b> Your streak counts days in a row. Your best streak unlocks skins in Profile, and past games are in ARCHIVE.</p>`},
+ redshirt:{t:"HOW TO PLAY REDSHIRT",b:`
+<p>You have <b>90 seconds</b> to name as many schools as you can that fit the question.</p>
+<p><b>1. Type a school</b> and press <b>Enter</b>. Each correct school appears in green above the box.</p>
+<p><b>2. Rarer schools score more,</b> using the same tiers as the daily game: Common Ball 10, FCS 30, Mid Major 50, Power Four 80, Heisman 100.</p>
+<p><b>3. Wrong answers and repeats</b> don't cost you anything. You just won't get points for them.</p>
+<div class="ex"><b>Example:</b> "Name a school whose mascot isn't an animal."<br>Alabama (Crimson Tide) = <b>10 pts</b> (Common Ball)<br>Hawaiʻi (Rainbow Warriors) = <b>80 pts</b> (Power Four)<br>Akron (Zips) = <b>100 pts</b> (Heisman)</div>
+<p><b>4. When the timer runs out,</b> your score is saved. Submit it to the Redshirt leaderboard, and check past games in the archive tab. You get one Redshirt run a day.</p>`}
+};
+function showHelp(k){$("helpT").textContent=HELP[k].t;$("helpB").innerHTML=HELP[k].b;$("help").hidden=false}
+$("hw").onclick=e=>{e.preventDefault();showHelp("daily")};
+$("hr").onclick=e=>{e.preventDefault();showHelp("redshirt")};
+$("helpX").onclick=()=>{$("help").hidden=true};
 $("adm").onclick=adminGate;
 $("pns").onclick=async()=>{
   const v=$("pn").value.trim().slice(0,20);
