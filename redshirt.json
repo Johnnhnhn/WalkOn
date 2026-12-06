@@ -1,0 +1,11 @@
+{
+  "2026-12-05": {
+    "q": "Name a FCS or FBS team whose mascot/nickname isn't an animal.",
+    "kind": "team",
+    "common": "Alabama|ALA|Crimson Tide, Ohio State|OSU|Buckeyes, Notre Dame|ND|Fighting Irish, Oklahoma|OU|Sooners, Tennessee|TENN|Volunteers, Ole Miss|MISS|Rebels, Miami (FL)|MIA|Hurricanes, Texas A&M|TAMU|Aggies",
+    "fcs": "Michigan State|MSU|Spartans, Vanderbilt|VU|Commodores, Nebraska|NEB|Cornhuskers, Florida State|FSU|Seminoles, USC|USC|Trojans, Utah|UTAH|Utes, Indiana|IU|Hoosiers, Purdue|PUR|Boilermakers, Rutgers|RU|Scarlet Knights, UCF|UCF|Knights, West Virginia|WVU|Mountaineers, Iowa State|ISU|Cyclones, Oklahoma State|OKST|Cowboys, Texas Tech|TTU|Red Raiders, Syracuse|SYR|Orange, Wake Forest|WAKE|Demon Deacons, Virginia|UVA|Cavaliers, Virginia Tech|VT|Hokies, North Carolina|UNC|Tar Heels, Duke|DUKE|Blue Devils, Illinois|ILL|Illini, Iowa|IOWA|Hawkeyes",
+    "mid": "Navy|NAVY|Midshipmen, Army|ARMY|Black Knights, Kent State|KENT|Golden Flashes, Toledo|TOL|Rockets, Tulane|TUL|Green Wave, Tulsa|TLSA|Golden Hurricane, Liberty|LIB|Flames, Memphis|MEM|Tigers",
+    "p4": "Central Michigan|CMU|Chippewas, Massachusetts|UMASS|Minutemen, Charlotte|CLT|49ers, North Texas|UNT|Mean Green, Hawaiʻi|HAW|Rainbow Warriors, Louisiana|ULL|Ragin' Cajuns, UTEP|UTEP|Miners, Western Kentucky|WKU|Hilltoppers, UAB|UAB|Blazers, East Carolina|ECU|Pirates, Middle Tennessee|MTSU|Blue Raiders, San Diego State|SDSU|Aztecs, New Mexico State|NMSU|Aggies, Utah State|USU|Aggies, Wyoming|WYO|Cowboys, Appalachian State|APP|Mountaineers, James Madison|JMU|Dukes, Troy|TROY|Trojans, Old Dominion|ODU|Monarchs, San Jose State|SJSU|Spartans, UNLV|UNLV|Rebels",
+    "heisman": "Akron|AKR|Zips"
+  }
+}
