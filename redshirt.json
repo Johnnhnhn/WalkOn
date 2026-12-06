@@ -16,5 +16,14 @@
     "mid": "Navy|NAVY|Midshipmen, Army|ARMY|Black Knights, Kent State|KENT|Golden Flashes, Toledo|TOL|Rockets, Tulane|TUL|Green Wave, Tulsa|TLSA|Golden Hurricane, Liberty|LIB|Flames, Memphis|MEM|Tigers",
     "p4": "Central Michigan|CMU|Chippewas, Massachusetts|UMASS|Minutemen, Charlotte|CLT|49ers, North Texas|UNT|Mean Green, Hawaiʻi|HAW|Rainbow Warriors, Louisiana|ULL|Ragin' Cajuns, UTEP|UTEP|Miners, Western Kentucky|WKU|Hilltoppers, UAB|UAB|Blazers, East Carolina|ECU|Pirates, Middle Tennessee|MTSU|Blue Raiders, San Diego State|SDSU|Aztecs, New Mexico State|NMSU|Aggies, Utah State|USU|Aggies, Wyoming|WYO|Cowboys, Appalachian State|APP|Mountaineers, James Madison|JMU|Dukes, Troy|TROY|Trojans, Old Dominion|ODU|Monarchs, San Jose State|SJSU|Spartans, UNLV|UNLV|Rebels",
     "heisman": "Akron|AKR|Zips"
+  },
+  "2026-12-07": {
+    "q": "Name a school in California, Texas, Michigan, Ohio, Florida, North Carolina, Alabama, or Illinois.",
+    "kind": "team",
+    "common": "USC|USC, UCLA|UCLA, Ohio State|OSU, Texas|UT, Texas A&M|TAMU, Michigan|UM, Florida|UF, Alabama|ALA",
+    "fcs": "Stanford|STAN, Michigan State|MSU, Florida State|FSU, UNC|UNC, Duke|DUKE, Auburn|AUB, California|CAL, Illinois|ILL, Northwestern|NU, Cincinnati|CIN",
+    "mid": "Baylor|BAY, TCU|TCU, Houston|HOU, SMU|SMU, Texas Tech|TTU, Miami (OH)|MOH, Miami (FL)|MIA, UCF|UCF, Wake Forest|WAKE, NC State|NCST, Fresno State|FRES, San Diego State|SDSU, Appalachian State|APP, East Carolina|ECU, Charlotte|CLT, UAB|UAB, Troy|TROY, Jacksonville State|JSU",
+    "p4": "San Jose State|SJSU, Sacramento State|SAC, Texas State|TXST, UTSA|UTSA, UTEP|UTEP, North Texas|UNT, Rice|RICE, Sam Houston|SHSU, Ohio|OHIO, Bowling Green|BGSU, Toledo|TOL, Akron|AKR, Kent State|KENT, South Florida|USF, Florida Atlantic|FAU, FIU|FIU, South Alabama|USA, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU",
+    "heisman": "Northern Illinois|NIU"
   }
 }
