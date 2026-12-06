@@ -473,20 +473,20 @@
       "counts": {}
     },
     {
-      "q": "Name an FBS School That Has Had a Football Program for Over 100 Years.",
+      "q": "Name an FBS School That Has Had a Football Program for Over 100 Years Straight (MUST HAVE BEEN IN FBS ALL 100 YEARS).",
       "kind": "team",
-      "common": "Michigan|UM, Ohio State|OSU, Notre Dame|ND, Nebraska|NEB|Cornhuskers",
-      "fcs": "Minnesota|MINN, Penn State|PSU, Iowa|IA, Texas|UT|Longhorns",
-      "mid": "Alabama|ALA|Crimson Tide, Georgia|UGA|Bulldogs, Auburn|AUB|Tigers, Vanderbilt|VU|VAN|Commodores",
-      "p4": "Kansas|KU|Jayhawks, Missouri|MIZ|Mizzou|Tigers, Wisconsin|UW|WIS|Badgers, Pittsburgh|PITT|Panthers",
-      "heisman": "Wyoming|WYO|Cowboys",
+      "common": "Michigan|UM, Ohio State|OSU, Notre Dame|ND, Alabama|ALA, Nebraska|NEB, Penn State|PSU, Texas|UT, USC|USC",
+      "fcs": "Minnesota|MINN, Iowa|IOWA, Wisconsin|WIS, Washington|UW, Georgia|UGA, Tennessee|TENN, LSU|LSU, Auburn|AUB, Florida|UF, Oklahoma|OU, Illinois|ILL, Kansas|KU, Missouri|MIZ, Stanford|STAN, Kentucky|UK",
+      "mid": "Northwestern|NU, Michigan State|MSU, Indiana|IU, Purdue|PUR, Maryland|MD, North Carolina|UNC, Tulane, Duke|DUKE, Virginia|UVA, Pittsburgh|PITT, Syracuse|SYR, Vanderbilt|VU, West Virginia|WVU, Army|ARMY, Navy|NAVY, Ole Miss|MISS",
+      "p4": "Texas A&M|TAMU, California|CAL, Georgia Tech|GT, Iowa State|ISU, NC State|NCST, New Mexico|UNM, South Carolina|SC, Utah|UTAH, Utah State|USU, Virginia Tech|VT, Boston College|BC, Colorado|CU, Colorado State|CSU, Washington State|WSU, Oregon State|ORST, Wyoming|WYO, Arkansas|ARK, Oregon|UO, Mississippi State|MSST, Tulsa|TLSA, Arizona State|ASU, TCU|TCU, Arizona|ARIZ, Baylor|BAY, Oklahoma State|OKST, Rice|RICE, UTEP|UTEP, UCLA|UCLA, BYU|BYU, Texas Tech|TTU, Wake Forest|WAKE, Clemson|CLEM, Kansas State|KSU",
+      "heisman": "Rutgers|RU",
       "counts": {}
     },
     {
       "q": "Name a Team That Has Won a College Football National Championship Since 2000.",
       "kind": "team",
-      "common": "Alabama|ALA|Bama|Crimson Tide, Ohio State|OSU|Buckeyes, LSU|LSU|Tigers, Georgia|UGA|Bulldogs",
-      "fcs": "Florida|UF|Gators, Clemson|CLEM|Tigers, Texas|UT|Longhorns, USC|Southern Cal|Trojans",
+      "common": "Alabama|ALA|Bama|Crimson Tide, Ohio State|OSU|Buckeyes, LSU|LSU, Georgia|UGA|Bulldogs",
+      "fcs": "Florida|UF|Gators, Clemson|CLEM, Texas|UT|Longhorns, USC|Southern Cal|Trojans",
       "mid": "Florida State|FSU|Seminoles, Oklahoma|OU|Sooners, Michigan|UM|Wolverines",
       "p4": "Auburn|AUB|War Eagles, Indiana|IU|Hoosiers",
       "heisman": "Miami (FL)|MIA|Miami|Hurricanes",
