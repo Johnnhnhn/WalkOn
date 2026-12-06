@@ -442,6 +442,15 @@ async function sbBump(){
   try{const r=await fetch(SB_URL+"/rest/v1/rpc/bump_play",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY})});
     if(r.ok){lsSet(k,1);sbCount()}}catch(e){}
 }
+async function sendAnswers(){
+  if(!sbOn()||!CUR)return;
+  const k="wo:sub:"+TODAY;if(lsGet(k,null))return;lsSet(k,1);
+  for(let i=0;i<S.a.length;i++){
+    const x=S.a[i];if(x.ti<0)continue;
+    try{await fetch(SB_URL+"/rest/v1/rpc/submit_answer",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,q:i+1,a:x.n})})}catch(e){}
+    if(x.ti===4){try{await fetch(SB_URL+"/rest/v1/rpc/submit_heisman",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,q:i+1,dv:DEV,n:PROF.name||"Anonymous"})})}catch(e){}}
+  }
+}
 function finishToday(){
   if(!CUR)return;
   if(PROF.last!==TODAY){
@@ -453,6 +462,7 @@ function finishToday(){
   }
   pushLB();
   sbBump();
+  sendAnswers();
 }
 async function pushLB(){
   if(!sbOn()||!PROF.name||!CUR)return false;
@@ -467,7 +477,7 @@ function possHTML(i){
 function done(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();
   if(CUR&&S.a.length>=QS.length)finishToday();
-  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button><button data-t="rs" style="background:#b91c1c;border-color:#b91c1c;color:#fff">REDSHIRT</button></div><div id="tc"></div>`;
+  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button><button data-t="rs" style="background:#b91c1c;border-color:#b91c1c;color:#fff">REDSHIRT</button>${CUR?'<button data-t="hb">HEISMAN BOARD</button>':''}</div><div id="tc"></div>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   showTab("r");
   if(CUR&&S.a.length>=QS.length&&!PROF.name)showNamePopup();
@@ -475,7 +485,7 @@ function done(){
 function showTab(t){
   if(!$("tc"))return;TAB=t;clearInterval(cdT);
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab,rs:()=>rsOpen()})[t]();
+  ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab,rs:()=>rsOpen(),hb:heismanTab})[t]();
 }
 function showNamePopup(){$("pop").hidden=false;setTimeout(()=>$("pn").focus(),50)}
 function resTab(){
@@ -485,12 +495,13 @@ function resTab(){
   <p>${perfect?"Perfect run! You made it into Hancock Whitney Stadium. 🏆":"You made it to <b>"+st.n+"</b>."}</p>
   ${CUR?"":'<div class="sub">Past game: no leaderboard and no streak change.</div>'}
   <div class="sub">Tap a question to see every possible answer and its grade.</div>
-  ${S.a.map((x,i)=>`<div class="li qr"><div>${i+1}. ${esc(x.n)}<small>${esc(QS[i].q)}</small></div><div><span class="tier t${Math.max(0,x.ti)}" style="font-size:9px">${tp(x).n.toUpperCase()}</span><br>+${tp(x).p}</div></div><div class="pa" hidden>${possHTML(i)}</div>`).join("")}
+  ${S.a.map((x,i)=>`<div class="li qr"><div>${i+1}. ${esc(x.n)}<small>${esc(QS[i].q)}</small><small id="cnt${i}" style="color:#4ade80"></small></div><div><span class="tier t${Math.max(0,x.ti)}" style="font-size:9px">${tp(x).n.toUpperCase()}</span><br>+${tp(x).p}</div></div><div class="pa" hidden>${possHTML(i)}</div>`).join("")}
   <div class="sub" id="counts" style="margin-top:10px"></div>
   <pre>${esc(share)}</pre><div class="row"><button class="go" id="cp">COPY RESULT</button></div><div class="msg" id="m"></div><div class="sub" id="cd"></div>`;
   document.querySelectorAll(".qr").forEach(el=>el.onclick=()=>{el.nextElementSibling.hidden=!el.nextElementSibling.hidden});
   $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("m").textContent="Copied!"}catch(e){$("m").textContent="Select the text above to copy."}};
   sbCount();
+  loadCounts();
   if(CUR){const cd=()=>{if(!$("cd"))return clearInterval(cdT);const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),d=t-n,p=v=>String(v).padStart(2,"0");
     $("cd").textContent="Next game in "+p(Math.floor(d/36e5))+":"+p(Math.floor(d/6e4)%60)+":"+p(Math.floor(d/1e3)%60)};
     cd();cdT=setInterval(cd,1000)}
@@ -503,6 +514,23 @@ function archiveTab(){
     const pts=(r.a||[]).reduce((s,x)=>s+(x.ti<0?0:TIERS[x.ti].p),0);
     return `<div class="li qr arc" data-k="${k}"><div>${k}<small>${done_?"Played · "+pts+" pts":r.a&&r.a.length?"In progress":"Not played yet"}</small></div><div>▶</div></div>`}).join(""):`<div class="msg">No past games yet.</div>`);
   document.querySelectorAll(".arc").forEach(el=>el.onclick=()=>{loadDay(el.dataset.k);if(S.a.length>=QS.length)done();else ask()});
+}
+async function loadCounts(){
+  if(!sbOn())return;
+  try{const rows=await sbGet("answer_counts?day=eq."+TODAY+"&select=qi,answer,times");
+    S.a.forEach((x,i)=>{const el=$("cnt"+i);if(!el)return;const r=rows.find(y=>y.qi===i+1&&y.answer===x.n);
+      el.textContent=r?r.times+" typed this (incl. you)":""});
+  }catch(e){}
+}
+async function heismanTab(){
+  $("tc").innerHTML=`<div class="sub">HEISMAN BOARD · TODAY</div><div class="msg" id="hbm">Loading…</div><div id="hbl"></div>`;
+  if(!sbOn()){$("hbm").textContent="The Heisman board isn’t connected.";return}
+  try{const rows=await sbGet("heisman_finds?day=eq."+TODAY+"&select=qi,name,found_at&order=found_at.asc");
+    if(TAB!=="hb")return;
+    $("hbm").textContent="First to find each Heisman answer.";
+    $("hbl").innerHTML=QS.map((x,i)=>{const f=rows.find(r=>r.qi===i+1);
+      return `<div class="li"><div>Q${i+1}<small>${esc(x.q)}</small></div><div>${f?"<b>"+esc(f.name)+"</b>":"<i>Not yet</i>"}</div></div>`}).join("");
+  }catch(e){$("hbm").textContent="Couldn’t load the Heisman board."}
 }
 async function lbTab(){
   $("tc").innerHTML=`<div class="sub">TODAY’S TOP 100</div><div class="msg" id="lbm">Loading…</div><div id="lbl"></div>`;
