@@ -681,8 +681,15 @@ function rsView(key){
 function rsResTab(key,rr){
   const found=(rr.found||[]).map(f=>`<div class="li"><div>${esc(f.n)}</div><div>+${f.p}</div></div>`).join("")||"<div class='msg'>No schools named.</div>";
   $("tc").innerHTML=`<div class="sub">REDSHIRT · ${esc(key)}</div><div class="big">${rr.score} pts</div><div class="msg">${(rr.found||[]).length} schools in 90 seconds</div>${found}
-  ${key===TODAY?`<div class="row" style="margin-top:10px"><button class="go sm" id="rsSub">SUBMIT SCORE</button></div><div class="msg" id="rsm"></div>`:""}`;
+  ${key===TODAY?`<div class="row" style="margin-top:10px"><button class="go sm" id="rsSub">SUBMIT SCORE</button> <button class="go sm" id="rsRe" style="background:#7b818c">RESTART</button></div><div class="msg" id="rsm"></div>`:""}`;
   if($("rsSub"))$("rsSub").onclick=()=>rsPush(rr);
+  if($("rsRe"))$("rsRe").onclick=()=>{
+    const pw=prompt("Enter the admin password to restart Redshirt:");
+    if(pw===null)return;
+    if(pw!==ADMIN_PW){alert("Wrong password.");return}
+    localStorage.removeItem("wo:rs:"+TODAY);
+    rsStart();
+  };
 }
 async function rsPush(rr){
   if(!PROF.name){$("rsm").textContent="Save a display name in Profile first.";return}
