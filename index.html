@@ -467,7 +467,7 @@ function possHTML(i){
 function done(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();
   if(CUR&&S.a.length>=QS.length)finishToday();
-  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button></div><div id="tc"></div>`;
+  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button><button data-t="rs" style="background:#b91c1c;border-color:#b91c1c;color:#fff">REDSHIRT</button></div><div id="tc"></div>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   showTab("r");
   if(CUR&&S.a.length>=QS.length&&!PROF.name)showNamePopup();
@@ -475,7 +475,7 @@ function done(){
 function showTab(t){
   if(!$("tc"))return;TAB=t;clearInterval(cdT);
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab})[t]();
+  ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab,rs:()=>rsOpen()})[t]();
 }
 function showNamePopup(){$("pop").hidden=false;setTimeout(()=>$("pn").focus(),50)}
 function resTab(){
@@ -615,6 +615,12 @@ function rsFrame(){
   // the player at center field, facing you (sits just above the white box)
   drawPlayer(cx,hz+60,skinOf(),Math.floor(T*2)%2,0,2.6);
 }
+function rsGoDaily(){
+  RS_SCENE=false;RS_ON=false;clearInterval(RS_TIMER);
+  if($("rsFeed"))$("rsFeed").innerHTML="";
+  showStage();loadDay(null);
+  S.a.length>=QS.length?done():ask();
+}
 function rsOpen(){
   showStage();RS_SCENE=true;
   if(lsGet("wo:rs:"+TODAY,null)){rsView(TODAY);return}
@@ -671,8 +677,9 @@ function rsView(key){
   const rr=lsGet("wo:rs:"+key,null);
   $("qn").textContent="REDSHIRT · ROSE BOWL";if($("rsFeed"))$("rsFeed").innerHTML="";
   if(!rr){rsStart();return}
-  $("stage").innerHTML=`<div class="tabs"><button data-r="r" class="on">RESULTS</button><button data-r="l">LEADERBOARD</button><button data-r="a">ARCHIVE</button></div><div id="tc"></div>`;
+  $("stage").innerHTML=`<div class="tabs"><button data-r="r" class="on">RESULTS</button><button data-r="l">LEADERBOARD</button><button data-r="a">ARCHIVE</button><button data-r="d" style="background:#2e9e5b;border-color:#2e9e5b;color:#fff">DAILY</button></div><div id="tc"></div>`;
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.r==="d"){rsGoDaily();return}
     document.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===b));
     b.dataset.r==="r"?rsResTab(key,rr):b.dataset.r==="l"?rsLbTab():rsArcTab();
   });
