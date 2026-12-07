@@ -80,6 +80,19 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .hp{font:13px/1.6 system-ui,sans-serif;color:var(--ink);text-align:left}
 .hp b{color:var(--acc)}
 .hp .ex{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
+#stage.end{height:auto;max-height:76vh}
+#stage.end .big{font-size:clamp(30px,8vw,48px);margin:8px 0 12px}
+#stage.end .sub{font-size:14px}
+#stage.end .li{font-size:17px;padding:11px 0}
+#stage.end .li small{font-size:13px}
+#stage.end .tier{font-size:13px}
+#stage.end p{font-size:17px}
+#stage.end pre{font-size:16px}
+.tmapwrap{position:relative;width:100%;aspect-ratio:2576/1449}
+.tmapwrap img{width:100%;height:100%;display:block}
+.tdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #000;padding:0;cursor:pointer}
+.tdot:hover{transform:scale(1.5)}
+.teamban{font:11px "Press Start 2P",ui-monospace,monospace;color:#fff;text-shadow:2px 2px 0 #000;padding:12px 10px;border-radius:8px;text-align:center;margin:8px 0;border:2px solid #000}
 </style>
 </head>
 <body class="pre">
@@ -91,6 +104,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <button class="sb" id="sbtn">START</button>
   <button class="sb2" id="arc">ARCHIVE</button>
   <button class="sb2" id="rsb" style="background:#b91c1c">REDSHIRT</button>
+  <button class="sb2" id="hubb" style="background:#1f5fbf">TEAM HUB</button>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
@@ -102,7 +116,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 <section class="card" id="stage"></section>
 </main>
 <button class="adm" id="adm" aria-label="Admin">admin</button>
-<div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button><button class="go" id="pnskip" style="background:#7b818c">SKIP</button></div><div class="msg" id="pnm"></div></div></div>
+<div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button></div><div class="msg" id="pnm"></div></div></div>
+<div id="tmap" class="pop" hidden><div class="pbox" style="max-width:640px"><div class="pa-h">PICK YOUR TEAM</div><div class="tmapwrap"><img src="usmap.jpg" alt="US map of FBS teams"><div id="tmdots"></div></div><div class="msg" id="tmlabel"></div><div class="row"><button class="go sm" id="tmgo" disabled>JOIN</button><button class="go sm" id="tmx" style="background:#7b818c">CLOSE</button></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
@@ -206,6 +221,12 @@ if(!DEV){DEV=Math.random().toString(36).slice(2)+Date.now().toString(36);try{loc
 let PROF=Object.assign({name:"",streak:0,best:0,last:"",played:0,skin:"classic"},lsGet("wo:profile",{}));
 const saveProf=()=>lsSet("wo:profile",PROF);
 const skinOf=()=>SKINS[PROF.skin]||SKINS.classic;
+const BANNED_WORDS=["fuck","fucker","fucking","fucked","motherfucker","shit","shitty","bitch","bitches","asshole","bastard","dick","dickhead","cunt","pussy","slut","whore","nigger","nigga","faggot","fag","retard","retarded","cock","piss","wanker","twat","prick","bollocks","ass"];
+function isBanned(name){
+  const tokens=name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const joined=tokens.join("");
+  return BANNED_WORDS.some(w=>tokens.includes(w)||joined===w);
+}
 
 /* ===================== database (shared leaderboard + added days) ===================== */
 let DB=null,DBDAYS={};
@@ -382,6 +403,7 @@ function tick(ts){
 /* ===================== HUD and questions ===================== */
 function hud(){lbl();$("sc").textContent=score()+" / "+QS.length*100}
 function ask(){
+  $("stage").classList.remove("end");
   clearInterval(RS_TIMER);RS_ON=false;RS_SCENE=false;
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();const i=S.a.length;
   if(S.qi!==i){S.qi=i;S.t=Date.now();saveRun()}
@@ -444,11 +466,12 @@ async function sbBump(){
 }
 async function sendAnswers(){
   if(!sbOn()||!CUR)return;
+  if(!PROF.name)return;
   const k="wo:sub:"+TODAY;if(lsGet(k,null))return;lsSet(k,1);
   for(let i=0;i<S.a.length;i++){
     const x=S.a[i];if(x.ti<0)continue;
     try{await fetch(SB_URL+"/rest/v1/rpc/submit_answer",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,q:i+1,a:x.n})})}catch(e){}
-    if(x.ti===4){try{await fetch(SB_URL+"/rest/v1/rpc/submit_heisman",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,q:i+1,dv:DEV,n:PROF.name||"Anonymous"})})}catch(e){}}
+    if(x.ti===4){try{await fetch(SB_URL+"/rest/v1/rpc/submit_heisman",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,q:i+1,dv:DEV,n:PROF.name})})}catch(e){}}
   }
 }
 function finishToday(){
@@ -476,6 +499,7 @@ function possHTML(i){
 }
 function done(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();
+  $("stage").classList.add("end");
   if(CUR&&S.a.length>=QS.length)finishToday();
   $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button><button data-t="rs" style="background:#b91c1c;border-color:#b91c1c;color:#fff">REDSHIRT</button>${CUR?'<button data-t="hb">HEISMAN BOARD</button>':''}</div><div id="tc"></div>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
@@ -549,11 +573,14 @@ function profTab(msg){
   $("tc").innerHTML=`<div class="sub">YOUR PROFILE</div>
   ${PROF.name?`<div class="big" style="font-size:16px">${esc(PROF.name)}${flame(eff(PROF))}</div>`:""}<div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div><div class="sub">Your name shows on the leaderboard. You can change it anytime.</div>
   <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div><div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div><div class="li"><span>Days played</span><b>${PROF.played||0}</b></div>
+  ${PROF.team?(()=>{const tm=teamOf(PROF.team);const p=tm?tm.primary:"#0c2340",s=tm?tm.secondary:"#e87722";return `<div class="teamban" style="background:linear-gradient(90deg,${p},${s})">${esc(PROF.team)}</div>`})():'<div class="sub">No team yet</div>'}
+  <div class="row" style="margin:6px 0"><button class="go sm" id="pickTeam">PICK TEAM ON MAP</button></div>
   <div class="sub" style="margin-top:12px">SKINS</div>${sk}
   <div class="msg" id="pm">${msg||""}</div>`;
   if($("sv"))$("sv").onclick=async()=>{
     const v=$("nm").value.trim().slice(0,20);
     if(v.length<2){$("pm").textContent="Use at least 2 characters.";return}
+    if(isBanned(v)){$("pm").textContent="That name isn’t allowed. Pick another.";return}
     PROF.name=v;saveProf();$("pm").textContent="Saving…";
     const ok=await pushLB();
     profTab(ok?"You’re on the leaderboard!":"Name saved on this device. The shared leaderboard isn’t reachable right now.");
@@ -562,6 +589,7 @@ function profTab(msg){
     if(!PROF.name){$("pm").textContent="Save a display name first.";return}
     PROF.skin=b.dataset.s;saveProf();profTab("Skin equipped.");
   });
+  if($("pickTeam"))$("pickTeam").onclick=openTeamMap;
 }
 
 function skinsTab(msg){
@@ -590,7 +618,7 @@ function suggest(qi){
   };
 }
 /* ===================== REDSHIRT mode (name as many as you can in 90 seconds) ===================== */
-let RS_ON=false,RS_SCENE=false,RS_END=0,RS_TIMER=null,RS_FOUND=[],RS_SCORE=0,RS_POOL=[],RS_LEN=90;
+let RS_DATE=TODAY,RS_ON=false,RS_SCENE=false,RS_END=0,RS_TIMER=null,RS_FOUND=[],RS_SCORE=0,RS_POOL=[],RS_LEN=90;
 const RS_DAYS={
 "2026-12-05":{
  "q": "Name a FCS or FBS team whose mascot/nickname isn't an animal.",
@@ -606,8 +634,8 @@ const RS_QUESTION={
   q:"TEST (mechanics only): Name a school.",
   pool:build({kind:"team",common:"Ohio State|OSU, Michigan|UM",fcs:"Oklahoma|OU",mid:"Iowa|IA, Rutgers|RU",p4:"Penn State|PSU",heisman:"Minnesota|MINN"})
 };
-function rsQuestion(){
-  const d=RS_DAYS[TODAY];
+function rsQuestion(day){
+  const d=RS_DAYS[day||TODAY];
   return d?{q:d.q,pool:build(d)}:RS_QUESTION;
 }
 function rsFrame(){
@@ -650,14 +678,15 @@ function rsGoDaily(){
   S.a.length>=QS.length?done():ask();
 }
 function rsOpen(){
-  showStage();RS_SCENE=true;
+  showStage();RS_SCENE=true;RS_DATE=TODAY;
   if(lsGet("wo:rs:"+TODAY,null)){rsView(TODAY);return}
   rsStart();
 }
 function rsStart(){
+  $("stage").classList.remove("end");
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);
   clearInterval(RS_TIMER);RS_ON=true;RS_FOUND=[];RS_SCORE=0;
-  const Q=rsQuestion();RS_POOL=Q.pool;
+  const Q=rsQuestion(RS_DATE);RS_POOL=Q.pool;
   RS_END=Date.now()+RS_LEN*1000;
   $("stage").innerHTML=`<div class="tb"><span class="sub">REDSHIRT</span><b id="tm">${RS_LEN}</b></div><div class="tbar"><i id="tf"></i></div><h2 class="q">${esc(Q.q)}</h2>
   <div class="row"><input id="in" placeholder="Type a school" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="go" id="go">ENTER</button></div>
@@ -694,14 +723,18 @@ function rsSubmit(){
   $("sc").textContent=RS_SCORE+" pts";
   chime(r.x.ti);
 }
+let PENDING_RS=null;
 function rsEnd(){
   if(!RS_ON)return;
   RS_ON=false;clearInterval(RS_TIMER);
   $("rsFeed").innerHTML="";
-  lsSet("wo:rs:"+TODAY,{score:RS_SCORE,found:RS_FOUND,q:rsQuestion().q});
-  rsView(TODAY);
+  lsSet("wo:rs:"+RS_DATE,{score:RS_SCORE,found:RS_FOUND,q:rsQuestion(RS_DATE).q});
+  if(RS_DATE===TODAY){const rr={score:RS_SCORE,found:RS_FOUND};if(PROF.name)rsPush(rr);else{PENDING_RS=rr;showNamePopup()}}
+  rsView(RS_DATE);
 }
 function rsView(key){
+  RS_DATE=key;
+  $("stage").classList.add("end");
   const rr=lsGet("wo:rs:"+key,null);
   $("qn").textContent="REDSHIRT · ROSE BOWL";if($("rsFeed"))$("rsFeed").innerHTML="";
   if(!rr){rsStart();return}
@@ -716,7 +749,7 @@ function rsView(key){
 function rsResTab(key,rr){
   const found=(rr.found||[]).map(f=>`<div class="li"><div>${esc(f.n)}</div><div>+${f.p}</div></div>`).join("")||"<div class='msg'>No schools named.</div>";
   $("tc").innerHTML=`<div class="sub">REDSHIRT · ${esc(key)}</div><div class="big">${rr.score} pts</div><div class="msg">${(rr.found||[]).length} schools in 90 seconds</div>${found}
-  ${key===TODAY?`<div class="row" style="margin-top:10px"><button class="go sm" id="rsSub">SUBMIT SCORE</button> <button class="go sm" id="rsRe" style="background:#7b818c">RESTART</button></div><div class="msg" id="rsm"></div>`:""}`;
+  ${key===TODAY?`<div class="row" style="margin-top:10px"><button class="go sm" id="rsRe" style="background:#7b818c">RESTART</button></div><div class="msg" id="rsm"></div>`:""}`;
   if($("rsSub"))$("rsSub").onclick=()=>rsPush(rr);
   if($("rsRe"))$("rsRe").onclick=()=>{
     const pw=prompt("Enter the admin password to restart Redshirt:");
@@ -727,11 +760,11 @@ function rsResTab(key,rr){
   };
 }
 async function rsPush(rr){
-  if(!PROF.name){$("rsm").textContent="Save a display name in Profile first.";return}
-  if(!sbOn()){$("rsm").textContent="The leaderboard isn’t connected.";return}
+  if(!PROF.name){if($("rsm"))$("rsm").textContent="Save a display name in Profile first.";return}
+  if(!sbOn()){if($("rsm"))$("rsm").textContent="The leaderboard isn’t connected.";return}
   try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_rs",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:TODAY,dv:DEV,n:PROF.name,s:rr.score,c:(rr.found||[]).length})});
-    if(!r.ok)throw new Error(r.status);$("rsm").textContent="On the Redshirt leaderboard!";
-  }catch(e){$("rsm").textContent="Couldn’t reach the leaderboard. Try again."}
+    if(!r.ok)throw new Error(r.status);if($("rsm"))$("rsm").textContent="On the Redshirt leaderboard!";
+  }catch(e){if($("rsm"))$("rsm").textContent="Couldn’t reach the leaderboard. Try again."}
 }
 async function rsLbTab(){
   $("tc").innerHTML=`<div class="sub">REDSHIRT · TODAY’S TOP 100</div><div class="msg" id="rlm">Loading…</div><div id="rll"></div>`;
@@ -742,9 +775,48 @@ async function rsLbTab(){
   }catch(e){$("rlm").textContent="Couldn’t load the Redshirt leaderboard ("+(e.message||e)+"). Check that the Redshirt database setup has been run."}
 }
 function rsArcTab(){
-  const keys=Object.keys(localStorage).filter(k=>k.startsWith("wo:rs:")&&k!=="wo:rs:"+TODAY).map(k=>k.slice(6)).sort().reverse();
-  $("tc").innerHTML=`<div class="sub">REDSHIRT · PAST DAYS</div>`+(keys.length?keys.map(k=>{const rr=lsGet("wo:rs:"+k,{score:0});return `<div class="li rsa" data-k="${esc(k)}"><div>${esc(k)}</div><div><b>${rr.score}</b> pts</div></div>`}).join(""):"<div class='msg'>No past Redshirt games yet.</div>");
+  const days=new Set([...Object.keys(RS_DAYS),...Object.keys(localStorage).filter(k=>k.startsWith("wo:rs:")).map(k=>k.slice(6))]);
+  const keys=[...days].filter(k=>k<TODAY).sort().reverse();
+  $("tc").innerHTML=`<div class="sub">REDSHIRT · PAST DAYS</div>`+(keys.length?keys.map(k=>{const rr=lsGet("wo:rs:"+k,null);
+    return `<div class="li rsa" data-k="${esc(k)}"><div>${esc(k)}<small>${rr?"Played":"Not played yet"}</small></div><div>${rr?"<b>"+rr.score+"</b> pts":"▶"}</div></div>`}).join(""):"<div class='msg'>No past Redshirt games yet.</div>");
   document.querySelectorAll(".rsa").forEach(el=>el.onclick=()=>rsView(el.dataset.k));
+}
+/* ===================== FBS_TEAMS: picker map, profile team, team hub (FBS only) ===================== */
+let FBS_TEAMS=[];
+function teamOf(name){return FBS_TEAMS.find(x=>x.name===name)||null}
+function openTeamMap(){
+  if(!FBS_TEAMS.length){alert("The team map didn’t load. Refresh the page and try again.");return}
+  const box=$("tmdots");let pick=null;
+  box.innerHTML=FBS_TEAMS.map((x,i)=>`<button class="tdot" data-i="${i}" title="${esc(x.name)}" style="left:${x.x}%;top:${x.y}%;background:${x.primary}"></button>`).join("");
+  $("tmlabel").textContent="Tap a dot to choose your team";$("tmgo").disabled=true;
+  box.querySelectorAll(".tdot").forEach(b=>b.onclick=()=>{pick=FBS_TEAMS[+b.dataset.i];$("tmlabel").textContent=pick.name+" · "+pick.nickname;$("tmgo").disabled=false});
+  $("tmgo").onclick=()=>{
+    if(!pick)return;
+    if(!PROF.name){alert("Save a display name in Profile first.");return}
+    $("tmap").hidden=true;setTeam(pick.name);
+  };
+  $("tmx").onclick=()=>{$("tmap").hidden=true};
+  $("tmap").hidden=false;
+}
+async function setTeam(name){
+  PROF.team=name;saveProf();
+  if(sbOn()&&PROF.name){try{await fetch(SB_URL+"/rest/v1/rpc/set_team",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,t:name,n:PROF.name})})}catch(e){}}
+  if(TAB==="p")profTab("Team saved: "+name);
+}
+async function hubTab(){
+  $("tc").innerHTML=`<div class="sub">TEAM HUB · PEOPLE PER TEAM</div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
+  let rows=[];
+  if(sbOn()){try{rows=await sbGet("team_members?select=team")}catch(e){$("hm").textContent="Couldn’t load team counts.";return}}
+  if(TAB!=="hub")return;
+  const counts={};rows.forEach(r=>counts[r.team]=(counts[r.team]||0)+1);
+  const max=Math.max(1,...Object.values(counts));
+  const list=FBS_TEAMS.map(x=>({x,c:counts[x.name]||0})).sort((a,b)=>b.c-a.c||a.x.name.localeCompare(b.x.name));
+  $("hm").textContent=PROF.team?"Your team: "+PROF.team:"You haven’t picked a team yet. Tap a team below to join it.";
+  $("hl").innerHTML=list.map(({x,c})=>`<div class="li hubrow" data-n="${esc(x.name)}" style="cursor:pointer"><div style="flex:1"><b style="color:${x.primary}">${esc(x.name)}</b> <small>${esc(x.nickname)}</small><div style="height:8px;border-radius:4px;background:var(--chip);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${c/max*100}%;background:${x.primary}"></i></div></div><div style="margin-left:10px"><b>${c}</b></div></div>`).join("");
+  document.querySelectorAll(".hubrow").forEach(r=>r.onclick=()=>{
+    if(!PROF.name){alert("Save a display name in Profile first.");return}
+    if(confirm("Join "+r.dataset.n+"?"))setTeam(r.dataset.n).then(()=>hubTab());
+  });
 }
 /* ===================== admin (password protected) ===================== */
 function showStage(){if($("start"))$("start").remove();document.body.classList.remove("pre")}
@@ -847,6 +919,8 @@ startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("rsb").onclick=rsOpen;
+$("hubb").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">TEAM HUB</button></div><div id="tc"></div>`;TAB="hub";hubTab()};
+$("tmx").onclick=()=>{$("tmap").hidden=true};
 const HELP={
  daily:{t:"HOW TO PLAY WALK ON DAILY",b:`
 <p>Seven college football questions every day. You have <b>25 seconds</b> for each one.</p>
@@ -872,12 +946,15 @@ $("adm").onclick=adminGate;
 $("pns").onclick=async()=>{
   const v=$("pn").value.trim().slice(0,20);
   if(v.length<2){$("pnm").textContent="Use at least 2 characters.";return}
+  if(isBanned(v)){$("pnm").textContent="That name isn’t allowed. Pick another.";return}
   PROF.name=v;saveProf();$("pnm").textContent="Saving…";
   const ok=await pushLB();
   $("pop").hidden=true;
   if($("m"))$("m").textContent=ok?"You’re on the leaderboard!":"Name saved. The leaderboard couldn’t be reached right now.";
+  if(PENDING_RS){const r=PENDING_RS;PENDING_RS=null;rsPush(r)}
+  sendAnswers();
 };
-$("pnskip").onclick=()=>{$("pop").hidden=true};
+
 $("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
 if(TEST_MODE){$("rst").style.display="";$("rst").onclick=()=>{if(!CUR){alert("Past games can’t be replayed.");return}const pw=prompt("Enter the admin password to reset this run:");if(pw===null||pw!==ADMIN_PW){if(pw!==null)alert("Wrong password.");return}S={a:[]};saveRun();dp=tg=0;P=[];showStage();ask()}}
 requestAnimationFrame(tick);
@@ -886,6 +963,7 @@ sbCount();
   try{if(window.claude&&claude.use)DB=await claude.use("db")}catch(e){DB=null}
   if(DB){try{const s=await DB.collection("days").get();s.docs.forEach(d=>{const v=d.data();if(v&&v.qs)DBDAYS[d.id]=v.qs});const keep=CUR?null:PLAY;loadDay(keep);startLabel()}catch(e){}}
   try{const rr=await fetch("redshirt.json",{cache:"no-store"});if(rr.ok){const j=await rr.json();Object.keys(j).forEach(k=>{RS_DAYS[k]=j[k]})}}catch(e){}
+  try{const tr=await fetch("teams.json",{cache:"no-store"});if(tr.ok){FBS_TEAMS=(await tr.json()).teams}}catch(e){}
   try{const r=await fetch("questions.json",{cache:"no-store"});if(!r.ok)throw new Error("file returned HTTP "+r.status);const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}catch(e){QERR=String(e.message||e);startLabel()}
 })();
 </script>
