@@ -802,21 +802,20 @@ async function setTeam(name){
   PROF.team=name;saveProf();
   if(sbOn()&&PROF.name){try{await fetch(SB_URL+"/rest/v1/rpc/set_team",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,t:name,n:PROF.name})})}catch(e){}}
   if(TAB==="p")profTab("Team saved: "+name);
+  if(TAB==="hub")hubTab();
 }
 async function hubTab(){
-  $("tc").innerHTML=`<div class="sub">TEAM HUB · PEOPLE PER TEAM</div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
+  $("tc").innerHTML=`<div class="sub">TEAM HUB · PEOPLE PER TEAM</div><div class="row" style="margin:8px 0"><button class="go sm" id="hubPick">PICK TEAM ON MAP</button><button class="go sm" id="hubBack" style="background:#7b818c">BACK</button></div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
+  $("hubBack").onclick=()=>location.reload();
+  $("hubPick").onclick=()=>openTeamMap();
   let rows=[];
   if(sbOn()){try{rows=await sbGet("team_members?select=team")}catch(e){$("hm").textContent="Couldn’t load team counts.";return}}
   if(TAB!=="hub")return;
   const counts={};rows.forEach(r=>counts[r.team]=(counts[r.team]||0)+1);
   const max=Math.max(1,...Object.values(counts));
   const list=FBS_TEAMS.map(x=>({x,c:counts[x.name]||0})).sort((a,b)=>b.c-a.c||a.x.name.localeCompare(b.x.name));
-  $("hm").textContent=PROF.team?"Your team: "+PROF.team:"You haven’t picked a team yet. Tap a team below to join it.";
+  $("hm").textContent=PROF.team?"Your team: "+PROF.team:"You haven’t picked a team yet. Tap PICK TEAM ON MAP.";
   $("hl").innerHTML=list.map(({x,c})=>`<div class="li hubrow" data-n="${esc(x.name)}" style="cursor:pointer"><div style="flex:1"><b style="color:${x.primary}">${esc(x.name)}</b> <small>${esc(x.nickname)}</small><div style="height:8px;border-radius:4px;background:var(--chip);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${c/max*100}%;background:${x.primary}"></i></div></div><div style="margin-left:10px"><b>${c}</b></div></div>`).join("");
-  document.querySelectorAll(".hubrow").forEach(r=>r.onclick=()=>{
-    if(!PROF.name){alert("Save a display name in Profile first.");return}
-    if(confirm("Join "+r.dataset.n+"?"))setTeam(r.dataset.n).then(()=>hubTab());
-  });
 }
 /* ===================== admin (password protected) ===================== */
 function showStage(){if($("start"))$("start").remove();document.body.classList.remove("pre")}
