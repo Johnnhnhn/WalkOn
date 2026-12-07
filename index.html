@@ -88,8 +88,10 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 #stage.end .tier{font-size:13px}
 #stage.end p{font-size:17px}
 #stage.end pre{font-size:16px}
-.tmapwrap{position:relative;width:100%;aspect-ratio:2576/1449}
-.tmapwrap img{width:100%;height:100%;display:block}
+.tmapwrap{position:relative;width:100%;aspect-ratio:2576/1449;overflow:hidden;touch-action:none;cursor:grab;border-radius:8px;background:#fff}
+#tmcanvas{position:absolute;inset:0;transform-origin:0 0}
+#tmcanvas img{width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+#tmdots{position:absolute;inset:0}
 .tdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #000;padding:0;cursor:pointer}
 .tdot:hover{transform:scale(1.5)}
 .teamban{font:11px "Press Start 2P",ui-monospace,monospace;color:#fff;text-shadow:2px 2px 0 #000;padding:12px 10px;border-radius:8px;text-align:center;margin:8px 0;border:2px solid #000}
@@ -117,7 +119,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 </main>
 <button class="adm" id="adm" aria-label="Admin">admin</button>
 <div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button></div><div class="msg" id="pnm"></div></div></div>
-<div id="tmap" class="pop" hidden><div class="pbox" style="max-width:640px"><div class="pa-h">PICK YOUR TEAM</div><div class="tmapwrap"><img src="usmap.jpg" alt="US map of FBS teams"><div id="tmdots"></div></div><div class="msg" id="tmlabel"></div><div class="row"><button class="go sm" id="tmgo" disabled>JOIN</button><button class="go sm" id="tmx" style="background:#7b818c">CLOSE</button></div></div></div>
+<div id="tmap" class="pop" hidden><div class="pbox" style="max-width:640px"><div class="pa-h">PICK YOUR TEAM</div><input id="tmsearch" placeholder="Search teams" style="width:100%;margin-bottom:8px"><div id="tmlist" style="max-height:55vh;overflow:auto"></div><div class="msg" id="tmlabel"></div><div class="row"><button class="go sm" id="tmgo" disabled>JOIN</button><button class="go sm" id="tmx" style="background:#7b818c">CLOSE</button></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
@@ -574,7 +576,7 @@ function profTab(msg){
   ${PROF.name?`<div class="big" style="font-size:16px">${esc(PROF.name)}${flame(eff(PROF))}</div>`:""}<div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div><div class="sub">Your name shows on the leaderboard. You can change it anytime.</div>
   <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div><div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div><div class="li"><span>Days played</span><b>${PROF.played||0}</b></div>
   ${PROF.team?(()=>{const tm=teamOf(PROF.team);const p=tm?tm.primary:"#0c2340",s=tm?tm.secondary:"#e87722";return `<div class="teamban" style="background:linear-gradient(90deg,${p},${s})">${esc(PROF.team)}</div>`})():'<div class="sub">No team yet</div>'}
-  <div class="row" style="margin:6px 0"><button class="go sm" id="pickTeam">PICK TEAM ON MAP</button></div>
+  <div class="row" style="margin:6px 0"><button class="go" id="pickTeam" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button></div>
   <div class="sub" style="margin-top:12px">SKINS</div>${sk}
   <div class="msg" id="pm">${msg||""}</div>`;
   if($("sv"))$("sv").onclick=async()=>{
@@ -785,11 +787,24 @@ function rsArcTab(){
 let FBS_TEAMS=[];
 function teamOf(name){return FBS_TEAMS.find(x=>x.name===name)||null}
 function openTeamMap(){
-  if(!FBS_TEAMS.length){alert("The team map didn’t load. Refresh the page and try again.");return}
-  const box=$("tmdots");let pick=null;
-  box.innerHTML=FBS_TEAMS.map((x,i)=>`<button class="tdot" data-i="${i}" title="${esc(x.name)}" style="left:${x.x}%;top:${x.y}%;background:${x.primary}"></button>`).join("");
-  $("tmlabel").textContent="Tap a dot to choose your team";$("tmgo").disabled=true;
-  box.querySelectorAll(".tdot").forEach(b=>b.onclick=()=>{pick=FBS_TEAMS[+b.dataset.i];$("tmlabel").textContent=pick.name+" · "+pick.nickname;$("tmgo").disabled=false});
+  if(!FBS_TEAMS.length){alert("The team list didn’t load. Refresh the page and try again.");return}
+  let pick=null;
+  const list=$("tmlist"),search=$("tmsearch");
+  const sorted=[...FBS_TEAMS].sort((x,y)=>x.name.localeCompare(y.name));
+  function draw(q){
+    const f=sorted.filter(x=>(x.name+" "+x.nickname).toLowerCase().includes(q.toLowerCase()));
+    list.innerHTML=f.map(x=>`<div class="li tmrow" data-n="${esc(x.name)}" style="cursor:pointer;${pick&&pick.name===x.name?'background:var(--chip);border-radius:6px;':''}"><div style="flex:1"><b style="color:${x.primary}">${esc(x.name)}</b> <small>${esc(x.nickname)}</small></div><div style="width:22px;height:22px;border-radius:50%;background:${x.primary};border:2px solid ${x.secondary};flex:none"></div></div>`).join("");
+    list.querySelectorAll(".tmrow").forEach(r=>r.onclick=()=>{
+      pick=sorted.find(x=>x.name===r.dataset.n);
+      $("tmlabel").textContent="Selected: "+pick.name+" · "+pick.nickname;
+      $("tmgo").disabled=false;draw(search.value);
+    });
+  }
+  search.value="";
+  search.oninput=()=>draw(search.value);
+  draw("");
+  $("tmlabel").textContent="Tap a team to choose it";
+  $("tmgo").disabled=true;
   $("tmgo").onclick=()=>{
     if(!pick)return;
     if(!PROF.name){alert("Save a display name in Profile first.");return}
@@ -805,7 +820,7 @@ async function setTeam(name){
   if(TAB==="hub")hubTab();
 }
 async function hubTab(){
-  $("tc").innerHTML=`<div class="sub">TEAM HUB · PEOPLE PER TEAM</div><div class="row" style="margin:8px 0"><button class="go sm" id="hubPick">PICK TEAM ON MAP</button><button class="go sm" id="hubBack" style="background:#7b818c">BACK</button></div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
+  $("tc").innerHTML=`<div class="sub">TEAM HUB · PEOPLE PER TEAM</div><div class="row" style="margin:8px 0"><button class="go" id="hubPick" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button><button class="go sm" id="hubBack" style="background:#7b818c">BACK</button></div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
   $("hubBack").onclick=()=>location.reload();
   $("hubPick").onclick=()=>openTeamMap();
   let rows=[];
@@ -814,7 +829,7 @@ async function hubTab(){
   const counts={};rows.forEach(r=>counts[r.team]=(counts[r.team]||0)+1);
   const max=Math.max(1,...Object.values(counts));
   const list=FBS_TEAMS.map(x=>({x,c:counts[x.name]||0})).sort((a,b)=>b.c-a.c||a.x.name.localeCompare(b.x.name));
-  $("hm").textContent=PROF.team?"Your team: "+PROF.team:"You haven’t picked a team yet. Tap PICK TEAM ON MAP.";
+  $("hm").textContent=PROF.team?"Your team: "+PROF.team:"You haven’t picked a team yet. Tap PICK YOUR TEAM.";
   $("hl").innerHTML=list.map(({x,c})=>`<div class="li hubrow" data-n="${esc(x.name)}" style="cursor:pointer"><div style="flex:1"><b style="color:${x.primary}">${esc(x.name)}</b> <small>${esc(x.nickname)}</small><div style="height:8px;border-radius:4px;background:var(--chip);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${c/max*100}%;background:${x.primary}"></i></div></div><div style="margin-left:10px"><b>${c}</b></div></div>`).join("");
 }
 /* ===================== admin (password protected) ===================== */
