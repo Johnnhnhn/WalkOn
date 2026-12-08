@@ -54,7 +54,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .fl b{font:10px "Press Start 2P",ui-monospace,monospace;color:#ff8a1f}
 .desc{font-size:19px;color:#fff;text-shadow:2px 2px 0 #0c2340;margin-top:-4px}
 .adm{position:fixed;right:8px;bottom:6px;z-index:9;font:7px "Press Start 2P",ui-monospace,monospace;padding:5px 7px;border-radius:4px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;opacity:.6;cursor:pointer}
-#start{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(5,11,30,.1),rgba(5,11,30,.62));color:#fff}
+#start{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;gap:18px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,rgba(5,11,30,.1),rgba(5,11,30,.62));color:#fff}
 .logo{font-family:"Press Start 2P",ui-monospace,Menlo,monospace;line-height:1.05}
 .l0{font-size:clamp(34px,9vw,64px);margin-bottom:6px}
 .l1{font-size:clamp(64px,19vw,150px);color:#ff9a4d;text-shadow:4px 4px 0 #0c2340,8px 8px 0 rgba(12,35,64,.55)}
@@ -115,8 +115,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <button class="sb2" id="profb" style="background:#6d28d9">PROFILE</button>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
-  <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
   <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="fbl" style="font-size:7px">Feedback</a></div>
+  <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
 </div>
 <main>
 <header><div><h1>WALK <b>ON</b></h1><div id="date"></div></div><div class="hb"><button class="ib" id="rst" title="Reset this run (testing)" style="display:none">↻</button><button class="ib" id="mute" aria-label="Toggle sound">🔊</button></div></header>
