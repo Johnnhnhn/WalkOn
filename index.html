@@ -630,6 +630,10 @@ async function loadProfileExtras(){
     const acc=await sbGet("accounts?device=eq."+DEV+"&select=seq");
     if(acc[0]){PROF.seq=acc[0].seq;saveProf();if($("pbadge"))$("pbadge").textContent=badgeFor(PROF.seq)}
     let tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
+    if(!tm[0]&&PROF.team){
+      await fetch(SB_URL+"/rest/v1/rpc/set_team",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,t:PROF.team,n:PROF.name||""})});
+      tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
+    }
     if(tm[0]&&!tm[0].jersey){
       await fetch(SB_URL+"/rest/v1/rpc/set_team",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,t:tm[0].team,n:PROF.name||""})});
       tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
