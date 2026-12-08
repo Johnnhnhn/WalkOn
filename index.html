@@ -100,6 +100,13 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .pname{font-size:20px;font-weight:800}
 .pteam{font-size:14px;font-weight:700;margin-top:2px}
 .pbadge{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:6px;background:rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;text-shadow:none}
+.sec{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.sec .sb2{width:100%;max-width:340px}
+@media (min-width:700px) and (min-height:640px){
+  #start{overflow:hidden;gap:12px}
+  .sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(460px,90vw)}
+  .sec .sb2{max-width:none;width:100%}
+}
 </style>
 </head>
 <body class="pre">
@@ -109,10 +116,12 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <div class="stag">The Daily College Football Game</div>
   <div class="desc">The rarest answers get more points!</div>
   <button class="sb" id="sbtn">START</button>
-  <button class="sb2" id="arc">ARCHIVE</button>
-  <button class="sb2" id="rsb" style="background:#b91c1c">REDSHIRT</button>
-  <button class="sb2" id="hubb" style="background:#1f5fbf">TEAM HUB</button>
-  <button class="sb2" id="profb" style="background:#6d28d9">PROFILE</button>
+  <div class="sec">
+    <button class="sb2" id="arc">ARCHIVE</button>
+    <button class="sb2" id="rsb" style="background:#b91c1c">REDSHIRT</button>
+    <button class="sb2" id="hubb" style="background:#1f5fbf">TEAM HUB</button>
+    <button class="sb2" id="profb" style="background:#6d28d9">PROFILE</button>
+  </div>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
   <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="fbl" style="font-size:7px">Feedback</a></div>
