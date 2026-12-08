@@ -20,20 +20,30 @@
   "2026-12-07": {
     "q": "Name a school in California, Texas, Michigan, Ohio, Florida, North Carolina, Alabama, or Illinois.",
     "kind": "team",
-    "common": "USC|USC, UCLA|UCLA, Ohio State|OSU, Texas|UT, Texas A&M|TAMU, Michigan|UM, Florida|UF, Alabama|ALA",
-    "fcs": "Stanford|STAN, Michigan State|MSU, Florida State|FSU, UNC|UNC, Duke|DUKE, Auburn|AUB, California|CAL, Illinois|ILL, Northwestern|NU, Cincinnati|CIN",
-    "mid": "Baylor|BAY, TCU|TCU, Houston|HOU, SMU|SMU, Texas Tech|TTU, Miami (OH)|MOH, Miami (FL)|MIA, UCF|UCF, Wake Forest|WAKE, NC State|NCST, Fresno State|FRES, San Diego State|SDSU, Appalachian State|APP, East Carolina|ECU, Charlotte|CLT, UAB|UAB, Troy|TROY, Jacksonville State|JSU",
-    "p4": "San Jose State|SJSU, Sacramento State|SAC, Texas State|TXST, UTSA|UTSA, UTEP|UTEP, North Texas|UNT, Rice|RICE, Sam Houston|SHSU, Ohio|OHIO, Bowling Green|BGSU, Toledo|TOL, Akron|AKR, Kent State|KENT, South Florida|USF, Florida Atlantic|FAU, FIU|FIU, South Alabama|USA, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU",
+    "common": "USC|USC, UCLA|UCLA, Ohio State|OSU, Texas|TEX, Texas A&M|TAMU, Michigan|MICH, Florida|UF, Alabama|ALA",
+    "fcs": "Stanford|STAN, Michigan State|MSU, Florida State|FSU, UNC, Duke|DUKE, Auburn|AUB, California|CAL, Illinois|ILL, Northwestern|NW, Cincinnati|CIN",
+    "mid": "Baylor|BAY, TCU|TCU, Houston|HOU, SMU|SMU, Texas Tech|TTU, Miami (OH)|MIAOH, Miami (FL)|MIA, UCF|UCF, Wake Forest|WAKE, NC State|NCSU, Fresno State|FRES, San Diego State|SDSU, Appalachian State|App, East Carolina|ECU, Charlotte|CLT, UAB|UAB, Troy|TROY, Jacksonville State|JSU",
+    "p4": "San Jose State|SJSU, Sacramento State|SAC, Texas State|TXST, UTSA|UTSA, UTEP|UTEP, North Texas|UNT, Rice|RICE, Sam Houston|SHSU, Ohio|OH, Bowling Green|BGSU, Toledo|TOL, Akron|AKR, Kent State|KENT, South Florida|USF, Florida Atlantic|FAU, FIU, South Alabama|USA, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU",
     "heisman": "Northern Illinois|NIU"
   },
   "2026-12-08": {
     "q": "Name an FBS college football team that has produced at least one first-round NFL Draft pick.",
     "kind": "team",
-    "common": "Ohio State|OSU, USC|USC, Alabama|ALA, Notre Dame|ND, Miami (FL)|MIA, Florida|UF, Texas|UT, Michigan|UM, LSU|LSU",
+    "common": "Ohio State|OSU, USC|USC, Alabama|ALA, Notre Dame|ND, Miami (FL)|MIA, Florida|UF, Texas|TEX, Michigan|MICH, LSU|LSU",
     "fcs": "Georgia|UGA, Oklahoma|OU, Tennessee|TENN, Florida State|FSU, Penn State|PSU, Clemson|CLEM, Texas A&M|TAMU, UCLA|UCLA, Michigan State|MSU, Nebraska|NEB, Auburn|AUB",
-    "mid": "Washington|UW, Wisconsin|WIS, Arizona State|ASU, California|CAL, North Carolina|UNC, Oregon|UO, Pittsburgh|PITT, Iowa|IOWA, Colorado|CU, Stanford|STAN, Arkansas|ARK, Ole Miss|MISS, Illinois|ILL, Boston College|BC, Missouri|MIZ, Purdue|PUR, Baylor|BAY, Oklahoma State|OKST, Syracuse|SYR",
-    "p4": "NC State|NCST, Maryland|UMD, Minnesota|MINN, TCU|TCU, Kentucky|UK, Louisville|LOU, Mississippi State|MSST, South Carolina|SC, Virginia|UVA, Houston|HOU, Indiana|IU, Virginia Tech|VT, Washington State|WSU, Arizona|ARIZ, BYU|BYU, Utah|UTAH, West Virginia|WVU, Georgia Tech|GT, Northwestern|NU, San Diego State|SDSU, Texas Tech|TTU, Duke|DUKE, Kansas|KU, Vanderbilt|VU, Memphis|MEM, Oregon State|ORST, Rice|RICE, SMU|SMU, Boise State|BOIS, Kansas State|KSU, San Jose State|SJSU, Colorado State|CSU, Fresno State|FRES, Louisiana Tech|LT, Marshall|MRSH, Tulane|TULN, UCF|UCF, Utah State|USU, Wake Forest|WAKE, Southern Miss|USM, Temple|TEM, Tulsa|TLSA, Wyoming|WYO, Army|ARMY, Cincinnati|CIN, Nevada|NEV, North Texas|UNT, Rutgers|RUTG, Texas State|TXST, Central Michigan|CMU, UConn|CONN, East Carolina|ECU, Eastern Michigan|EMU, Iowa State|ISU, Miami (OH)|MIOH, New Mexico|UNM, Northern Illinois|NIU, South Florida|USF, Toledo|TOL, Troy|TROY, UAB|UAB, UMass|UMASS, UTEP|UTEP, Western Michigan|WMU, Bowling Green|BGSU, Buffalo|BUF, Delaware|DEL, Hawaii|HAW, Liberty|LIB, Navy|NAVY, North Dakota State|NDSU, Ohio|OHIO, UTSA|UTSA",
+    "mid": "Washington|WASH, Wisconsin|WIS, Arizona State|ASU, California|CAL, North Carolina|UNC, Oregon|ORE, Pittsburgh|PITT, Iowa|IOWA, Colorado|COLO, Stanford|STAN, Arkansas|ARK, Ole Miss|MISS, Illinois|ILL, Boston College|BC, Missouri|MIZ, Purdue|PUR, Baylor|BAY, Oklahoma State|OKST, Syracuse|SYR",
+    "p4": "NC State|NCSU, Maryland|UMD, Minnesota|MINN, TCU|TCU, Kentucky|UK, Louisville|LOU, Mississippi State|MSST, South Carolina|SC, Virginia|UVA, Houston|HOU, Indiana|IND, Virginia Tech|VT, Washington State|WSU, Arizona|ARIZ, BYU, Utah|UTAH, West Virginia|WVU, Georgia Tech|GT, Northwestern|NW, San Diego State|SDSU, Texas Tech|TTU, Duke|DUKE, Kansas|KU, Vanderbilt|VAN, Memphis|MEM, Oregon State|ORST, Rice|RICE, SMU|SMU, Boise State|BOIS, Kansas State|KSU, San Jose State|SJSU, Colorado State|CSU, Fresno State|FRES, Louisiana Tech|LT, Marshall|MRSH, Tulane|TULN, UCF|UCF, Utah State|USU, Wake Forest|WAKE, Southern Miss|USM, Temple|TEM, Tulsa|TLSA, Wyoming|WYO, Army|ARMY, Cincinnati|CIN, Nevada|NEV, North Texas|UNT, Rutgers|RUTG, Texas State|TXST, Central Michigan|CMU, UConn|CONN, East Carolina|ECU, Eastern Michigan|EMU, Iowa State|ISU, Miami (OH)|MIAOH, New Mexico|UNM, Northern Illinois|NIU, South Florida|USF, Toledo|TOL, Troy|TROY, UAB|UAB, UMass|UMASS, UTEP|UTEP, Western Michigan|WMU, Bowling Green|BGSU, Buffalo|BUF, Delaware|DEL, Hawaii|HAW, Liberty|LIB, Navy|NAVY, North Dakota State|NDSU, Ohio|OH, UTSA|UTSA",
     "heisman": "UL Monroe|ULM",
+    "counts": {}
+  },
+  "2026-12-09": {
+    "q": "Name a G6 team.",
+    "kind": "team",
+    "common": "Memphis|MEM, Boise State|BOIS, Air Force|AFA, Navy|NAVY, Army|ARMY, Toledo|TOL, Appalachian State|APP, Tulane|TULN, Marshall|MRSH, UNLV|UNLV",
+    "fcs": "Charlotte|CLT, Tulsa|TLSA, Ohio|OHIO, Ball State|BALL, Bowling Green|BGSU, Kent State|KENT, Central Michigan|CMU, Miami (OH)|MIOH, Nevada|NEV, New Mexico|UNM, UTEP|UTEP, Wyoming|WYO, Colorado State|CSU, Fresno State|FRES",
+    "mid": "East Carolina|ECU, UAB|UAB, UTSA|UTSA, Rice|RICE, Liberty|LIB, Western Kentucky|WKU, Sam Houston|SHSU, Akron|AKR, Buffalo|BUF, Eastern Michigan|EMU, Louisiana|ULL, Georgia Southern|GASO, Coastal Carolina|CCU, San Diego State|SDSU, Utah State|USU, Washington State|WSU, Western Michigan|WMU",
+    "p4": "Florida Atlantic|FAU, North Texas|UNT, South Florida|USF, Temple|TEM, FIU|FIU, Jacksonville State|JSU, Kennesaw State|KENN, Middle Tennessee|MTSU, Missouri State|MOST, New Mexico State|NMSU, Sacramento State|SAC, UMass|UMASS, Hawaii|HAW, North Dakota State|NDSU, Northern Illinois|NIU, San Jose State|SJSU, Oregon State|ORST, Texas State|TXST, Arkansas State|ARST, Georgia State|GSU, James Madison|JMU, Louisiana Tech|LT, Old Dominion|ODU, South Alabama|USA, Southern Miss|USM, Troy|TROY, UL Monroe|ULM",
+    "heisman": "Delaware|DEL",
     "counts": {}
   }
 }
