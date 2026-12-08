@@ -423,7 +423,7 @@
     {
       "q": "Name a team with an undefeated season after 1970.",
       "kind": "team",
-      "common": "Notre Dame|Fighting Irish, Alabama|Crimson Tide, Michigan|Wolverines, Georgia|Bulldogs, Ohio State|Buckeyes, Oklahoma|Sooners",
+      "common": "Notre Dame|Fighting Irish, Indiana|IU, Alabama|Crimson Tide, Michigan|Wolverines, Georgia|Bulldogs, Ohio State|Buckeyes, Oklahoma|Sooners",
       "fcs": "Miami (FL)|Miami Hurricanes, Nebraska|Cornhuskers, Florida State|FSU|Seminoles, Texas|Longhorns, Tennessee|Volunteers, Washington|Huskies, USC|Southern Cal|Southern California, Auburn, Penn State|Nittany Lions, Clemson, LSU",
       "mid": "Boise State|Broncos, TCU|Horned Frogs, Utah|Utes, Marshall|Thundering Herd, UCF|Central Florida|Knights, Tulane|Green Wave",
       "p4": "BYU|Cougars",
@@ -560,7 +560,7 @@
       "common": "Ohio State|OSU, Penn State|PSU, Michigan State|MSU, Florida State|FSU",
       "fcs": "Oklahoma State|OKST, Arizona State|ASU, Kansas State|KSU, Iowa State|ISU",
       "mid": "Mississippi State|MSST, Washington State|WSU, Oregon State|ORST, Colorado State|CSU",
-      "p4": "Utah State|USU, Fresno State|FRES, San Diego State|SDSU, Boise State|BSU, Kent State|KENT, Ball State|BALL, Georgia State|GAST, Arkansas State|ARST, Appalachian State|APP, Jacksonville State|JSU, Kennesaw State|KENN, Missouri State|MOST, Texas State|TXST, San Jose State|SJSU, New Mexico State|NMSU, NC State|NCST",
+      "p4": "Utah State|USU, Fresno State|FRES, San Diego State|SDSU, Boise State|BSU, Middle Tennessee State|MTSU, Sam Houston|Sam Houston State, Kent State|KENT, Ball State|BALL, Georgia State|GAST, Arkansas State|ARST, Appalachian State|APP, Jacksonville State|JSU, Kennesaw State|KENN, Missouri State|MOST, Texas State|TXST, San Jose State|SJSU, New Mexico State|NMSU, NC State|NCST",
       "heisman": "Sacramento State|SAC",
       "counts": {}
     },
