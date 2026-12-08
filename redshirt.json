@@ -29,38 +29,7 @@
   "2026-12-08": {
     "q": "Name an FBS college football team that has produced at least one first-round NFL Draft pick.",
     "kind": "team",
-    "common": "{
-  "2026-12-05": {
-    "q": "Name a FCS or FBS team whose mascot/nickname isn't an animal.",
-    "kind": "team",
-    "common": "Alabama|ALA|Crimson Tide, Ohio State|OSU|Buckeyes, Notre Dame|ND|Fighting Irish, Oklahoma|OU|Sooners, Tennessee|TENN|Volunteers, Ole Miss|MISS|Rebels, Miami (FL)|MIA|Hurricanes, Texas A&M|TAMU|Aggies",
-    "fcs": "Michigan State|MSU|Spartans, Vanderbilt|VU|Commodores, Nebraska|NEB|Cornhuskers, Florida State|FSU|Seminoles, USC|USC|Trojans, Utah|UTAH|Utes, Indiana|IU|Hoosiers, Purdue|PUR|Boilermakers, Rutgers|RU|Scarlet Knights, UCF|UCF|Knights, West Virginia|WVU|Mountaineers, Iowa State|ISU|Cyclones, Oklahoma State|OKST|Cowboys, Texas Tech|TTU|Red Raiders, Syracuse|SYR|Orange, Wake Forest|WAKE|Demon Deacons, Virginia|UVA|Cavaliers, Virginia Tech|VT|Hokies, North Carolina|UNC|Tar Heels, Duke|DUKE|Blue Devils, Illinois|ILL|Illini, Iowa|IOWA|Hawkeyes",
-    "mid": "Navy|NAVY|Midshipmen, Army|ARMY|Black Knights, Kent State|KENT|Golden Flashes, Toledo|TOL|Rockets, Tulane|TUL|Green Wave, Tulsa|TLSA|Golden Hurricane, Liberty|LIB|Flames, Memphis|MEM|Tigers",
-    "p4": "Central Michigan|CMU|Chippewas, Massachusetts|UMASS|Minutemen, Charlotte|CLT|49ers, North Texas|UNT|Mean Green, Hawaiʻi|HAW|Rainbow Warriors, Louisiana|ULL|Ragin' Cajuns, UTEP|UTEP|Miners, Western Kentucky|WKU|Hilltoppers, UAB|UAB|Blazers, East Carolina|ECU|Pirates, Middle Tennessee|MTSU|Blue Raiders, San Diego State|SDSU|Aztecs, New Mexico State|NMSU|Aggies, Utah State|USU|Aggies, Wyoming|WYO|Cowboys, Appalachian State|APP|Mountaineers, James Madison|JMU|Dukes, Troy|TROY|Trojans, Old Dominion|ODU|Monarchs, San Jose State|SJSU|Spartans, UNLV|UNLV|Rebels",
-    "heisman": "Akron|AKR|Zips"
-  },
-  "2026-12-06": {
-    "q": "Name a FCS or FBS team whose mascot/nickname isn't an animal.",
-    "kind": "team",
-    "common": "Alabama|ALA|Crimson Tide, Ohio State|OSU|Buckeyes, Notre Dame|ND|Fighting Irish, Oklahoma|OU|Sooners, Tennessee|TENN|Volunteers, Ole Miss|MISS|Rebels, Miami (FL)|MIA|Hurricanes, Texas A&M|TAMU|Aggies",
-    "fcs": "Michigan State|MSU|Spartans, Vanderbilt|VU|Commodores, Nebraska|NEB|Cornhuskers, Florida State|FSU|Seminoles, USC|USC|Trojans, Utah|UTAH|Utes, Indiana|IU|Hoosiers, Purdue|PUR|Boilermakers, Rutgers|RU|Scarlet Knights, UCF|UCF|Knights, West Virginia|WVU|Mountaineers, Iowa State|ISU|Cyclones, Oklahoma State|OKST|Cowboys, Texas Tech|TTU|Red Raiders, Syracuse|SYR|Orange, Wake Forest|WAKE|Demon Deacons, Virginia|UVA|Cavaliers, Virginia Tech|VT|Hokies, North Carolina|UNC|Tar Heels, Duke|DUKE|Blue Devils, Illinois|ILL|Illini, Iowa|IOWA|Hawkeyes",
-    "mid": "Navy|NAVY|Midshipmen, Army|ARMY|Black Knights, Kent State|KENT|Golden Flashes, Toledo|TOL|Rockets, Tulane|TUL|Green Wave, Tulsa|TLSA|Golden Hurricane, Liberty|LIB|Flames, Memphis|MEM|Tigers",
-    "p4": "Central Michigan|CMU|Chippewas, Massachusetts|UMASS|Minutemen, Charlotte|CLT|49ers, North Texas|UNT|Mean Green, Hawaiʻi|HAW|Rainbow Warriors, Louisiana|ULL|Ragin' Cajuns, UTEP|UTEP|Miners, Western Kentucky|WKU|Hilltoppers, UAB|UAB|Blazers, East Carolina|ECU|Pirates, Middle Tennessee|MTSU|Blue Raiders, San Diego State|SDSU|Aztecs, New Mexico State|NMSU|Aggies, Utah State|USU|Aggies, Wyoming|WYO|Cowboys, Appalachian State|APP|Mountaineers, James Madison|JMU|Dukes, Troy|TROY|Trojans, Old Dominion|ODU|Monarchs, San Jose State|SJSU|Spartans, UNLV|UNLV|Rebels",
-    "heisman": "Akron|AKR|Zips"
-  },
-  "2026-12-07": {
-    "q": "Name a school in California, Texas, Michigan, Ohio, Florida, North Carolina, Alabama, or Illinois.",
-    "kind": "team",
-    "common": "USC|USC, UCLA|UCLA, Ohio State|OSU, Texas|UT, Texas A&M|TAMU, Michigan|UM, Florida|UF, Alabama|ALA",
-    "fcs": "Stanford|STAN, Michigan State|MSU, Florida State|FSU, UNC|UNC, Duke|DUKE, Auburn|AUB, California|CAL, Illinois|ILL, Northwestern|NU, Cincinnati|CIN",
-    "mid": "Baylor|BAY, TCU|TCU, Houston|HOU, SMU|SMU, Texas Tech|TTU, Miami (OH)|MOH, Miami (FL)|MIA, UCF|UCF, Wake Forest|WAKE, NC State|NCST, Fresno State|FRES, San Diego State|SDSU, Appalachian State|APP, East Carolina|ECU, Charlotte|CLT, UAB|UAB, Troy|TROY, Jacksonville State|JSU",
-    "p4": "San Jose State|SJSU, Sacramento State|SAC, Texas State|TXST, UTSA|UTSA, UTEP|UTEP, North Texas|UNT, Rice|RICE, Sam Houston|SHSU, Ohio|OHIO, Bowling Green|BGSU, Toledo|TOL, Akron|AKR, Kent State|KENT, South Florida|USF, Florida Atlantic|FAU, FIU|FIU, South Alabama|USA, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU",
-    "heisman": "Northern Illinois|NIU"
-  },
-  "2026-12-08": {
-    "q": "Name an FBS college football team that has produced at least one first-round NFL Draft pick.",
-    "kind": "team",
-    "common": "Ohio State|OSU, USC|USC, Alabama|ALA, Notre Dame|ND, Miami (FL)|MIA, Florida|UF, Texas|UT, Michigan|UM, LSU|LSU",
+    "common": "Ohio State|OSU, Alabama|Bama, USC|USC, Notre Dame|ND, Florida|UF, Miami (FL)|Miami, Texas|Texas, Michigan|Michigan, LSU|LSU, Georgia|UGA, Oklahoma|OU, Tennessee|Tennessee, Florida State|FSU, Penn State|PSU, Clemson|Clemson, Auburn|Auburn",
     "fcs": "Texas A&M|TAMU, Nebraska|Nebraska, Oregon|Oregon, UCLA|UCLA, Michigan State|MSU, Washington|UW, Wisconsin|Wisconsin, Pittsburgh|Pitt, North Carolina|UNC, California|Cal, Arizona State|ASU, Ole Miss|Ole Miss, Arkansas|Arkansas, Iowa|Iowa, Colorado|CU, Stanford|Stanford, Oklahoma State|OSU",
     "mid": "Missouri|Mizzou, Illinois|Illinois, Purdue|Purdue, Baylor|Baylor, Syracuse|Cuse, Boston College|BC, NC State|NCSU, Maryland|Maryland, Minnesota|Minnesota, TCU|TCU, Kentucky|UK, Louisville|Louisville, Mississippi State|Miss State, South Carolina|SC, Virginia|UVA, Virginia Tech|VT, West Virginia|WVU, BYU|BYU, Utah|Utah, Houston|UH, Indiana|IU, Georgia Tech|GT, Texas Tech|TTU, Washington State|Wazzu, Arizona|Arizona, Northwestern|NU",
     "p4": "Duke|Duke, Kansas|KU, Vanderbilt|Vandy, Memphis|Memphis, Oregon State|OSU, Rice|Rice, SMU|SMU, Boise State|Boise, Kansas State|K-State, San Diego State|SDSU, San Jose State|SJSU, Eastern Michigan|EMU, Iowa State|ISU, Miami (OH)|Miami OH, New Mexico|UNM, Northern Illinois|NIU, South Florida|USF, Toledo|Toledo, Troy|Troy, UAB|UAB, UMass|UMass, UTEP|UTEP, Western Michigan|WMU, Bowling Green|BGSU, Buffalo|UB, Hawaii|Hawaii, Liberty|Liberty, Navy|Navy, Ohio|Ohio, UTSA|UTSA",
