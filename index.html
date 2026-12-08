@@ -116,7 +116,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
-  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a></div>
+  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="fbl" style="font-size:7px">Feedback</a></div>
 </div>
 <main>
 <header><div><h1>WALK <b>ON</b></h1><div id="date"></div></div><div class="hb"><button class="ib" id="rst" title="Reset this run (testing)" style="display:none">↻</button><button class="ib" id="mute" aria-label="Toggle sound">🔊</button></div></header>
@@ -126,6 +126,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 <button class="adm" id="adm" aria-label="Admin">admin</button>
 <div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button></div><div class="msg" id="pnm"></div></div></div>
 <div id="tmap" class="pop" hidden><div class="pbox" style="max-width:640px"><div class="pa-h">PICK YOUR TEAM</div><input id="tmsearch" placeholder="Search teams" style="width:100%;margin-bottom:8px"><div id="tmlist" style="max-height:55vh;overflow:auto"></div><div class="msg" id="tmlabel"></div><div class="row"><button class="go sm" id="tmgo" disabled>JOIN</button><button class="go sm" id="tmx" style="background:#7b818c">CLOSE</button></div></div></div>
+<div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
@@ -439,13 +440,39 @@ function submit(i,to){
   $("stage").innerHTML=`<div class="sub">${!x?"TIME’S UP":r.fixed?"READ AS":"LOCKED IN"}</div><h2 class="q">${esc(e.n)}</h2><div class="msg">${x?"Running… your rarity is revealed when he stops.":"No points this time."}</div>`;
   chk=setInterval(()=>{if(dp>=tg-.01){clearInterval(chk);reveal(e,lastQ)}},80);
 }
+function rateBlock(){
+  return `<div class="rate" style="margin-top:14px"><div class="sub">HOW GOOD IS THIS QUESTION?</div><div class="row" style="justify-content:center;gap:8px">${[1,2,3,4,5].map(i=>`<button class="go sm rb" data-r="${i}">${i}</button>`).join("")}</div><div class="msg" id="rmsg"></div></div>`;
+}
+function bindRate(){
+  const qi=S.a.length;
+  document.querySelectorAll(".rb").forEach(b=>b.onclick=async()=>{
+    document.querySelectorAll(".rb").forEach(x=>{x.disabled=true;x.style.opacity=x===b?"1":".4"});
+    $("rmsg").textContent="Thanks for rating!";
+    if(sbOn()){try{await fetch(SB_URL+"/rest/v1/rpc/submit_rating",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:PLAY,q:qi,dv:DEV,s:+b.dataset.r})})}catch(e){}}
+  });
+}
+async function sendFb(src,txtId,msgId,day){
+  const v=$(txtId).value.trim();
+  if(!v){$(msgId).textContent="Write something first.";return}
+  if(!sbOn()){$(msgId).textContent="Feedback needs the database. Try again later.";return}
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_feedback",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:day||"",src:src,n:PROF.name||"Anonymous",m:v})});
+    $(msgId).textContent=r.ok?"Thanks! Your feedback was sent.":"Couldn’t send. Try again.";
+    if(r.ok)$(txtId).value="";
+  }catch(e){$(msgId).textContent="Couldn’t reach the database."}
+}
+function attachFeedback(src){
+  const day=src==="redshirt"?RS_DATE:PLAY;
+  $("stage").insertAdjacentHTML("beforeend",`<div class="fbbox" style="margin-top:14px"><div class="sub">ANYTHING TO TELL US ABOUT THIS ${src==="redshirt"?"REDSHIRT":"GAME"}?</div><textarea id="fbt" maxlength="500" placeholder="Share feedback (optional)" style="width:100%;min-height:60px"></textarea><div class="row" style="margin-top:6px"><button class="go sm" id="fbs">SEND</button></div><div class="msg" id="fbm"></div></div>`);
+  $("fbs").onclick=()=>sendFb(src,"fbt","fbm",day);
+}
 function reveal(e,lastQ){
   hud();const t=tp(e);if(e.ti>=0)chime(e.ti);else snd(150,.2,"sawtooth",.03);
   $("stage").innerHTML=`<div class="sub">${e.ti<0?"TIME’S UP":"LOCKED IN"}</div><h2 class="q">${esc(e.n)}</h2>
   <span class="tier t${Math.max(0,e.ti)}">${t.n.toUpperCase()}</span><div class="big">+${t.p}</div>
   <button class="go" id="nx">${lastQ?"SEE RESULTS":"NEXT QUESTION"}</button>
-  <div id="sugbox" style="text-align:right;margin-top:10px"><button class="go sm" id="sug" style="font-size:7px;padding:5px 7px">ADD AN ANSWER WE MISSED</button></div>`;
+  <div id="sugbox" style="text-align:right;margin-top:10px"><button class="go sm" id="sug" style="font-size:7px;padding:5px 7px">ADD AN ANSWER WE MISSED</button></div>${rateBlock()}`;
   $("sug").onclick=()=>suggest(S.a.length-1);
+  bindRate();
   $("nx").onclick=()=>lastQ?done():ask();
 }
 
@@ -512,6 +539,7 @@ function done(){
   $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button><button data-t="rs" style="background:#b91c1c;border-color:#b91c1c;color:#fff">REDSHIRT</button>${CUR?'<button data-t="hb">HEISMAN BOARD</button>':''}</div><div id="tc"></div>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   showTab("r");
+  attachFeedback("daily");
   if(CUR&&S.a.length>=QS.length&&!PROF.name)showNamePopup();
 }
 function showTab(t){
@@ -798,6 +826,7 @@ function rsView(key){
     b.dataset.r==="r"?rsResTab(key,rr):b.dataset.r==="l"?rsLbTab():rsArcTab();
   });
   rsResTab(key,rr);
+  attachFeedback("redshirt");
 }
 function rsResTab(key,rr){
   const found=(rr.found||[]).map(f=>`<div class="li"><div>${esc(f.n)}</div><div>+${f.p}</div></div>`).join("")||"<div class='msg'>No schools named.</div>";
@@ -906,10 +935,24 @@ async function loadSug(){
     });
   }catch(e){el.textContent="Couldn’t load suggestions. Check the database setup."}
 }
+async function loadFbAdmin(){
+  $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">FEEDBACK</div><div id="fbl2" class="msg">Loading…</div><div class="sub" style="margin-top:12px">QUESTION RATINGS (1–5)</div><div id="rtl" class="msg">Loading…</div>`);
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/rpc/get_feedback",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
+    if(!r.ok)throw new Error(r.status);const rows=await r.json();
+    $("fbl2").innerHTML=rows.length?rows.map(x=>`<div class="li"><div>${esc(x.message)}<small>${esc(x.name)} · ${esc(x.source)}${x.day?" · "+esc(x.day):""} · ${new Date(x.created_at).toLocaleString()}</small></div></div>`).join(""):"No feedback yet.";
+  }catch(e){$("fbl2").textContent="Couldn’t load feedback. Check the database setup."}
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/rpc/get_ratings",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
+    if(!r.ok)throw new Error(r.status);const rows=await r.json();
+    $("rtl").innerHTML=rows.length?rows.map(x=>`<div class="li"><div>${esc(x.day)} · Q${x.qi}<small>${x.votes} rating${x.votes==1?"":"s"}</small></div><b>${x.avg}</b></div>`).join(""):"No ratings yet.";
+  }catch(e){$("rtl").textContent="Couldn’t load ratings. Check the database setup."}
+}
 async function openLBAdmin(){
   $("stage").innerHTML=`<div class="sub">REMOVE FROM LEADERBOARD · today</div><div class="msg" id="am">Loading…</div><div id="ral"></div><div class="row" style="margin-top:8px"><button class="go sm" id="axb">BACK</button></div><div class="sub" style="margin-top:12px">PLAYER-SUGGESTED ANSWERS</div><div id="sugl" class="msg">Loading…</div>`;
   $("axb").onclick=()=>location.reload();
   loadSug();
+  loadFbAdmin();
   try{
     const rows=await sbGet("lb_daily?day=eq."+TODAY+"&select=device,name,score&order=score.desc&limit=100");
     $("am").textContent=rows.length?"Tap REMOVE to delete a player’s score for today.":"No scores on the leaderboard today.";
@@ -985,6 +1028,9 @@ $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("rsb").onclick=rsOpen;
 $("profb").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PROFILE</button></div><div id="tc"></div>`;TAB="p";profTab()};
+$("fbl").onclick=e=>{e.preventDefault();$("fbgm").textContent="";$("fbgen").hidden=false};
+$("fbgx").onclick=()=>{$("fbgen").hidden=true};
+$("fbgs").onclick=()=>sendFb("general","fbgt","fbgm","");
 $("hubb").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">TEAM HUB</button></div><div id="tc"></div>`;TAB="hub";hubTab()};
 $("tmx").onclick=()=>{$("tmap").hidden=true};
 const HELP={
