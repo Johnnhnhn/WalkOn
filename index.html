@@ -629,7 +629,11 @@ async function loadProfileExtras(){
   try{
     const acc=await sbGet("accounts?device=eq."+DEV+"&select=seq");
     if(acc[0]){PROF.seq=acc[0].seq;saveProf();if($("pbadge"))$("pbadge").textContent=badgeFor(PROF.seq)}
-    const tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
+    let tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
+    if(tm[0]&&!tm[0].jersey){
+      await fetch(SB_URL+"/rest/v1/rpc/set_team",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,t:tm[0].team,n:PROF.name||""})});
+      tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
+    }
     if(tm[0]&&$("jn"))$("jn").textContent=tm[0].jersey||"–";
     const r=await fetch(SB_URL+"/rest/v1/rpc/my_stats",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,today:TODAY})});
     const s=await r.json();
@@ -644,7 +648,7 @@ function profTab(msg){
   const p=tm?tm.primary:"#0c2340",s=tm?tm.secondary:"#e87722";
   const ink=bannerInk(p,s);
   $("tc").innerHTML=`<div class="sub">YOUR PROFILE</div>
-  <div class="pbanner" style="background:linear-gradient(90deg,${p},${s});color:${ink.c};text-shadow:${ink.sh}"><div class="pnum">#<span id="jn">–</span></div><div class="pname">${esc(PROF.name||"Pick a name below")}</div><div class="pteam">${PROF.team?esc(PROF.team):"No team yet"}</div><div class="pbadge" id="pbadge">${badgeFor(PROF.seq)}</div></div>
+  <div class="pbanner" style="background:linear-gradient(90deg,${p},${s});color:${ink.c};text-shadow:${ink.sh}"><div class="pnum">#<span id="jn">–</span></div><div class="pname">${esc(PROF.name||"Pick a name below")}</div><div class="pteam">${PROF.team?esc(PROF.team)+(tm?" · "+esc(tm.nickname):""):"No team yet"}</div><div class="pbadge" id="pbadge">${badgeFor(PROF.seq)}</div></div>
   <div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div>
   <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div>
   <div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div>
