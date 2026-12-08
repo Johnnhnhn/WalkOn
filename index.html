@@ -649,10 +649,10 @@ function profTab(msg){
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
     return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
   const tm=PROF.team?teamOf(PROF.team):null;
-  const p=tm?tm.primary:"#0c2340",s=tm?tm.secondary:"#e87722";
-  const ink=bannerInk(p,s);
+  const p=tm?tm.primary:"#000000",s=tm?tm.secondary:"#000000";
+  const ink=tm?bannerInk(p,s):{c:"#fff",sh:"2px 2px 0 #000"};
   $("tc").innerHTML=`<div class="sub">YOUR PROFILE</div>
-  <div class="pbanner" style="background:linear-gradient(90deg,${p},${s});color:${ink.c};text-shadow:${ink.sh}"><div class="pnum">#<span id="jn">–</span></div><div class="pname">${esc(PROF.name||"Pick a name below")}</div><div class="pteam">${PROF.team?esc(PROF.team)+(tm?" · "+esc(tm.nickname):""):"No team yet"}</div><div class="pbadge" id="pbadge">${badgeFor(PROF.seq)}</div></div>
+  <div class="pbanner" style="background:linear-gradient(90deg,${p},${s});color:${ink.c};text-shadow:${ink.sh}"><div class="pnum">#<span id="jn">–</span></div><div class="pname">${esc(PROF.name||"Pick a name below")}</div>${PROF.team?`<div class="pteam">${esc(PROF.team)}${tm?" · "+esc(tm.nickname):""}</div>`:""}<div class="pbadge" id="pbadge">${badgeFor(PROF.seq)}</div></div>
   <div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div>
   <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div>
   <div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div>
@@ -1086,6 +1086,7 @@ sbCount();
   try{if(window.claude&&claude.use)DB=await claude.use("db")}catch(e){DB=null}
   if(DB){try{const s=await DB.collection("days").get();s.docs.forEach(d=>{const v=d.data();if(v&&v.qs)DBDAYS[d.id]=v.qs});const keep=CUR?null:PLAY;loadDay(keep);startLabel()}catch(e){}}
   try{const rr=await fetch("redshirt.json",{cache:"no-store"});if(rr.ok){const j=await rr.json();Object.keys(j).forEach(k=>{RS_DAYS[k]=j[k]})}}catch(e){}
+  if(PROF.name)regAccount();
   try{const tr=await fetch("teams.json",{cache:"no-store"});if(tr.ok){FBS_TEAMS=(await tr.json()).teams}}catch(e){}
   try{const r=await fetch("questions.json",{cache:"no-store"});if(!r.ok)throw new Error("file returned HTTP "+r.status);const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}catch(e){QERR=String(e.message||e);startLabel()}
 })();
