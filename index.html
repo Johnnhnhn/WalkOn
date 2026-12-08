@@ -663,7 +663,9 @@ function profTab(msg){
   <div class="li"><span>#1 finishes</span><b id="st_one">–</b></div>
   <div class="row" style="margin:6px 0"><button class="go" id="pickTeam" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button></div>
   <div class="sub" style="margin-top:12px">SKINS</div>${sk}
+  <div class="row" style="margin-top:12px"><button class="go sm" id="profBack" style="background:#7b818c">BACK</button></div>
   <div class="msg" id="pm">${msg||""}</div>`;
+  $("profBack").onclick=()=>location.reload();
   if($("sv"))$("sv").onclick=async()=>{
     const v=$("nm").value.trim().slice(0,20);
     if(v.length<2){$("pm").textContent="Use at least 2 characters.";return}
