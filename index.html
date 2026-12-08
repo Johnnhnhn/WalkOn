@@ -95,6 +95,11 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .tdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #000;padding:0;cursor:pointer}
 .tdot:hover{transform:scale(1.5)}
 .teamban{font:11px "Press Start 2P",ui-monospace,monospace;color:#fff;text-shadow:2px 2px 0 #000;padding:12px 10px;border-radius:8px;text-align:center;margin:8px 0;border:2px solid #000}
+.pbanner{padding:16px 12px;border-radius:12px;border:3px solid #000;text-align:center;margin:8px 0;font-family:system-ui,sans-serif}
+.pnum{font:26px "Press Start 2P",ui-monospace,monospace;margin-bottom:6px}
+.pname{font-size:20px;font-weight:800}
+.pteam{font-size:14px;font-weight:700;margin-top:2px}
+.pbadge{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:6px;background:rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;text-shadow:none}
 </style>
 </head>
 <body class="pre">
@@ -107,6 +112,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   <button class="sb2" id="arc">ARCHIVE</button>
   <button class="sb2" id="rsb" style="background:#b91c1c">REDSHIRT</button>
   <button class="sb2" id="hubb" style="background:#1f5fbf">TEAM HUB</button>
+  <button class="sb2" id="profb" style="background:#6d28d9">PROFILE</button>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
@@ -569,13 +575,56 @@ async function lbTab(){
     $("lbl").innerHTML=rows.map((r,i)=>`<div class="li"><div>${i+1}. ${esc(r.name)}${flame(r.streak)}</div><div><b>${r.score}</b></div></div>`).join("");
   }catch(e){$("lbm").textContent="Couldn’t load the leaderboard. Try again in a moment."}
 }
+function lumOf(h){
+  const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));
+  return .2126*c[0]+.7152*c[1]+.0722*c[2];
+}
+function bannerInk(p,s){
+  const L=(lumOf(p)+lumOf(s))/2;
+  return L>0.3?{c:"#000",sh:"0 0 3px #fff,0 0 3px #fff"}:{c:"#fff",sh:"2px 2px 0 #000,0 0 6px #000"};
+}
+function badgeFor(seq){
+  if(!seq)return "";
+  if(seq<=100)return "Founding Member";
+  if(seq<=500)return "Generation One";
+  if(seq<=1000)return "Generation Two";
+  if(seq<=10000)return "Generation Four";
+  return "Generation Five";
+}
+async function regAccount(){
+  if(!sbOn()||!PROF.name)return;
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/register_account",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,n:PROF.name})});
+    const s=await r.json();if(typeof s==="number"){PROF.seq=s;saveProf()}}catch(e){}
+}
+async function loadProfileExtras(){
+  if(!sbOn())return;
+  try{
+    const acc=await sbGet("accounts?device=eq."+DEV+"&select=seq");
+    if(acc[0]){PROF.seq=acc[0].seq;saveProf();if($("pbadge"))$("pbadge").textContent=badgeFor(PROF.seq)}
+    const tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
+    if(tm[0]&&$("jn"))$("jn").textContent=tm[0].jersey||"–";
+    const r=await fetch(SB_URL+"/rest/v1/rpc/my_stats",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,today:TODAY})});
+    const s=await r.json();
+    const set=(id,v)=>{if($(id))$(id).textContent=v};
+    set("st_best",s.best);set("st_mean",s.mean_rank??"–");set("st_one",s.number_ones);set("st_hm",s.heismans);set("st_days",s.days);
+  }catch(e){}
+}
 function profTab(msg){
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
     return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
+  const tm=PROF.team?teamOf(PROF.team):null;
+  const p=tm?tm.primary:"#0c2340",s=tm?tm.secondary:"#e87722";
+  const ink=bannerInk(p,s);
   $("tc").innerHTML=`<div class="sub">YOUR PROFILE</div>
-  ${PROF.name?`<div class="big" style="font-size:16px">${esc(PROF.name)}${flame(eff(PROF))}</div>`:""}<div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div><div class="sub">Your name shows on the leaderboard. You can change it anytime.</div>
-  <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div><div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div><div class="li"><span>Days played</span><b>${PROF.played||0}</b></div>
-  ${PROF.team?(()=>{const tm=teamOf(PROF.team);const p=tm?tm.primary:"#0c2340",s=tm?tm.secondary:"#e87722";return `<div class="teamban" style="background:linear-gradient(90deg,${p},${s})">${esc(PROF.team)}</div>`})():'<div class="sub">No team yet</div>'}
+  <div class="pbanner" style="background:linear-gradient(90deg,${p},${s});color:${ink.c};text-shadow:${ink.sh}"><div class="pnum">#<span id="jn">–</span></div><div class="pname">${esc(PROF.name||"Pick a name below")}</div><div class="pteam">${PROF.team?esc(PROF.team):"No team yet"}</div><div class="pbadge" id="pbadge">${badgeFor(PROF.seq)}</div></div>
+  <div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div>
+  <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div>
+  <div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div>
+  <div class="li"><span>Days played</span><b id="st_days">–</b></div>
+  <div class="li"><span>Highest score</span><b id="st_best">–</b></div>
+  <div class="li"><span>Heismans found</span><b id="st_hm">–</b></div>
+  <div class="li"><span>Mean leaderboard ranking</span><b id="st_mean">–</b></div>
+  <div class="li"><span>#1 finishes</span><b id="st_one">–</b></div>
   <div class="row" style="margin:6px 0"><button class="go" id="pickTeam" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button></div>
   <div class="sub" style="margin-top:12px">SKINS</div>${sk}
   <div class="msg" id="pm">${msg||""}</div>`;
@@ -585,6 +634,7 @@ function profTab(msg){
     if(isBanned(v)){$("pm").textContent="That name isn’t allowed. Pick another.";return}
     PROF.name=v;saveProf();$("pm").textContent="Saving…";
     const ok=await pushLB();
+    await regAccount();
     profTab(ok?"You’re on the leaderboard!":"Name saved on this device. The shared leaderboard isn’t reachable right now.");
   };
   document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
@@ -592,6 +642,7 @@ function profTab(msg){
     PROF.skin=b.dataset.s;saveProf();profTab("Skin equipped.");
   });
   if($("pickTeam"))$("pickTeam").onclick=openTeamMap;
+  loadProfileExtras();
 }
 
 function skinsTab(msg){
@@ -933,6 +984,7 @@ startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("rsb").onclick=rsOpen;
+$("profb").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PROFILE</button></div><div id="tc"></div>`;TAB="p";profTab()};
 $("hubb").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">TEAM HUB</button></div><div id="tc"></div>`;TAB="hub";hubTab()};
 $("tmx").onclick=()=>{$("tmap").hidden=true};
 const HELP={
@@ -963,6 +1015,7 @@ $("pns").onclick=async()=>{
   if(isBanned(v)){$("pnm").textContent="That name isn’t allowed. Pick another.";return}
   PROF.name=v;saveProf();$("pnm").textContent="Saving…";
   const ok=await pushLB();
+  await regAccount();
   $("pop").hidden=true;
   if($("m"))$("m").textContent=ok?"You’re on the leaderboard!":"Name saved. The leaderboard couldn’t be reached right now.";
   if(PENDING_RS){const r=PENDING_RS;PENDING_RS=null;rsPush(r)}
