@@ -445,17 +445,17 @@
     {
       "q": "Name a State With No Division I FBS Schools (Football Only).",
       "kind": "team",
-      "common": "Alaska|AK, Montana|MT, Idaho|ID",
-      "fcs": "Maine|ME, South Dakota|SD",
-      "mid": "New Hampshire|NH",
-      "p4": "Vermont|VT",
-      "heisman": "Rhode Island|RI",
+      "common": "Alaska, Montana, Idaho",
+      "fcs": "Maine, South Dakota",
+      "mid": "New Hampshire",
+      "p4": "Vermont",
+      "heisman": "Rhode Island",
       "counts": {}
     },
     {
       "q": "Name a School That Moved From FCS to FBS in the Last 20 Years.",
       "kind": "team",
-      "common": "Appalachian State|App State|APP, Georgia Southern|GASO, James Madison|JMU, Coastal Carolina|CCU",
+      "common": "Appalachian State|App State|APP, Georgia Southern|GS, James Madison|JMU, Coastal Carolina|CCU",
       "fcs": "Georgia State|GSU, Liberty|LIB, Texas State|TXST, Charlotte|CLT",
       "mid": "Sam Houston|SHSU, Jacksonville State|JSU, Kennesaw State|KSU, Delaware|UD|Blue Hens, Old Dominion|ODU",
       "p4": "Missouri State|MOST, North Dakota State|NDSU",
@@ -475,11 +475,11 @@
     {
       "q": "Name an FBS School That Has Had a Football Program for Over 100 Years.",
       "kind": "team",
-      "common": "Michigan|UM, Ohio State|OSU, Notre Dame|ND, Alabama|ALA, Nebraska|NEB, Penn State|PSU, Texas|UT, USC|USC",
-      "fcs": "Minnesota|MINN, Iowa|IOWA, Wisconsin|WIS, Washington|UW, Georgia|UGA, Tennessee|TENN, LSU|LSU, Auburn|AUB, Florida|UF, Oklahoma|OU, Illinois|ILL, Kansas|KU, Missouri|MIZ, Stanford|STAN, Kentucky|UK",
-      "mid": "Northwestern|NU, Michigan State|MSU, Indiana|IU, Purdue|PUR, Maryland|MD, North Carolina|UNC, Duke|DUKE, Virginia|UVA, Pittsburgh|PITT, Syracuse|SYR, Vanderbilt|VU, West Virginia|WVU, Army|ARMY, Navy|NAVY, Ole Miss|MISS",
-      "p4": "Texas A&M|TAMU, California|CAL, Georgia Tech|GT, Iowa State|ISU, NC State|NCST, New Mexico|UNM, South Carolina|SC, Utah|UTAH, Utah State|USU, Virginia Tech|VT, Boston College|BC, Colorado|CU, Colorado State|CSU, Washington State|WSU, Oregon State|ORST, Wyoming|WYO, Arkansas|ARK, Oregon|UO, Mississippi State|MSST, Tulsa|TLSA, Arizona State|ASU, TCU|TCU, Arizona|ARIZ, Baylor|BAY, Oklahoma State|OKST, Rice|RICE, UTEP|UTEP, UCLA|UCLA, BYU|BYU, Texas Tech|TTU, Wake Forest|WAKE, Clemson|CLEM, Kansas State|KSU, Tulane|TUL",
-      "heisman": "Rutgers|RU",
+      "common": "Michigan|MICH, Ohio State|OSU, Notre Dame|ND, Alabama|ALA, Nebraska|NEB, Penn State|PSU, Texas|TEX, USC|USC",
+      "fcs": "Minnesota|MINN, Iowa|IOWA, Wisconsin|WIS, Washington|WASH, Georgia|UGA, Tennessee|TENN, LSU|LSU, Auburn|AUB, Florida|UF, Oklahoma|OU, Illinois|ILL, Kansas|KU, Missouri|MIZ, Stanford|STAN, Kentucky|UK",
+      "mid": "Northwestern|NW, Michigan State|MSU, Indiana|IND, Purdue|PUR, Maryland|UMD, North Carolina|UNC, Duke|DUKE, Virginia|UVA, Pittsburgh|PITT, Syracuse|SYR, Vanderbilt|VAN, West Virginia|WVU, Army|ARMY, Navy|NAVY, Ole Miss|MISS",
+      "p4": "Texas A&M|TAMU, California|CAL, Georgia Tech|GT, Iowa State|ISU, NC State|NCSU, New Mexico|UNM, South Carolina|SC, Utah|UTAH, Utah State|USU, Virginia Tech|VT, Boston College|BC, Colorado|COLO, Colorado State|CSU, Washington State|WSU, Oregon State|ORST, Wyoming|WYO, Arkansas|ARK, Oregon|ORE, Mississippi State|MSST, Tulsa|TLSA, Arizona State|ASU, TCU|TCU, Arizona|ARIZ, Baylor|BAY, Oklahoma State|OKST, Rice|RICE, UTEP|UTEP, UCLA|UCLA, BYU, Texas Tech|TTU, Wake Forest|WAKE, Clemson|CLEM, Kansas State|KSU, Tulane|TULN",
+      "heisman": "Rutgers|RUTG",
       "counts": {}
     },
     {
@@ -495,11 +495,11 @@
     {
       "q": "Name a State That Has a School in the Big Ten.",
       "kind": "team",
-      "common": "Michigan|MI, Ohio|OH, California|CA, Pennsylvania|PA",
-      "fcs": "Illinois|IL, Wisconsin|WI, Indiana|IN, Minnesota|MN",
-      "mid": "Iowa|IA, Nebraska|NE, New Jersey|NJ",
-      "p4": "Oregon|OR, Washington|WA",
-      "heisman": "Maryland|MD",
+      "common": "Michigan|MICH, Ohio|OH, California|CAL, Pennsylvania",
+      "fcs": "Illinois|ILL, Wisconsin|WIS, Indiana|IND, Minnesota|MINN",
+      "mid": "Iowa|IOWA, Nebraska|NEB, New Jersey",
+      "p4": "Oregon|ORE, Washington|WASH",
+      "heisman": "Maryland|UMD",
       "counts": {}
     }
   ],
@@ -507,10 +507,10 @@
     {
       "q": "Name a school in the Big Ten, SEC, ACC or Big 12.",
       "kind": "team",
-      "common": "Alabama|ALA, Ohio State|OSU, Michigan|UM, USC|USC, Texas|UT, LSU|LSU, Florida|UF, Georgia|UGA, Clemson|CLEM, Oklahoma|OU, Penn State|PSU",
-      "fcs": "Tennessee|TENN, Auburn|AUB, Florida State|FSU, Miami|MIA, Texas A&M|TAMU, Oregon|UO, Nebraska|NEB, Wisconsin|WIS, Iowa|IOWA, Washington|UW, UCLA|UCLA, Stanford|STAN, Ole Miss|MISS, South Carolina|SC, Kansas|KU",
-      "mid": "Minnesota|MINN, Michigan State|MSU, Illinois|ILL, Indiana|IU, Maryland|MD, Northwestern|NU, Purdue|PUR, Rutgers|RU, Virginia|UVA, North Carolina|UNC, Pittsburgh|PITT, Iowa State|ISU, Georgia Tech|GT, Virginia Tech|VT, Oklahoma State|OKST",
-      "p4": "Kentucky|UK, Arkansas|ARK, Missouri|MIZ, Mississippi State|MSST, Vanderbilt|VU, Louisville|LOU, NC State|NCST, Wake Forest|WAKE, Duke|DUKE, Boston College|BC, California|CAL, SMU|SMU, Colorado|CU, Baylor|BAY, TCU|TCU, Arizona|ARIZ, Arizona State|ASU, BYU|BYU, Cincinnati|CIN, Houston|HOU, Kansas State|KSU, Texas Tech|TTU, UCF|UCF, Utah|UTAH, West Virginia|WVU",
+      "common": "Alabama|ALA, Ohio State|OSU, Michigan|MICH, USC|USC, Texas|TEX, LSU|LSU, Florida|UF, Georgia|UGA, Clemson|CLEM, Oklahoma|OU, Penn State|PSU",
+      "fcs": "Tennessee|TENN, Auburn|AUB, Florida State|FSU, Miami, Texas A&M|TAMU, Oregon|ORE, Nebraska|NEB, Wisconsin|WIS, Iowa|IOWA, Washington|WASH, UCLA|UCLA, Stanford|STAN, Ole Miss|MISS, South Carolina|SC, Kansas|KU",
+      "mid": "Minnesota|MINN, Michigan State|MSU, Illinois|ILL, Indiana|IND, Maryland|UMD, Northwestern|NW, Purdue|PUR, Rutgers|RUTG, Virginia|UVA, North Carolina|UNC, Pittsburgh|PITT, Iowa State|ISU, Georgia Tech|GT, Virginia Tech|VT, Oklahoma State|OKST",
+      "p4": "Kentucky|UK, Arkansas|ARK, Missouri|MIZ, Mississippi State|MSST, Vanderbilt|VAN, Louisville|LOU, NC State|NCSU, Wake Forest|WAKE, Duke|DUKE, Boston College|BC, California|CAL, SMU|SMU, Colorado|COLO, Baylor|BAY, TCU|TCU, Arizona|ARIZ, Arizona State|ASU, BYU, Cincinnati|CIN, Houston|HOU, Kansas State|KSU, Texas Tech|TTU, UCF|UCF, Utah|UTAH, West Virginia|WVU",
       "heisman": "Syracuse|SYR",
       "counts": {}
     },
@@ -519,25 +519,25 @@
       "kind": "team",
       "common": "Alabama|ALA, USC|USC, Oklahoma|OU",
       "fcs": "Florida State|FSU, LSU|LSU, Ohio State|OSU, Florida|UF, Auburn|AUB",
-      "mid": "Nebraska|NEB, Texas A&M|TAMU, Oregon|UO, Louisville|LOU",
-      "p4": "Baylor|BAY, Indiana|IU",
-      "heisman": "Colorado|CU",
+      "mid": "Nebraska|NEB, Texas A&M|TAMU, Oregon|ORE, Louisville|LOU",
+      "p4": "Baylor|BAY, Indiana|IND",
+      "heisman": "Colorado|COLO",
       "counts": {}
     },
     {
       "q": "Name a team that has played in a college football national championship game since 2000.",
       "kind": "team",
-      "common": "Alabama|ALA, Ohio State|OSU, Michigan|UM, Notre Dame|ND",
-      "fcs": "Oklahoma|OU, Florida State|FSU, LSU|LSU, USC|USC, Texas|UT",
+      "common": "Alabama|ALA, Ohio State|OSU, Michigan|MICH, Notre Dame|ND",
+      "fcs": "Oklahoma|OU, Florida State|FSU, LSU|LSU, USC|USC, Texas|TEX",
       "mid": "Florida|UF, Georgia|UGA, Clemson|CLEM, Auburn|AUB",
-      "p4": "Oregon|UO, Miami|MIA, Washington|UW, Indiana|IU, Nebraska|NEB",
+      "p4": "Oregon|ORE, Miami, Washington|WASH, Indiana|IND, Nebraska|NEB",
       "heisman": "TCU|TCU",
       "counts": {}
     },
     {
       "q": "Name a school that joined FBS in the 2010s.",
       "kind": "team",
-      "common": "Appalachian State|APP, Georgia Southern|GASO, Liberty|LIB",
+      "common": "Appalachian State|App, Georgia Southern|GS, Liberty|LIB",
       "fcs": "UAB|UAB, Coastal Carolina|CCU, Georgia State|GSU, UMass|UMASS",
       "mid": "Old Dominion|ODU, South Alabama|USA",
       "p4": "Texas State|TXST, UTSA|UTSA",
@@ -547,10 +547,10 @@
     {
       "q": "Name an FBS school whose first football season was in the 1920s.",
       "kind": "team",
-      "common": "Miami|MIA, Texas Tech|TTU, BYU|BYU",
+      "common": "Miami, Texas Tech|TTU, BYU",
       "fcs": "San Diego State|SDSU",
-      "mid": "Kent State|KENT, Ball State|BALL",
-      "p4": "Appalachian State|APP, Georgia Southern|GASO",
+      "mid": "Kent State|KENT, Ball State|BSU",
+      "p4": "Appalachian State|App, Georgia Southern|GS",
       "heisman": "Fresno State|FRES",
       "counts": {}
     },
@@ -560,17 +560,17 @@
       "common": "Ohio State|OSU, Penn State|PSU, Michigan State|MSU, Florida State|FSU",
       "fcs": "Oklahoma State|OKST, Arizona State|ASU, Kansas State|KSU, Iowa State|ISU",
       "mid": "Mississippi State|MSST, Washington State|WSU, Oregon State|ORST, Colorado State|CSU",
-      "p4": "Utah State|USU, Fresno State|FRES, San Diego State|SDSU, Boise State|BSU, Kent State|KENT, Ball State|BALL, Georgia State|GAST, Arkansas State|ARST, Appalachian State|APP, Jacksonville State|JSU, Kennesaw State|KENN, Missouri State|MOST, Texas State|TXST, San Jose State|SJSU, New Mexico State|NMSU, NC State|NCST",
+      "p4": "Utah State|USU, Fresno State|FRES, San Diego State|SDSU, Boise State|BOIS, Kent State|KENT, Ball State|BSU, Georgia State|GSU, Arkansas State|ARST, Appalachian State|App, Jacksonville State|JSU, Kennesaw State|KSU, Missouri State|MOST, Texas State|TXST, San Jose State|SJSU, New Mexico State|NMSU, NC State|NCSU",
       "heisman": "Sacramento State|SAC",
       "counts": {}
     },
     {
       "q": "Name an FBS school with an enrollment over 30,000.",
       "kind": "team",
-      "common": "Texas A&M|TAMU, Ohio State|OSU, Michigan|UM, Penn State|PSU, Texas|UT, Alabama|ALA, LSU|LSU, Florida|UF, Georgia|UGA, UCF|UCF",
-      "fcs": "Minnesota|MINN, Michigan State|MSU, Indiana|IU, Purdue|PUR, USC|USC, Washington|UW, Wisconsin|WIS, Illinois|ILL, Florida State|FSU, Arizona State|ASU, UCLA|UCLA, Georgia Tech|GT",
-      "mid": "Maryland|MD, Rutgers|RU, Arizona|ARIZ, Houston|HOU, North Texas|UNT, South Florida|USF, Tennessee|TENN, Auburn|AUB, Kentucky|UK, Missouri|MIZ, Colorado|CU, Virginia Tech|VT",
-      "p4": "California|CAL, Cincinnati|CIN, Texas Tech|TTU, NC State|NCST, South Carolina|SC, BYU|BYU, Utah|UTAH, Temple|TEM, Iowa State|ISU, San Diego State|SDSU, San Jose State|SJSU, Colorado State|CSU, UNLV|UNLV, Charlotte|CLT, Georgia State|GAST, Liberty|LIB, Texas State|TXST, UTSA|UTSA, Oregon State|ORST, Florida Atlantic|FAU, FIU|FIU, Kennesaw State|KENN",
+      "common": "Texas A&M|TAMU, Ohio State|OSU, Michigan|MICH, Penn State|PSU, Texas|TEX, Alabama|ALA, LSU|LSU, Florida|UF, Georgia|UGA, UCF|UCF",
+      "fcs": "Minnesota|MINN, Michigan State|MSU, Indiana|IND, Purdue|PUR, USC|USC, Washington|WASH, Wisconsin|WIS, Illinois|ILL, Florida State|FSU, Arizona State|ASU, UCLA|UCLA, Georgia Tech|GT",
+      "mid": "Maryland|UMD, Rutgers|RUTG, Arizona|ARIZ, Houston|HOU, North Texas|UNT, South Florida|USF, Tennessee|TENN, Auburn|AUB, Kentucky|UK, Missouri|MIZ, Colorado|COLO, Virginia Tech|VT",
+      "p4": "California|CAL, Cincinnati|CIN, Texas Tech|TTU, NC State|NCSU, South Carolina|SC, BYU, Utah|UTAH, Temple|TEM, Iowa State|ISU, San Diego State|SDSU, San Jose State|SJSU, Colorado State|CSU, UNLV, Charlotte|CLT, Georgia State|GSU, Liberty|LIB, Texas State|TXST, UTSA|UTSA, Oregon State|ORST, Florida Atlantic|FAU, FIU, Kennesaw State|KSU",
       "heisman": "Sacramento State|SAC",
       "counts": {}
     }
@@ -579,19 +579,19 @@
     {
       "q": "Name a school whose mascot is a bird.",
       "kind": "team",
-      "common": "Iowa, Kansas, Louisville, South Carolina, Virginia Tech|VT, Oregon|ORE",
-      "fcs": "Boston College|BC, Air Force|AF, Ball State|BSU, Georgia Southern|GS, Miami (OH), Rice",
-      "mid": "Bowling Green|BGSU, Eastern Michigan|EMU, Florida Atlantic|FAU, Temple, Southern Miss|USM, Jacksonville State|JSU",
-      "p4": "Louisiana-Monroe|ULM, Delaware|UD, UTSA, Kennesaw State|KENN",
+      "common": "Iowa|IOWA, Kansas|KU, Louisville|LOU, South Carolina|SC, Virginia Tech|VT, Oregon|ORE",
+      "fcs": "Boston College|BC, Air Force|AF, Ball State|BSU, Georgia Southern|GS, Miami (OH)|MIAOH, Rice|RICE",
+      "mid": "Bowling Green|BGSU, Eastern Michigan|EMU, Florida Atlantic|FAU, Temple|TEM, Southern Miss|USM, Jacksonville State|JSU",
+      "p4": "Louisiana-Monroe|ULM, Delaware|DEL, UTSA|UTSA, Kennesaw State|KSU",
       "heisman": "Coastal Carolina|CCU",
       "counts": {}
     },
     {
-      "q": "Name an FBS stadium under 30,000 seats.",
+      "q": "Name a FBS School whose stadium sits less than 30,000 people",
       "kind": "team",
       "common": "Hawaii|HAW, Wyoming|WYO, Nevada|NEV, Ohio|OH, Toledo|TOL, Buffalo|BUF, Georgia Southern|GS, Liberty|LIB, Western Kentucky|WKU",
       "fcs": "Florida International|FIU, Utah State|USU, South Alabama|USA, Coastal Carolina|CCU, Old Dominion|ODU, Kent State|KENT, Louisiana-Monroe|ULM",
-      "mid": "Eastern Michigan|EMU, Ball State|BALL, Delaware|DEL, James Madison|JMU, Louisiana Tech|LT, Middle Tennessee|MTSU, Texas State|TXST, Northern Illinois|NIU, Georgia State|GSU",
+      "mid": "Eastern Michigan|EMU, Ball State|BSU, Delaware|DEL, James Madison|JMU, Louisiana Tech|LT, Middle Tennessee|MTSU, Texas State|TXST, Northern Illinois|NIU, Georgia State|GSU",
       "p4": "San Jose State|SJSU, Charlotte|CLT, Massachusetts|UMass, Missouri State|MOST, Jacksonville State|JSU, North Dakota State|NDSU, Sam Houston|SHSU, New Mexico State|NMSU, Sacramento State|SAC",
       "heisman": "Kennesaw State|KSU",
       "counts": {}
@@ -601,7 +601,7 @@
       "kind": "team",
       "common": "Memphis|MEM, Toledo|TOL",
       "fcs": "Western Kentucky|WKU, Troy|TROY, Appalachian State|App State, Colorado State|CSU",
-      "mid": "South Alabama|USA, Middle Tennessee|MTSU, USF|USF",
+      "mid": "South Alabama|USA, Middle Tennessee|MTSU, USF",
       "p4": "Georgia State|GSU, San Jose State|SJSU",
       "heisman": "New Mexico State|NMSU",
       "counts": {}
@@ -610,7 +610,7 @@
       "q": "Name a college football team located in a state that does not have an NFL team.",
       "kind": "team",
       "common": "Alabama|ALA, Auburn|AUB, Oklahoma|OU, Oregon|ORE, Nebraska|NEB, Iowa|IOWA, Utah|UTAH, Clemson|CLEM, South Carolina|SC",
-      "fcs": "Iowa State|ISU, Kansas|KU, Kansas State|KSU, Kentucky|UK, Louisville|LOU, Ole Miss|MISS, Mississippi State|MSST, Oklahoma State|OKST, Tulsa|TLSA, BYU|BYU",
+      "fcs": "Iowa State|ISU, Kansas|KU, Kansas State|KSU, Kentucky|UK, Louisville|LOU, Ole Miss|MISS, Mississippi State|MSST, Oklahoma State|OKST, Tulsa|TLSA, BYU",
       "mid": "Virginia|UVA, Virginia Tech|VT, West Virginia|WVU, Marshall|MRSH, James Madison|JMU, Liberty|LIB, Old Dominion|ODU, Oregon State|ORST, Utah State|USU, New Mexico|UNM",
       "p4": "UAB|UAB, Troy|TROY, Jacksonville State|JSU, South Alabama|USA, Arkansas|ARK, Arkansas State|ARST, UConn|CONN, Delaware|DEL, Hawaii|HAW, Boise State|BOIS, North Dakota State|NDSU, Western Kentucky|WKU, Southern Miss|USM, Coastal Carolina|CCU, New Mexico State|NMSU",
       "heisman": "Wyoming|WYO",
@@ -620,7 +620,7 @@
       "q": "Name an FBS team that has changed conferences at least twice since 2000.",
       "kind": "team",
       "common": "UCF|UCF, Cincinnati|CIN, Houston|HOU, TCU|TCU, SMU|SMU, Louisville|LOU",
-      "fcs": "Boise State|BOIS, Memphis|MEM, South Florida|USF, Marshall|MRSH, BYU, Rutgers|RU, Colorado|CU",
+      "fcs": "Boise State|BOIS, Memphis|MEM, South Florida|USF, Marshall|MRSH, BYU, Rutgers|RUTG, Colorado|COLO",
       "mid": "Fresno State|FRES, Utah State|USU, North Texas|UNT, Rice|RICE, Tulsa|TLSA, Army|ARMY",
       "p4": "San Jose State|SJSU, UConn|CONN, Temple|TEM, Louisiana-Monroe|ULM, Nevada|NEV, Louisiana Tech|LT, New Mexico State|NMSU, Western Kentucky|WKU, UMass|UMASS, Texas State|TXST, UTSA|UTSA, Charlotte|CLT, Liberty|LIB",
       "heisman": "Old Dominion|ODU",
@@ -639,11 +639,83 @@
     {
       "q": "Name an FBS team that has won a conference championship game since 2015 but has never won a national championship.",
       "kind": "team",
-      "common": "Boise State|BOIS, Cincinnati|CIN, Houston|HOU, Oregon|ORE, Memphis|MEM, Baylor|BAY, Appalachian State|APP, Utah|UTAH",
-      "fcs": "Tulane|TULN, Texas Tech|TTU, Arizona State|ASU, Fresno State|FRES, San Diego State|SDSU, Western Michigan|WMU, UAB, Troy|TROY",
-      "mid": "SMU, Temple|TEM, Toledo|TOL, Northern Illinois|NIU, Miami (OH)|MIAOH, Louisiana|UL, South Florida|USF, UTSA, Liberty|LIB",
+      "common": "Boise State|BOIS, Cincinnati|CIN, Houston|HOU, Oregon|ORE, Memphis|MEM, Baylor|BAY, Appalachian State|App, Utah|UTAH",
+      "fcs": "Tulane|TULN, Texas Tech|TTU, Arizona State|ASU, Fresno State|FRES, San Diego State|SDSU, Western Michigan|WMU, UAB|UAB, Troy|TROY",
+      "mid": "SMU|SMU, Temple|TEM, Toledo|TOL, Northern Illinois|NIU, Miami (OH)|MIAOH, Louisiana|UL, South Florida|USF, UTSA|UTSA, Liberty|LIB",
       "p4": "Wake Forest|WAKE, Duke|DUKE, Pitt|PITT, San Jose State|SJSU, Utah State|USU, Ball State|BSU, Ohio|OH, Marshall|MRSH, Coastal Carolina|CCU, Middle Tennessee|MTSU, Kennesaw State|KSU, Jacksonville State|JSU, Georgia State|GSU, Florida Atlantic|FAU, Kansas State|KSU, Bowling Green|BGSU, New Mexico|UNM",
-      "heisman": "Georgia Southern|GASO",
+      "heisman": "Georgia Southern|GS",
+      "counts": {}
+    }
+  ],
+  "2026-12-09": [
+    {
+      "q": "Name an FBS school that has won a bowl game in the last five seasons.",
+      "kind": "team",
+      "common": "Alabama|ALA, Ohio State|OSU, Georgia|UGA, Michigan|UM, Texas|UT, Oklahoma|OU, Notre Dame|ND, USC|USC, LSU|LSU, Florida|UF",
+      "fcs": "Clemson|CLEM, Tennessee|TENN, Penn State|PSU, Florida State|FSU, Oregon|ORE, Miami (FL)|MIA, Iowa|IOWA, Nebraska|NEB, Ole Miss|MISS, Michigan State|MSU, Kansas State|KSU, Arkansas|ARK, Wisconsin|WIS, Kansas|KU, Virginia Tech|VT",
+      "mid": "Louisville|LOU, UCF|UCF, Kentucky|UK, Boise State|BOIS, Baylor|BAY, TCU|TCU, Houston|HOU, Oklahoma State|OKST, Syracuse|SYR, Pittsburgh|PITT, Maryland|UMD, Minnesota|MINN, Missouri|MIZ, Purdue|PUR, Illinois|ILL, Iowa State|ISU, Texas Tech|TTU, Tulane|TULN, Memphis|MEM, Washington|UW, UCLA|UCLA, Virginia|UVA, Duke|DUKE, Georgia Tech|GT, South Carolina|SC, Mississippi State|MSST, West Virginia|WVU, Indiana|IU, Northwestern|NU, Wake Forest|WAKE, Utah|UTAH, BYU|BYU, Arizona|ARIZ",
+      "p4": "Air Force|AFA, Appalachian State|APP, Arkansas State|ARST, Army|ARMY, Boston College|BC, Buffalo|BUF, Central Michigan|CMU, Coastal Carolina|CCU, Connecticut|CONN, East Carolina|ECU, Eastern Michigan|EMU, Fresno State|FRES, Georgia Southern|GASO, Georgia State|GSU, Hawaii|HAW, Jacksonville State|JSU, James Madison|JMU, Liberty|LIB, Louisiana|UL, Louisiana Tech|LT, Marshall|MRSH, Miami (OH)|MIOH, Middle Tennessee|MTSU, Navy|NAVY, New Mexico State|NMSU, NC State|NCST, North Texas|UNT, Northern Illinois|NIU, Ohio|OHIO, Old Dominion|ODU, Oregon State|ORST, Rutgers|RUTG, Sam Houston|SHSU, San Diego State|SDSU, SMU|SMU, South Alabama|USA, South Florida|USF, Southern Miss|USM, Texas State|TXST, Toledo|TOL, Troy|TROY, Tulsa|TLSA, UAB|UAB, UNLV|UNLV, Utah State|USU, UTSA|UTSA, Vanderbilt|VU, Washington State|WSU, Western Kentucky|WKU, Western Michigan|WMU, Wyoming|WYO",
+      "heisman": "Delaware|DEL",
+      "counts": {}
+    },
+    {
+      "q": "Name a school that has had a Heisman finalist since 2020.",
+      "kind": "team",
+      "common": "Ohio State|OSU, Alabama|ALA, Miami (FL)|MIA, Oregon|ORE",
+      "fcs": "LSU|LSU, Georgia|UGA, Michigan|MICH, Clemson|CLEM, USC|USC",
+      "mid": "Notre Dame|ND, Washington|WASH, Florida|UF, TCU|TCU, Colorado|COLO",
+      "p4": "Pittsburgh|PITT, Boise State|BOIS, Indiana|IND, Vanderbilt|VAN, Utah|UTAH",
+      "heisman": "Wake Forest|WAKE",
+      "counts": {}
+    },
+    {
+      "q": "Name a Heisman Trophy finalist from the 2020s.",
+      "kind": "player",
+      "common": "Caleb Williams|Williams, Bryce Young|Young, Jayden Daniels|Daniels, Trevor Lawrence|Lawrence, DeVonta Smith|DeVonta Smith, Mac Jones|Jones, Travis Hunter|Hunter, CJ Stroud|Stroud, Jeremiah Smith|Jeremiah Smith, Marvin Harrison Jr.|Marvin Harrison",
+      "fcs": "Fernando Mendoza|Mendoza, Aidan Hutchinson|Hutchinson, Kenny Pickett|Pickett, Kyle Trask|Trask, Michael Penix Jr.|Michael Penix, Bo Nix|Nix",
+      "mid": "Julian Sayin|Sayin, Ashton Jeanty|Jeanty, Dillon Gabriel|Gabriel, Cam Ward|Ward, Max Duggan|Duggan, Stetson Bennett|Bennett",
+      "p4": "Jeremiyah Love|Love, Diego Pavia|Pavia, Darian Mensah|Mensah, Gio Lopez|Lopez",
+      "heisman": "Devon Dampier|Dampier",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS school whose home stadium opened since 1990.",
+      "kind": "team",
+      "common": "Northwestern|NW, San Diego State|SDSU, UAB|UAB, South Alabama|USA, UNLV",
+      "fcs": "Colorado State|CSU, Hawaii|HAW, Baylor|BAY, Houston|HOU, Tulane|TULN, Charlotte|CLT, Florida Atlantic|FAU, North Texas|UNT, Kennesaw State|KSU",
+      "mid": "Akron|AKR, Minnesota|MINN, UCF|UCF, Coastal Carolina|CCU, Temple|TEM, UConn|CONN, Pittsburgh|PITT, SMU|SMU",
+      "p4": "Louisville|LOU, South Florida|USF, Utah|UTAH, Georgia State|GSU, FIU, Rutgers|RUTG, Buffalo|BUF, UTSA|UTSA, North Dakota State|NDSU",
+      "heisman": "Marshall|MRSH",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS school that has played in a Rose Bowl.",
+      "kind": "team",
+      "common": "USC|USC, Michigan|MICH, Ohio State|OSU, Stanford|STAN, Washington|WASH, UCLA|UCLA",
+      "fcs": "Wisconsin|WIS, Oregon|ORE, Alabama|ALA, California|CAL, Penn State|PSU, Iowa|IOWA, Michigan State|MSU, Illinois|ILL",
+      "mid": "Nebraska|NEB, Pittsburgh|PITT, Washington State|WSU, Oregon State|ORST, Minnesota|MINN, Northwestern|NW, Notre Dame|ND, Texas|TEX",
+      "p4": "Arizona State|ASU, Purdue|PUR, Utah|UTAH, TCU|TCU, SMU|SMU, Tulane|TULN, Georgia Tech|GT, Duke|DUKE, Georgia|UGA, Indiana|IND, Florida State|FSU, Miami (FL)|MIA, Oklahoma|OU, Tennessee|TENN",
+      "heisman": "Navy|NAVY",
+      "counts": {}
+    },
+    {
+      "q": "Name a school in the Pacific time zone.",
+      "kind": "team",
+      "common": "USC|USC, UCLA|UCLA, Oregon|ORE, Washington|WASH",
+      "fcs": "Stanford|STAN, California|CAL, Washington State|WSU",
+      "mid": "Nevada|NEV, UNLV, Oregon State|ORST",
+      "p4": "San Diego State|SDSU, San Jose State|SJSU, Fresno State|FRES",
+      "heisman": "Sacramento State|SAC",
+      "counts": {}
+    },
+    {
+      "q": "Name a college football coach who has led at least three different FBS programs since 2000.",
+      "kind": "player",
+      "common": "Urban Meyer|Meyer, Brian Kelly|Kelly, Les Miles|Miles, Lane Kiffin|Kiffin, Gus Malzahn|Malzahn, Mike Leach|Leach",
+      "fcs": "Dan Mullen|Mullen, Butch Jones|Butch Jones, Hugh Freeze|Freeze, Tommy Tuberville|Tuberville, Charlie Strong|Strong, Steve Sarkisian|Sarkisian, Bret Bielema|Bielema",
+      "mid": "Kalen DeBoer|DeBoer, Sonny Dykes|Dykes, Dennis Franchione|Franchione, Bronco Mendenhall|Mendenhall, Brady Hoke|Hoke, Todd Graham|Graham, Kevin Sumlin|Sumlin, Rich Rodriguez|Rodriguez",
+      "p4": "Steve Addazio|Addazio, Gary Andersen|Andersen, Mario Cristobal|Cristobal, Dennis Erickson|Erickson, Willie Fritz|Fritz, Skip Holtz|Holtz, Charles Huff|Huff, Jerry Kill|Kill, Mike MacIntyre|MacIntyre, Jim Mora|Mora, Billy Napier|Napier, Bobby Petrino|Petrino, Scott Satterfield|Satterfield, Willie Taggart|Taggart",
+      "heisman": "Tyrone Willingham|Willingham",
       "counts": {}
     }
   ]
