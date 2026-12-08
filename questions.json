@@ -579,10 +579,10 @@
     {
       "q": "Name a school whose mascot is a bird.",
       "kind": "team",
-      "common": "Iowa, Kansas, Louisville, South Carolina, Virginia Tech|VT",
+      "common": "Iowa, Kansas, Louisville, South Carolina, Virginia Tech|VT, Oregon|ORE",
       "fcs": "Boston College|BC, Air Force|AF, Ball State|BSU, Georgia Southern|GS, Miami (OH), Rice",
-      "mid": "Bowling Green|BGSU, Eastern Michigan|EMU, Florida Atlantic|FAU, Temple",
-      "p4": "Louisiana-Monroe|ULM, Delaware|UD, UTSA",
+      "mid": "Bowling Green|BGSU, Eastern Michigan|EMU, Florida Atlantic|FAU, Temple, Southern Miss|USM, Jacksonville State|JSU",
+      "p4": "Louisiana-Monroe|ULM, Delaware|UD, UTSA, Kennesaw State|KENN",
       "heisman": "Coastal Carolina|CCU",
       "counts": {}
     },
@@ -592,7 +592,7 @@
       "common": "Hawaii|HAW, Wyoming|WYO, Nevada|NEV, Ohio|OH, Toledo|TOL, Buffalo|BUF, Georgia Southern|GS, Liberty|LIB, Western Kentucky|WKU",
       "fcs": "Florida International|FIU, Utah State|USU, South Alabama|USA, Coastal Carolina|CCU, Old Dominion|ODU, Kent State|KENT, Louisiana-Monroe|ULM",
       "mid": "Eastern Michigan|EMU, Ball State|BALL, Delaware|DEL, James Madison|JMU, Louisiana Tech|LT, Middle Tennessee|MTSU, Texas State|TXST, Northern Illinois|NIU, Georgia State|GSU",
-      "p4": "San Jose State|SJSU, Charlotte|CLT, Massachusetts|UMass, Missouri State|MOST, Jacksonville State|JSU, North Dakota State|NDSU, Sam Houston|SHSU, New Mexico State|NMSU",
+      "p4": "San Jose State|SJSU, Charlotte|CLT, Massachusetts|UMass, Missouri State|MOST, Jacksonville State|JSU, North Dakota State|NDSU, Sam Houston|SHSU, New Mexico State|NMSU, Sacramento State|SAC",
       "heisman": "Kennesaw State|KSU",
       "counts": {}
     },
@@ -600,9 +600,9 @@
       "q": "Name a G6 team to beat an SEC team since 2015.",
       "kind": "team",
       "common": "Memphis|MEM, Toledo|TOL",
-      "fcs": "Western Kentucky|WKU, Troy|TROY, Appalachian State|App State, Central Florida|UCF",
-      "mid": "South Alabama|USA, Middle Tennessee|MTSU, Wyoming, UNLV, Liberty, Navy",
-      "p4": "Georgia State|GSU, Southern Mississippi|Southern Miss",
+      "fcs": "Western Kentucky|WKU, Troy|TROY, Appalachian State|App State, Colorado State|CSU",
+      "mid": "South Alabama|USA, Middle Tennessee|MTSU, USF|USF",
+      "p4": "Georgia State|GSU, San Jose State|SJSU",
       "heisman": "New Mexico State|NMSU",
       "counts": {}
     },
@@ -619,21 +619,21 @@
     {
       "q": "Name an FBS team that has changed conferences at least twice since 2000.",
       "kind": "team",
-      "common": "UCF|UCF, Cincinnati|CIN, Houston|HOU, TCU|TCU, SMU|SMU",
-      "fcs": "Boise State|BOIS, Memphis|MEM, South Florida|USF, Marshall|MRSH, BYU",
-      "mid": "Fresno State|FRES, Utah State|USU, North Texas|UNT, Rice|RICE, Tulsa|TLSA",
-      "p4": "San Jose State|SJSU, UConn|CONN, Temple|TEM, Louisiana-Monroe|ULM",
+      "common": "UCF|UCF, Cincinnati|CIN, Houston|HOU, TCU|TCU, SMU|SMU, Louisville|LOU",
+      "fcs": "Boise State|BOIS, Memphis|MEM, South Florida|USF, Marshall|MRSH, BYU, Rutgers|RU, Colorado|CU",
+      "mid": "Fresno State|FRES, Utah State|USU, North Texas|UNT, Rice|RICE, Tulsa|TLSA, Army|ARMY",
+      "p4": "San Jose State|SJSU, UConn|CONN, Temple|TEM, Louisiana-Monroe|ULM, Nevada|NEV, Louisiana Tech|LT, New Mexico State|NMSU, Western Kentucky|WKU, UMass|UMASS, Texas State|TXST, UTSA|UTSA, Charlotte|CLT, Liberty|LIB",
       "heisman": "Old Dominion|ODU",
       "counts": {}
     },
     {
       "q": "Name a school that has had a first-round draft pick but has never made the College Football Playoff.",
       "kind": "team",
-      "common": "Florida|UF, USC|USC, Auburn|Auburn",
-      "fcs": "Nebraska|Nebraska, UCLA|UCLA, Wisconsin|Wisconsin, Pittsburgh|Pitt, North Carolina|UNC, California|Cal, Arkansas|Arkansas, Colorado|CU, Stanford|Stanford, Oklahoma State|OSU",
-      "mid": "Missouri|Mizzou, Illinois|Illinois, Purdue|Purdue, Baylor|Baylor, Syracuse|Cuse, Boston College|BC, NC State|NCSU, Maryland|Maryland, Minnesota|Minnesota, Kentucky|UK, Louisville|Louisville, Mississippi State|Miss State, South Carolina|SC, Virginia|UVA, Virginia Tech|VT, West Virginia|WVU, Houston|UH, Georgia Tech|GT, Washington State|Wazzu, Arizona|Arizona, Northwestern|NU",
-      "p4": "Duke|Duke, Kansas|KU, Vanderbilt|Vandy, Memphis|Memphis, Rice|Rice, San Diego State|SDSU, San Jose State|SJSU, Eastern Michigan|EMU, Iowa State|ISU, Miami (OH)|Miami OH, New Mexico|UNM, Northern Illinois|NIU, South Florida|USF, Toledo|Toledo, Troy|Troy, UAB|UAB, UMass|UMass, UTEP|UTEP, Western Michigan|WMU, Bowling Green|BGSU, Buffalo|UB, Hawaii|Hawaii, Liberty|Liberty, Navy|Navy, ULM|Louisiana-Monroe, UTSA|UTSA",
-      "heisman": "Ohio",
+      "common": "Auburn|AUB, Virginia Tech|VT, Nebraska|NEB, Wisconsin|WIS, Iowa|IOWA, UCLA|UCLA, Arkansas|ARK, South Carolina|SC, Pitt|PITT, NC State|NCSU",
+      "fcs": "Stanford|STAN, Cal|CAL, Colorado|COLO, Kentucky|UK, Syracuse|SYR, West Virginia|WVU, Houston|HOU, Louisville|LOU, Kansas State|KSU, Oklahoma State|OKST, Georgia Tech|GT, Utah|UTAH, Rutgers|RUTG",
+      "mid": "Boston College|BC, Mississippi State|MSST, Virginia|UVA, Washington State|WSU, BYU, Fresno State|FRES, Duke|DUKE, Purdue|PUR, Maryland|UMD, Wake Forest|WAKE, Kansas|KU, Oregon State|ORST, Army|ARMY, Utah State|USU",
+      "p4": "Memphis|MEM, Temple|TEM, Tulsa|TLSA, Marshall|MRSH, Southern Miss|USM, San Jose State|SJSU, Wyoming|WYO, Rice|RICE, Toledo|TOL, UCF|UCF, UConn|CONN, Miami (OH)|MIAOH, North Texas|UNT, Louisiana Tech|LT, UTEP|UTEP, East Carolina|ECU, Central Michigan|CMU, Colorado State|CSU, Nevada|NEV, North Dakota State|NDSU",
+      "heisman": "Louisiana-Monroe|ULM",
       "counts": {}
     },
     {
@@ -642,8 +642,8 @@
       "common": "Boise State|BOIS, Cincinnati|CIN, Houston|HOU, Oregon|ORE, Memphis|MEM, Baylor|BAY, Appalachian State|APP, Utah|UTAH",
       "fcs": "Tulane|TULN, Texas Tech|TTU, Arizona State|ASU, Fresno State|FRES, San Diego State|SDSU, Western Michigan|WMU, UAB, Troy|TROY",
       "mid": "SMU, Temple|TEM, Toledo|TOL, Northern Illinois|NIU, Miami (OH)|MIAOH, Louisiana|UL, South Florida|USF, UTSA, Liberty|LIB",
-      "p4": "Wake Forest|WAKE, Duke|DUKE, Pitt|PITT, San Jose State|SJSU, Utah State|USU, Ball State|BSU, Ohio|OH, Marshall|MRSH, Coastal Carolina|CCU, Middle Tennessee|MTSU, Kennesaw State|KSU, Jacksonville State|JSU, Georgia State|GSU, Florida Atlantic|FAU",
-      "heisman": "UTEP|UTEP",
+      "p4": "Wake Forest|WAKE, Duke|DUKE, Pitt|PITT, San Jose State|SJSU, Utah State|USU, Ball State|BSU, Ohio|OH, Marshall|MRSH, Coastal Carolina|CCU, Middle Tennessee|MTSU, Kennesaw State|KSU, Jacksonville State|JSU, Georgia State|GSU, Florida Atlantic|FAU, Kansas State|KSU, Bowling Green|BGSU, New Mexico|UNM",
+      "heisman": "Georgia Southern|GASO",
       "counts": {}
     }
   ]
