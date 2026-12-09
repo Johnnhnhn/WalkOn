@@ -649,10 +649,15 @@ async function loadProfileExtras(){
       tm=await sbGet("team_members?device=eq."+DEV+"&select=team,jersey");
     }
     if(tm[0]&&$("jn"))$("jn").textContent=tm[0].jersey||"–";
-    const r=await fetch(SB_URL+"/rest/v1/rpc/my_stats",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,today:TODAY})});
+    const r=await fetch(SB_URL+"/rest/v1/rpc/my_stats_full",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,today:TODAY,pname:PROF.name||""})});
     const s=await r.json();
     const set=(id,v)=>{if($(id))$(id).textContent=v};
-    set("st_best",s.best);set("st_mean",s.mean_rank??"–");set("st_one",s.number_ones);set("st_hm",s.heismans);set("st_days",s.days);
+    const fd=d=>d?new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"";
+    set("st_best",s.best??"–");set("st_best_day",fd(s.best_day));
+    set("st_mean_d",s.mean??"–");
+    set("st_rs_best",s.rs_best??"–");set("st_rs_best_day",fd(s.rs_best_day));
+    set("st_rs_mean",s.rs_mean??"–");set("st_rs_rank",s.rs_mean_rank??"–");set("st_rs_one",s.rs_number_ones??0);
+    set("st_mean",s.mean_rank??"–");set("st_one",s.number_ones??0);set("st_hm",s.heismans??0);set("st_days",s.days??0);
   }catch(e){}
 }
 function profTab(msg){
@@ -667,7 +672,12 @@ function profTab(msg){
   <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div>
   <div class="li"><span>Best streak</span><b>${PROF.best||0}</b></div>
   <div class="li"><span>Days played</span><b id="st_days">–</b></div>
-  <div class="li"><span>Highest score</span><b id="st_best">–</b></div>
+  <div class="li"><span>Highest score (daily)</span><div style="text-align:right"><b id="st_best">–</b><small id="st_best_day" style="display:block"></small></div></div>
+  <div class="li"><span>Mean score (daily)</span><b id="st_mean_d">–</b></div>
+  <div class="li"><span>Highest score (Redshirt)</span><div style="text-align:right"><b id="st_rs_best">–</b><small id="st_rs_best_day" style="display:block"></small></div></div>
+  <div class="li"><span>Mean score (Redshirt)</span><b id="st_rs_mean">–</b></div>
+  <div class="li"><span>Average Redshirt ranking</span><b id="st_rs_rank">–</b></div>
+  <div class="li"><span>#1 Redshirt finishes</span><b id="st_rs_one">–</b></div>
   <div class="li"><span>Heismans found</span><b id="st_hm">–</b></div>
   <div class="li"><span>Mean leaderboard ranking</span><b id="st_mean">–</b></div>
   <div class="li"><span>#1 finishes</span><b id="st_one">–</b></div>
