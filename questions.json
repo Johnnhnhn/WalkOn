@@ -718,5 +718,77 @@
       "heisman": "Tyrone Willingham|Willingham",
       "counts": {}
     }
+  ],
+  "2026-12-10": [
+    {
+      "q": "Name an FBS or FCS school in a state that borders Canada.",
+      "kind": "team",
+      "common": "Michigan|UM, Ohio State|OSU, Penn State|PSU, Washington|UW, Michigan State|MSU, Minnesota|MINN, Cincinnati|CIN, Syracuse|SYR",
+      "fcs": "Pittsburgh|PITT, Army|ARMY, Buffalo|BUF, Villanova|VILL, Penn|PENN, Cornell|CORN",
+      "mid": "Washington State|WSU, Boise State|BOIS, Toledo|TOL, Ohio|OHIO, Akron|AKR, Temple|TEM, Bowling Green|BGSU, Kent State|KENT, Miami (OH)|MIOH, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU, North Dakota State|NDSU, Montana State|MTST, Idaho State|IDST, North Dakota|UND, St. Thomas (MN)|STT, Dayton|DAY",
+      "p4": "Bucknell|BUCK, Duquesne|DUQ, Mercyhurst|MERC, Robert Morris|RMU, Marist|MAR, LIU, Columbia|COL, Dartmouth|DART, Lehigh|LEH, Lafayette|LAF, Colgate|COLG, Youngstown State|YSU, Montana|MONT, Idaho|IDA, Eastern Washington|EWU, Maine|ME, New Hampshire|UNH, Stony Brook|STBK, Albany|ALB, Fordham|FORD",
+      "heisman": "Wagner|WAG",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS school that has never won an FBS conference championship.",
+      "kind": "team",
+      "common": "Notre Dame|ND, Navy|NAVY",
+      "fcs": "Georgia State|GSU, James Madison|JMU, North Dakota State|NDSU",
+      "mid": "Delaware|DEL, Sam Houston|SHSU, Missouri State|MOST, Kennesaw State|KENN, Sacramento State|SAC",
+      "p4": "South Alabama|USA, South Florida|USF, UConn|CONN, Old Dominion|ODU",
+      "heisman": "Charlotte|CLT",
+      "counts": {}
+    },
+    {
+      "q": "Name a player who won the Heisman Trophy in the 2010s.",
+      "kind": "player",
+      "common": "Cam Newton|Newton, Lamar Jackson|Jackson, Joe Burrow|Burrow, Johnny Manziel|Manziel",
+      "fcs": "Jameis Winston|Winston, Marcus Mariota|Mariota",
+      "mid": "Kyler Murray|Murray",
+      "p4": "Baker Mayfield|Mayfield, Robert Griffin III|Griffin",
+      "heisman": "Derrick Henry|Henry",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team whose mascot is a bear or dog.",
+      "kind": "team",
+      "common": "Georgia|UGA, Washington|UW, UCLA, Baylor|BAY, Tennessee|TENN, Texas A&M|TAMU",
+      "fcs": "Fresno State|FRES, Mississippi State|MSST, UConn|CONN, Northern Illinois|NIU",
+      "mid": "Cal|CAL, Louisiana Tech|LT",
+      "p4": "Arkansas State|ARST, James Madison|JMU, NC State|NCST, Nevada|NEV",
+      "heisman": "Missouri State|MOST",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team that used to be an NCAA Division II program.",
+      "kind": "team",
+      "common": "Boise State|BOIS, UCF, UNLV, Akron|AKR",
+      "fcs": "Ball State|BALL, Central Michigan|CMU, Eastern Michigan|EMU, Western Kentucky|WKU, Troy|TROY, Louisiana Tech|LT",
+      "mid": "Delaware|DEL, James Madison|JMU, Liberty|LIB, Sacramento State|SAC, Middle Tennessee|MTSU, Sam Houston|SHSU, Texas State|TXST",
+      "p4": "Arkansas State|ARST, Louisiana–Monroe|ULM, Missouri State|MOST, Nevada|NEV, North Dakota State|NDSU, UConn|CONN, Jacksonville State|JSU",
+      "heisman": "UMass|UMASS",
+      "counts": {}
+    },
+    {
+      "q": "Name an FCS team in the Deep South (Alabama, Mississippi, Arkansas, Georgia, or Tennessee).",
+      "kind": "team",
+      "common": "Jackson State|JSU2, Alabama A&M|AAMU, Samford|SAM, Chattanooga|UTC",
+      "fcs": "Alcorn State|ALCN, Central Arkansas|UCA, Mercer|MER, North Alabama|UNA",
+      "mid": "Alabama State|ALST, Tennessee State|TNST, Arkansas–Pine Bluff|UAPB, UT Martin|UTM",
+      "p4": "Mississippi Valley State|MVSU, Austin Peay|APSU, East Tennessee State|ETSU, Tennessee Tech|TNTC",
+      "heisman": "West Georgia|UWG",
+      "counts": {}
+    },
+    {
+      "q": "Name an Ivy League or Conference USA program.",
+      "kind": "team",
+      "common": "Harvard|HARV, Yale|YALE, Princeton|PRIN, Brown|BRWN",
+      "fcs": "Penn|PENN, Cornell|CORN, Columbia|COL, Dartmouth|DART, Liberty|LIB, Western Kentucky|WKU, FIU",
+      "mid": "Kennesaw State|KENN, Delaware|DEL, Sam Houston|SHSU, Jacksonville State|JSU",
+      "p4": "Middle Tennessee|MTSU, Missouri State|MOST",
+      "heisman": "New Mexico State|NMSU",
+      "counts": {}
+    }
   ]
 }
