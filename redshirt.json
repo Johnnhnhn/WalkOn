@@ -45,5 +45,15 @@
     "p4": "Florida Atlantic|FAU, North Texas|UNT, South Florida|USF, Temple|TEM, FIU|FIU, Jacksonville State|JSU, Kennesaw State|KENN, Middle Tennessee|MTSU, Missouri State|MOST, New Mexico State|NMSU, Sacramento State|SAC, UMass|UMASS, Hawaii|HAW, North Dakota State|NDSU, Northern Illinois|NIU, San Jose State|SJSU, Oregon State|ORST, Texas State|TXST, Arkansas State|ARST, Georgia State|GSU, James Madison|JMU, Louisiana Tech|LT, Old Dominion|ODU, South Alabama|USA, Southern Miss|USM, Troy|TROY, UL Monroe|ULM",
     "heisman": "Delaware|DEL",
     "counts": {}
+  },
+  "2026-12-10": {
+    "q": "Name an FBS school that has produced a Heisman Trophy winner.",
+    "kind": "team",
+    "common": "USC|USC, Notre Dame|ND, Ohio State|OSU, Oklahoma|OU, Alabama|ALA",
+    "fcs": "Army|ARMY, Auburn|AUB, Florida|UF, Florida State|FSU, LSU|LSU, Michigan|UM, Nebraska|NEB",
+    "mid": "Colorado|CU, Georgia|UGA, Miami (FL)|MIA, Navy|NAVY, Texas|UT, Texas A&M|TAMU, Wisconsin|WIS",
+    "p4": "Baylor|BAY, Boston College|BC, BYU|BYU, Indiana|IU, Iowa|IOWA, Louisville|LOU, Minnesota|MINN, Oklahoma State|OKST, Oregon|UO, Oregon State|ORST, Penn State|PSU, Pittsburgh|PITT, SMU|SMU, South Carolina|SC, Stanford|STAN, Syracuse|SYR, TCU|TCU, UCLA|UCLA",
+    "heisman": "Houston|HOU",
+    "counts": {}
   }
 }
