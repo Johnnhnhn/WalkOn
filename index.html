@@ -549,6 +549,7 @@ function done(){
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   showTab("r");
   attachFeedback("daily");
+  if(CUR)maybeTeamPrompt();
   if(CUR&&S.a.length>=QS.length&&!PROF.name)showNamePopup();
 }
 function showTab(t){
@@ -846,6 +847,7 @@ function rsView(key){
   });
   rsResTab(key,rr);
   attachFeedback("redshirt");
+  if(key===TODAY)maybeTeamPrompt();
 }
 function rsResTab(key,rr){
   const found=(rr.found||[]).map(f=>`<div class="li"><div>${esc(f.n)}</div><div>+${f.p}</div></div>`).join("")||"<div class='msg'>No schools named.</div>";
@@ -882,6 +884,21 @@ function rsArcTab(){
     return `<div class="li rsa" data-k="${esc(k)}"><div>${esc(k)}<small>${rr?"Played":"Not played yet"}</small></div><div>${rr?"<b>"+rr.score+"</b> pts":"▶"}</div></div>`}).join(""):"<div class='msg'>No past Redshirt games yet.</div>");
   document.querySelectorAll(".rsa").forEach(el=>el.onclick=()=>rsView(el.dataset.k));
 }
+let TPICK=false;
+function maybeTeamPrompt(){
+  if(PROF.team||!$("stage"))return;
+  const key="wo:teamask:"+TODAY;
+  if(lsGet(key,null))return;
+  lsSet(key,1);
+  $("stage").insertAdjacentHTML("beforeend",`<div id="tprompt" class="fbbox" style="margin-top:14px;border:3px solid #000"><div class="sub">WOULD YOU LIKE TO CHOOSE A TEAM?</div><div class="row" style="justify-content:center;gap:10px"><button class="go sm" id="tpy">YES</button><button class="go sm" id="tpn" style="background:#7b818c">NO</button></div></div>`);
+  $("tpn").onclick=()=>{const p=$("tprompt");if(p)p.remove()};
+  $("tpy").onclick=()=>{TPICK=true;openTeamMap()};
+}
+function showTeamDone(){
+  const p=$("tprompt");if(!p)return;
+  p.innerHTML=`<div class="sub">CHECK OUT YOUR TEAM IN YOUR PROFILE!</div><div class="row" style="justify-content:center"><button class="go sm" id="tpr">RESOLVE</button></div>`;
+  $("tpr").onclick=()=>{const q=$("tprompt");if(q)q.remove()};
+}
 /* ===================== FBS_TEAMS: picker map, profile team, team hub (FBS only) ===================== */
 let FBS_TEAMS=[];
 function teamOf(name){return FBS_TEAMS.find(x=>x.name===name)||null}
@@ -917,6 +934,7 @@ async function setTeam(name){
   if(sbOn()&&PROF.name){try{await fetch(SB_URL+"/rest/v1/rpc/set_team",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,t:name,n:PROF.name})})}catch(e){}}
   if(TAB==="p")profTab("Team saved: "+name);
   if(TAB==="hub")hubTab();
+  if(TPICK){TPICK=false;showTeamDone()}
 }
 async function hubTab(){
   $("tc").innerHTML=`<div class="sub">TEAM HUB · PEOPLE PER TEAM</div><div class="row" style="margin:8px 0"><button class="go" id="hubPick" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button><button class="go sm" id="hubBack" style="background:#7b818c">BACK</button></div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
@@ -959,7 +977,14 @@ async function loadFbAdmin(){
   try{
     const r=await fetch(SB_URL+"/rest/v1/rpc/get_feedback",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
     if(!r.ok)throw new Error(r.status);const rows=await r.json();
-    $("fbl2").innerHTML=rows.length?rows.map(x=>`<div class="li"><div>${esc(x.message)}<small>${esc(x.name)} · ${esc(x.source)}${x.day?" · "+esc(x.day):""} · ${new Date(x.created_at).toLocaleString()}</small></div></div>`).join(""):"No feedback yet.";
+    $("fbl2").innerHTML=rows.length?rows.map(x=>`<div class="li"><div style="flex:1">${esc(x.message)}<small>${esc(x.name)} · ${esc(x.source)}${x.day?" · "+esc(x.day):""} · ${new Date(x.created_at).toLocaleString()}</small></div><button class="go sm rsv" data-id="${x.id}" style="font-size:8px;padding:6px 8px">RESOLVE</button></div>`).join(""):"No feedback yet.";
+    document.querySelectorAll(".rsv").forEach(b=>b.onclick=async()=>{
+      b.disabled=true;
+      try{const r=await fetch(SB_URL+"/rest/v1/rpc/resolve_feedback",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW,fid:+b.dataset.id})});
+        if(!r.ok)throw new Error(r.status);b.closest(".li").remove();
+        if(!document.querySelector(".rsv"))$("fbl2").textContent="No feedback yet.";
+      }catch(e){b.disabled=false;alert("Couldn’t resolve that. Check the database setup.")}
+    });
   }catch(e){$("fbl2").textContent="Couldn’t load feedback. Check the database setup."}
   try{
     const r=await fetch(SB_URL+"/rest/v1/rpc/get_ratings",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
