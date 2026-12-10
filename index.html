@@ -126,7 +126,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   </div>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
-  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="fbl" style="font-size:7px">Feedback</a></div>
+  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="fbl" style="font-size:7px">Feedback</a><a href="#" id="codeb" style="font-size:7px">Special Codes</a></div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
 </div>
 <main>
@@ -138,6 +138,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 <div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button></div><div class="msg" id="pnm"></div></div></div>
 <div id="tmap" class="pop" hidden><div class="pbox" style="max-width:640px"><div class="pa-h">PICK YOUR TEAM</div><input id="tmsearch" placeholder="Search teams" style="width:100%;margin-bottom:8px"><div id="tmlist" style="max-height:55vh;overflow:auto"></div><div class="msg" id="tmlabel"></div><div class="row"><button class="go sm" id="tmgo" disabled>JOIN</button><button class="go sm" id="tmx" style="background:#7b818c">CLOSE</button></div></div></div>
 <button id="topback">← TITLE</button>
+<div id="codepop" class="pop" hidden><div class="pbox" style="max-width:400px"><div class="pa-h">SPECIAL CODES</div><input id="codeIn" placeholder="Enter a code" style="width:100%"><div class="row" style="margin-top:8px"><button class="go sm" id="codeGo">SUBMIT</button><button class="go sm" id="codeX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="codeMsg"></div></div></div>
 <div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
@@ -163,8 +164,16 @@ const SKINS={
  isu:{name:"Iowa State B&W",need:5,H:"#111111",h:"#555555",M:"#f2f2f2",J:"#f2f2f2",j:"#111111",N:"#111111",P:"#111111",S:"#f2f2f2",K:"#111111"},
  usa:{name:"South Alabama Blue",need:10,H:"#1f5fbf",h:"#4f8ae0",M:"#c9ced8",J:"#1f5fbf",j:"#ffffff",N:"#ffffff",P:"#ffffff",S:"#1f5fbf",K:"#15171c"},
  tamu:{name:"Texas A&M Maroon",need:30,H:"#6b1a2a",h:"#9a3346",M:"#c9ced8",J:"#6b1a2a",j:"#ffffff",N:"#ffffff",P:"#ffffff",S:"#6b1a2a",K:"#15171c"},
- aub:{name:"Auburn White",need:50,H:"#f7f7f2",h:"#ffffff",M:"#0c2340",J:"#f7f7f2",j:"#0c2340",N:"#e87722",P:"#0c2340",S:"#0c2340",K:"#15171c"}
+ aub:{name:"Auburn White",need:50,H:"#f7f7f2",h:"#ffffff",M:"#0c2340",J:"#f7f7f2",j:"#0c2340",N:"#e87722",P:"#0c2340",S:"#0c2340",K:"#15171c"},
+ miami:{name:"Miami Color Rush",need:100,H:"#f47321",h:"#ffb27a",M:"#c9ced8",J:"#f47321",j:"#005030",N:"#ffffff",P:"#f47321",S:"#005030",K:"#15171c"},
+ oregon:{name:"Oregon White",need:75,detail:true,H:"#154733",h:"#2f7a55",M:"#15171c",J:"#f4f4f4",j:"#fee123",N:"#15171c",P:"#f4f4f4",S:"#154733",K:"#15171c"},
+ fiu:{name:"FIU Color Rush",need:0,code:"fiu",H:"#1b2f5b",h:"#3a4f7a",M:"#d4a72c",J:"#1b2f5b",j:"#d4a72c",N:"#d4a72c",P:"#1b2f5b",S:"#d4a72c",K:"#15171c"},
+ gt:{name:"Georgia Tech Color Rush",need:0,code:"gt",H:"#b3a369",h:"#d6c98e",M:"#ffffff",J:"#b3a369",j:"#003057",N:"#003057",P:"#b3a369",S:"#003057",K:"#15171c"}
 };
+function skinUnlocked(k,v){
+  if(v.code)return (PROF.codes||[]).includes(v.code);
+  return (PROF.best||0)>=v.need;
+}
 
 /* ===================== stadiums ===================== */
 const STOPS=[
@@ -314,7 +323,7 @@ function drawPlayer(cx,feet,sk,fr,d,sc=2){
   const rows=[...UPPER,...(fr?LEG_B:LEG_A)];
   const ox=Math.round(cx-7*sc),oy=Math.round(feet-rows.length*sc);
   R(cx-7*sc,feet+1,14*sc,3,"rgba(0,0,0,.3)");
-  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4))}));
+  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4));if(sk.detail&&(ch==="J"||ch==="P")&&hash(r*31+c*7)>0.72)R(ox+c*sc,oy+r*sc,sc,sc,dark(hash(r*13+c)>0.5?"#15171c":"#9aa0a6",d*.4))}));
   R(ox+4*sc,oy+2*sc,sc,sc,"rgba(255,255,255,.35)");
 }
 
@@ -671,8 +680,8 @@ async function loadProfileExtras(){
 }
 function profTab(msg){
   setTopBack(true);
-  const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
-    return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
+  const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
+    return `<div class="li"><div>${v.name}<small>${v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
   const tm=PROF.team?teamOf(PROF.team):null;
   const p=tm?tm.primary:"#000000",s=tm?tm.secondary:"#000000";
   const ink=tm?bannerInk(p,s):{c:"#fff",sh:"2px 2px 0 #000"};
@@ -715,8 +724,8 @@ function profTab(msg){
 
 function skinsTab(msg){
   setTopBack(true);
-  const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
-    return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
+  const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
+    return `<div class="li"><div>${v.name}<small>${v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
   $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
   document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
     if(!PROF.name){$("pm").textContent="Save a display name first.";return}
@@ -1098,6 +1107,13 @@ $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><butto
 $("rsb").onclick=rsOpen;
 $("topback").onclick=()=>location.reload();
 $("profb").onclick=()=>{showStage();$("stage").classList.add("end");$("stage").innerHTML=`<div class="tabs"><button class="on">PROFILE</button></div><div id="tc"></div>`;TAB="p";profTab()};
+$("codeb").onclick=e=>{e.preventDefault();$("codeMsg").textContent="";$("codeIn").value="";$("codepop").hidden=false};
+$("codeX").onclick=()=>{$("codepop").hidden=true};
+$("codeGo").onclick=()=>{
+  const v=$("codeIn").value.trim().toLowerCase();
+  if(v==="wareagle33"){PROF.codes=Array.from(new Set([...(PROF.codes||[]),"fiu","gt"]));saveProf();$("codeMsg").textContent="Unlocked: FIU Color Rush and Georgia Tech Color Rush! Check SKINS in your profile.";}
+  else{$("codeMsg").textContent="That code isn’t valid."}
+};
 $("fbl").onclick=e=>{e.preventDefault();$("fbgm").textContent="";$("fbgen").hidden=false};
 $("fbgx").onclick=()=>{$("fbgen").hidden=true};
 $("fbgs").onclick=()=>sendFb("general","fbgt","fbgm","");
@@ -1111,7 +1127,8 @@ const HELP={
 <p>&bull; <b>Common Ball</b> (most people guess it): 10 pts<br>&bull; <b>FCS</b>: 30 pts<br>&bull; <b>Mid Major</b>: 50 pts<br>&bull; <b>Power Four</b>: 80 pts<br>&bull; <b>Heisman</b> (one per question, the rarest): 100 pts</p>
 <div class="ex"><b>Example:</b> "Name a school in the SEC."<br>Georgia = <b>10 pts</b> (Common Ball)<br>Mississippi State = <b>80 pts</b> (Power Four)<br>Vanderbilt = <b>100 pts</b> (Heisman)</div>
 <p><b>3. Your player walks.</b> Every point you earn moves him forward through the stadiums. A perfect 700 unlocks Hancock Whitney Stadium.</p>
-<p><b>4. One run a day.</b> Your streak counts days in a row. Your best streak unlocks skins in Profile, and past games are in ARCHIVE.</p>`},
+<p><b>4. One run a day.</b> Your streak counts days in a row. Your best streak unlocks skins in Profile, and past games are in ARCHIVE.</p>
+<p style="font-size:9px;opacity:.2">Code: WarEagle33</p>`},
  redshirt:{t:"HOW TO PLAY REDSHIRT",b:`
 <p>You have <b>90 seconds</b> to name as many schools as you can that fit the question.</p>
 <p><b>1. Type a school</b> and press <b>Enter</b>. Each correct school appears in green above the box.</p>
