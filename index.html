@@ -107,6 +107,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   .sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(460px,90vw)}
   .sec .sb2{max-width:none;width:100%}
 }
+#topback{position:fixed;top:10px;left:10px;z-index:300;display:none;font:14px "Press Start 2P",ui-monospace,monospace;padding:14px 18px;background:#7b818c;color:#fff;border:3px solid #000;border-radius:10px;cursor:pointer;text-shadow:2px 2px 0 #000}
+#topback:active{transform:translateY(2px)}
 </style>
 </head>
 <body class="pre">
@@ -135,6 +137,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 <button class="adm" id="adm" aria-label="Admin">admin</button>
 <div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button></div><div class="msg" id="pnm"></div></div></div>
 <div id="tmap" class="pop" hidden><div class="pbox" style="max-width:640px"><div class="pa-h">PICK YOUR TEAM</div><input id="tmsearch" placeholder="Search teams" style="width:100%;margin-bottom:8px"><div id="tmlist" style="max-height:55vh;overflow:auto"></div><div class="msg" id="tmlabel"></div><div class="row"><button class="go sm" id="tmgo" disabled>JOIN</button><button class="go sm" id="tmx" style="background:#7b818c">CLOSE</button></div></div></div>
+<button id="topback">← TITLE</button>
 <div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
@@ -473,6 +476,11 @@ function attachFeedback(src){
   const day=src==="redshirt"?RS_DATE:PLAY;
   $("stage").insertAdjacentHTML("beforeend",`<div class="fbbox" style="margin-top:14px"><div class="sub">ANYTHING TO TELL US ABOUT THIS ${src==="redshirt"?"REDSHIRT":"GAME"}?</div><textarea id="fbt" maxlength="500" placeholder="Share feedback (optional)" style="width:100%;min-height:60px"></textarea><div class="row" style="margin-top:6px"><button class="go sm" id="fbs">SEND</button></div><div class="msg" id="fbm"></div></div>`);
   $("fbs").onclick=()=>sendFb(src,"fbt","fbm",day);
+  const extra=src==="redshirt"?`<button class="go" id="endProf" style="font-size:13px;padding:14px 16px">PROFILE</button><button class="go" id="endSkins" style="font-size:13px;padding:14px 16px">SKINS</button>`:"";
+  $("stage").insertAdjacentHTML("beforeend",`<div class="row" style="justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap">${extra}<button class="go" id="endHub" style="font-size:13px;padding:14px 16px;background:#1f5fbf">TEAM HUB</button></div>`);
+  $("endHub").onclick=()=>{TAB="hub";hubTab()};
+  if($("endProf"))$("endProf").onclick=()=>{TAB="p";profTab()};
+  if($("endSkins"))$("endSkins").onclick=()=>{TAB="s";skinsTab()};
 }
 function reveal(e,lastQ){
   hud();const t=tp(e);if(e.ti>=0)chime(e.ti);else snd(150,.2,"sawtooth",.03);
@@ -577,6 +585,7 @@ function resTab(){
     cd();cdT=setInterval(cd,1000)}
 }
 function archiveTab(){
+  setTopBack(true);
   const M=Object.assign({},DAYS,DBDAYS);
   const ks=Object.keys(M).filter(k=>k<TODAY).sort().reverse();
   $("tc").innerHTML=`<div class="sub">PAST GAMES · same questions and tiers, no leaderboard</div>`+(ks.length?ks.map(k=>{
@@ -661,6 +670,7 @@ async function loadProfileExtras(){
   }catch(e){}
 }
 function profTab(msg){
+  setTopBack(true);
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
     return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
   const tm=PROF.team?teamOf(PROF.team):null;
@@ -704,6 +714,7 @@ function profTab(msg){
 }
 
 function skinsTab(msg){
+  setTopBack(true);
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=(PROF.best||0)>=v.need,cur=PROF.skin===k;
     return `<div class="li"><div>${v.name}<small>${v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
   $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
@@ -888,6 +899,7 @@ async function rsLbTab(){
   }catch(e){$("rlm").textContent="Couldn’t load the Redshirt leaderboard ("+(e.message||e)+"). Check that the Redshirt database setup has been run."}
 }
 function rsArcTab(){
+  setTopBack(true);
   const days=new Set([...Object.keys(RS_DAYS),...Object.keys(localStorage).filter(k=>k.startsWith("wo:rs:")).map(k=>k.slice(6))]);
   const keys=[...days].filter(k=>k<TODAY).sort().reverse();
   $("tc").innerHTML=`<div class="sub">REDSHIRT · PAST DAYS</div>`+(keys.length?keys.map(k=>{const rr=lsGet("wo:rs:"+k,null);
@@ -947,6 +959,7 @@ async function setTeam(name){
   if(TPICK){TPICK=false;showTeamDone()}
 }
 async function hubTab(){
+  setTopBack(true);
   $("tc").innerHTML=`<div class="sub">TEAM HUB · PEOPLE PER TEAM</div><div class="row" style="margin:8px 0"><button class="go" id="hubPick" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button><button class="go sm" id="hubBack" style="background:#7b818c">BACK</button></div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
   $("hubBack").onclick=()=>location.reload();
   $("hubPick").onclick=()=>openTeamMap();
@@ -960,7 +973,9 @@ async function hubTab(){
   $("hl").innerHTML=list.map(({x,c})=>`<div class="li hubrow" data-n="${esc(x.name)}" style="cursor:pointer"><div style="flex:1"><b style="color:${x.primary}">${esc(x.name)}</b> <small>${esc(x.nickname)}</small><div style="height:8px;border-radius:4px;background:var(--chip);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${c/max*100}%;background:${x.primary}"></i></div></div><div style="margin-left:10px"><b>${c}</b></div></div>`).join("");
 }
 /* ===================== admin (password protected) ===================== */
-function showStage(){if($("start"))$("start").remove();document.body.classList.remove("pre")}
+function setTopBack(on){const b=$("topback");if(b)b.style.display=on?"block":"none"}
+function showStage(){
+  setTopBack(false);if($("start"))$("start").remove();document.body.classList.remove("pre")}
 function adminGate(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);
   clearInterval(RS_TIMER);RS_ON=false;RS_SCENE=false;if($("rsFeed"))$("rsFeed").innerHTML="";
@@ -1081,7 +1096,8 @@ startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("rsb").onclick=rsOpen;
-$("profb").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PROFILE</button></div><div id="tc"></div>`;TAB="p";profTab()};
+$("topback").onclick=()=>location.reload();
+$("profb").onclick=()=>{showStage();$("stage").classList.add("end");$("stage").innerHTML=`<div class="tabs"><button class="on">PROFILE</button></div><div id="tc"></div>`;TAB="p";profTab()};
 $("fbl").onclick=e=>{e.preventDefault();$("fbgm").textContent="";$("fbgen").hidden=false};
 $("fbgx").onclick=()=>{$("fbgen").hidden=true};
 $("fbgs").onclick=()=>sendFb("general","fbgt","fbgm","");
