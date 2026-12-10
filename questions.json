@@ -790,5 +790,77 @@
       "heisman": "New Mexico State|NMSU",
       "counts": {}
     }
+  ],
+  "2026-12-11": [
+    {
+      "q": "Name an FBS school that is in a state that touches the Gulf of Mexico.",
+      "kind": "team",
+      "common": "Alabama|ALA, Auburn|AUB, Florida|UF, LSU|LSU, Texas|UT, Texas A&M|TAMU, Florida State|FSU, Ole Miss|MISS",
+      "fcs": "Miami (FL)|MIA, South Florida|USF, UCF|UCF, Houston|HOU, Tulane|TULN, Baylor|BAY, TCU|TCU, Mississippi State|MSST, Texas Tech|TTU, SMU|SMU",
+      "mid": "Louisiana|ULL, Louisiana Tech|LT, Southern Miss|USM, North Texas|UNT, UAB|UAB, Florida Atlantic|FAU",
+      "p4": "Jacksonville State|JSU, South Alabama|USA, ULM|ULM, FIU|FIU, Troy|TROY, Rice|RICE, Texas State|TXST, UTEP|UTEP, UTSA|UTSA",
+      "heisman": "Sam Houston|SHSU",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team in the AAC or MAC.",
+      "kind": "team",
+      "common": "Memphis|MEM, Navy|NAVY, Army|ARMY, Toledo|TOL, Akron|AKR, Tulane|TULN",
+      "fcs": "Tulsa|TLSA, South Florida|USF, UAB|UAB, UTSA|UTSA, Charlotte|CLT, Florida Atlantic|FAU, East Carolina|ECU",
+      "mid": "Ball State|BALL, Central Michigan|CMU, Eastern Michigan|EMU, Kent State|KENT, Miami (OH)|MIOH",
+      "p4": "UMass|UMASS, Temple|TEM, Rice|RICE, North Texas|UNT, Bowling Green|BGSU, Buffalo|BUF, Ohio|OHIO, Western Michigan|WMU",
+      "heisman": "Sacramento State|SAC",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team whose nickname is a human or person.",
+      "kind": "team",
+      "common": "Florida State|FSU, Notre Dame|ND, Oklahoma|OU, Texas A&M|TAMU, USC|USC, Ole Miss|MISS, Nebraska|NEB, Army|ARMY, Navy|NAVY, Tennessee|TENN",
+      "fcs": "Michigan State|MSU, Purdue|PUR, Oklahoma State|OKST, Illinois|ILL, Indiana|IU, Rutgers|RUTG, UCF|UCF, Troy|TROY, Utah|UTAH, Vanderbilt|VU, Virginia|UVA, West Virginia|WVU",
+      "mid": "Appalachian State|APP, Central Michigan|CMU, Charlotte|CLT, East Carolina|ECU, James Madison|JMU, San Diego State|SDSU, Texas Tech|TTU",
+      "p4": "New Mexico State|NMSU, San Jose State|SJSU, UMass|UMASS, UTEP|UTEP, Western Kentucky|WKU, Wyoming|WYO, Wake Forest|WAKE, Hawaii|HAW, Louisiana|ULL, Middle Tennessee|MTSU, Utah State|USU, UNLV|UNLV",
+      "heisman": "Old Dominion|ODU",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team that is religiously affiliated.",
+      "kind": "team",
+      "common": "Notre Dame|ND, Baylor|BAY, BYU|BYU, Boston College|BC, SMU|SMU, TCU|TCU",
+      "fcs": "Georgetown|GTWN, Villanova|VILL, Holy Cross|HC, Fordham|FORD, Liberty|LIB, Mercer|MER, Samford|SAM, San Diego|USD, Dayton|DAY, Duquesne|DUQ, Wake Forest|WAKE",
+      "mid": "Bethune-Cookman|BCU, Charleston Southern|CHSO, Abilene Christian|ACU, Houston Christian|HCU, Incarnate Word|UIW, Sacred Heart|SHU, St. Thomas|STT",
+      "p4": "Stonehill|STON, Mercyhurst|MERC, Campbell|CAMP, Davidson|DAV, Stetson|STET, Presbyterian|PRES, Gardner-Webb|GWU, Valparaiso|VAL",
+      "heisman": "Merrimack|MRMK",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS school in the Midwest (Ohio, Michigan, Wisconsin, Indiana, Nebraska, Minnesota, Iowa, or Illinois).",
+      "kind": "team",
+      "common": "Ohio State|OSU, Michigan|UM, Michigan State|MSU, Notre Dame|ND, Nebraska|NEB, Wisconsin|WIS, Iowa|IOWA, Minnesota|MINN",
+      "fcs": "Illinois|ILL, Indiana|IU, Purdue|PUR, Northwestern|NU, Cincinnati|CIN, Iowa State|ISU",
+      "mid": "Central Michigan|CMU, Toledo|TOL, Kent State|KENT, Akron|AKR, Miami (OH)|MIOH",
+      "p4": "Eastern Michigan|EMU, Western Michigan|WMU, Bowling Green|BGSU, Ball State|BALL, Ohio|OHIO",
+      "heisman": "Northern Illinois|NIU",
+      "counts": {}
+    },
+    {
+      "q": "Name a Starting G6 Quarterback (must have had at least one start in 2026).",
+      "kind": "player",
+      "common": "Jackson Arnold|Arnold, Tayven Jackson|Jackson, Michael Van Buren Jr.|Van Buren, Owen McCown|McCown, Dexter Williams II|Williams, Cale Hellums|Hellums, Bryson Luter|Luter, Conner Harrell|Harrell, Baylor Hayes|Hayes, Shaan Patel|Patel",
+      "fcs": "Cole Gonzales|Gonzales, Mitch Griffis|Griffis, Emory Williams|Williams, Caden Veltkamp|Veltkamp, Marcus Stokes|Stokes, Jackson Gutierrez|Gutierrez, Braxton Woodson|Woodson, James Tyre|Tyre, Gael Ochoa|Ochoa, Jacurri Brown|Brown, Luke Kromenhoek|Kromenhoek, Jaxon Smolik|Smolik, Ajani Sheppard|Sheppard, Trace Johnson|Johnson, Kadin Semonza|Semonza, Ryder Burton|Burton, Nick Minicucci|Minicucci, Tyler Bell|Bell, JJ Kohl|Kohl, Caden Creel|Creel",
+      "mid": "Rickie Collins|Collins, Landon Varnes|Varnes, Deshawn Purdie|Purdie, Roman Gagliano|Gagliano, Henry Belin IV|Belin, Skyler Locklear|Locklear, Trey Hedden|Hedden, Adam Damante|Damante, Landyn Locke|Locke, Brock Glenn|Glenn, Rodney Tisdale Jr.|Tisdale, Cibastian Broughton|Broughton, Brayden Roggow|Roggow, Keldric Luster|Luster, Tyler Mizzell|Mizzell, Jay Kastantin|Kastantin, Austin Novosad|Novosad, Jason Wright|Wright, Jadyn Glasser|Glasser, Angel Flores|Flores, Noah Kim|Kim, Brogan McCaughey|McCaughey, Dru DeShields|DeShields, Ethan Thanthanavong|Thanthanavong, Caleb Heavner|Heavner, Drew Bellisari|Bellisari, Nick Poulos|Poulos, Levi Davis|Davis, Jackson Sharman|Sharman, Brian Salazar Jr.|Salazar",
+      "p4": "John Alan Richter|Richter, William Watson III|Watson, Logan Inagawa|Inagawa, Broc Lowry|Lowry, Liam Szarka|Szarka, Evan Medders|Medders, Maddux Madsen|Madsen, Micah Alejado|Alejado, Bjorn Jurgensen|Jurgensen, AJ Bianco|Bianco, Carter Jones|Jones, Toa Fa'avae|Fa'avae, Luke Moga|Moga, Nathan Hayes|Hayes, Taron Dickens|Dickens, Luke Weaver|Weaver, Daniel Rolovich|Rolovich, Raymond Moore III|Moore, EJ Colson Jr.|Colson, Tyler Hughes|Hughes, Landon Sims|Sims, Hauss Hejny|Hejny, K'saan Farrar|Farrar, Jayden Mandal|Mandal, Braden Atkinson|Atkinson, Maalik Murphy|Murphy, Stone Saunders|Saunders, Jayden Denegal|Denegal, Brad Jackson|Jackson, McCae Hillstead|Hillstead, Grady Brosterhous|Brosterhous, Owen Eshelman|Eshelman, Julian Dugger|Dugger, Malachi Singleton|Singleton, Trey Owens|Owens, Drew Dickey|Dickey, Deuce Bailey|Bailey, Osiris Lopez|Lopez, Max Johnson|Johnson, Ayden Pereira|Pereira, Cameran Brown|Brown, Camden Coleman|Coleman, JC Evans|Evans, Lunch Winfield|Winfield, Blake Baker|Baker, Trey Kukuk|Kukuk, Carlos Del Rio-Wilson|Del Rio-Wilson, Zion Turner|Turner, Quinn Henicle|Henicle, Jaxon Potter|Potter, Bishop Davenport|Davenport, Jared Hollins|Hollins, Landry Lyddy|Lyddy, John White|White, Goose Crowder|Crowder, Tucker Kilcrease|Kilcrease, Aidan Armenta|Armenta",
+      "heisman": "Austin Carlisle|Carlisle",
+      "counts": {}
+    },
+    {
+      "q": "Name a School That Used to be FBS but has either cut their program, or transitioned down.",
+      "kind": "team",
+      "common": "Harvard, Yale, Princeton, Xavier, Gonzaga, Creighton, Marquette, Boston University",
+      "fcs": "Columbia, Cornell, Penn, Dartmouth, Brown, Villanova, Holy Cross, Georgetown, Richmond, Drake, Furman, The Citadel, Idaho, Montana",
+      "mid": "Wichita State, NYU, Denver, George Washington, Saint Louis, Loyola Marymount, Long Beach State, Cal State Fullerton, Santa Clara, San Francisco, Saint Mary's, Pacific, Colorado College, Davidson, Dayton, Duquesne, Bucknell, Lehigh, Lafayette, Colgate, Fordham, Tennessee State, Jackson State, Alcorn State, Tampa, Detroit Mercy",
+      "p4": "Carnegie Tech, Case Tech, Manhattan, UT Arlington, Chattanooga, East Tennessee State, Florida A&M, Grambling State, Illinois State, Indiana State, Lamar, McNeese, Montana State, Northern Arizona, Northern Colorado, Northwestern State, Southern, Southern Illinois, Texas Southern, VMI, Western Carolina, William & Mary, Centenary, Chicago, Hardin-Simmons, Merchant Marine, Trinity (TX), Washington (MO), Washington & Lee, West Texas A&M, Western Reserve",
+      "heisman": "Sewanee",
+      "counts": {}
+    }
   ]
 }
