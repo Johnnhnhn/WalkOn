@@ -323,11 +323,11 @@ const UPPER=[
 "jjjJJJJJJJJjjj","jjJJJJJJJJJJjj","AjJJJNNJJJJjA.","AjJJJNNNNJJjA.","AAJJJNNJJJJjAA","AAJJJJJJJJJJAA","..JJJJJJJJJJ.."];
 const LEG_A=["..PPPPPPPPPP..","..PPPPPPPPPP..",".PPP.PPPPPP.PP","...PPP..PPP...","...SSS..SSS...","..KKKK..KKKK.."];
 const LEG_B=["..PPPPPPPPPP..","..PPPPPPPPPP..","..PPPP....PPP.","..PPP....PPP..","..SSS....SSS..",".KKKK....KKKK."];
-function drawPlayer(cx,feet,sk,fr,d,sc=2){
+function drawPlayer(cx,feet,sk,fr,d,sc=2,shadow=true){
   const pal={H:sk.H,h:sk.h,M:sk.M,E:"#e0a96d",A:"#d4955a",J:sk.J,j:sk.j,N:sk.N,P:sk.P,S:sk.S,K:sk.K};
   const rows=[...UPPER,...(fr?LEG_B:LEG_A)];
   const ox=Math.round(cx-7*sc),oy=Math.round(feet-rows.length*sc);
-  R(cx-7*sc,feet+1,14*sc,3,"rgba(0,0,0,.3)");
+  if(shadow)R(cx-7*sc,feet+1,14*sc,3,"rgba(0,0,0,.3)");
   rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4));if(sk.detail&&(ch==="J"||ch==="P")&&hash(r*31+c*7)>0.72)R(ox+c*sc,oy+r*sc,sc,sc,dark(hash(r*13+c)>0.5?"#15171c":"#9aa0a6",d*.4))}));
   R(ox+4*sc,oy+2*sc,sc,sc,"rgba(255,255,255,.35)");
 }
@@ -733,11 +733,11 @@ function attachSkinPreviews(){
     const sk=SKINS[el.dataset.k];if(!sk)return;
     el.innerHTML="";
     const c=document.createElement("canvas");
-    c.width=16;c.height=26;
+    c.width=16;c.height=30;
     c.style.width="48px";c.style.height="78px";c.style.imageRendering="pixelated";
     const cg=c.getContext("2d");cg.clearRect(0,0,c.width,c.height);
     const prev=G;G=cg;
-    try{drawPlayer(8,c.height-2,sk,0,0,1)}finally{G=prev}
+    try{drawPlayer(8,c.height-1,sk,0,0,1,false)}finally{G=prev}
     el.appendChild(c);
   });
 }
