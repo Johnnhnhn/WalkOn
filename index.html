@@ -168,7 +168,8 @@ const SKINS={
  miami:{name:"Miami Color Rush",need:100,H:"#f47321",h:"#ffb27a",M:"#c9ced8",J:"#f47321",j:"#005030",N:"#ffffff",P:"#f47321",S:"#005030",K:"#15171c"},
  oregon:{name:"Oregon White",need:75,detail:true,H:"#154733",h:"#2f7a55",M:"#15171c",J:"#f4f4f4",j:"#fee123",N:"#15171c",P:"#f4f4f4",S:"#154733",K:"#15171c"},
  fiu:{name:"FIU Color Rush",need:0,code:"fiu",H:"#1b2f5b",h:"#3a4f7a",M:"#d4a72c",J:"#1b2f5b",j:"#d4a72c",N:"#d4a72c",P:"#1b2f5b",S:"#d4a72c",K:"#15171c"},
- gt:{name:"Georgia Tech Color Rush",need:0,code:"gt",H:"#b3a369",h:"#d6c98e",M:"#ffffff",J:"#b3a369",j:"#003057",N:"#003057",P:"#b3a369",S:"#003057",K:"#15171c"}
+ gt:{name:"Georgia Tech Color Rush",need:0,code:"gt",H:"#b3a369",h:"#d6c98e",M:"#ffffff",J:"#b3a369",j:"#003057",N:"#003057",P:"#b3a369",S:"#003057",K:"#15171c"},
+ unc:{name:"UNC Color Rush",need:0,code:"unc",H:"#7bafd4",h:"#a9cdea",M:"#ffffff",J:"#7bafd4",j:"#7bafd4",N:"#ffffff",P:"#7bafd4",S:"#7bafd4",K:"#15171c"}
 };
 function skinUnlocked(k,v){
   if(v.code)return (PROF.codes||[]).includes(v.code);
@@ -1111,7 +1112,7 @@ $("codeb").onclick=e=>{e.preventDefault();$("codeMsg").textContent="";$("codeIn"
 $("codeX").onclick=()=>{$("codepop").hidden=true};
 $("codeGo").onclick=()=>{
   const v=$("codeIn").value.trim().toLowerCase();
-  if(v==="wareagle33"){PROF.codes=Array.from(new Set([...(PROF.codes||[]),"fiu","gt"]));saveProf();$("codeMsg").textContent="Unlocked: FIU Color Rush and Georgia Tech Color Rush! Check SKINS in your profile.";}
+  if(v==="wareagle33"){PROF.codes=Array.from(new Set([...(PROF.codes||[]),"fiu","gt","unc"]));saveProf();$("codeMsg").textContent="Unlocked: FIU, Georgia Tech and UNC Color Rush! Check SKINS in your profile.";}
   else{$("codeMsg").textContent="That code isn’t valid."}
 };
 $("fbl").onclick=e=>{e.preventDefault();$("fbgm").textContent="";$("fbgen").hidden=false};
