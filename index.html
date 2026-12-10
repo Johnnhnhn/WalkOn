@@ -112,6 +112,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 @media (max-width:600px){
   #topback{top:6px;left:6px;font-size:9px;padding:8px 10px;border-width:2px;border-radius:7px}
 }
+#date{display:none}
+.bar{display:none}
 </style>
 </head>
 <body class="pre">
@@ -164,10 +166,10 @@ const tp=x=>x.ti<0?{n:"No answer",p:0,e:"⬛"}:TIERS[x.ti];
 const SKINS={
  classic:{name:"Classic Navy",need:0,H:"#0c2340",h:"#2a4a7a",M:"#c9ced8",J:"#0c2340",j:"#e87722",N:"#e87722",P:"#e8e4d8",S:"#e87722",K:"#15171c"},
  ucf:{name:"UCF Chrome",need:1,H:"#c8ccd4",h:"#f4f6fa",M:"#15171c",J:"#15171c",j:"#ffc904",N:"#ffc904",P:"#15171c",S:"#ffc904",K:"#15171c"},
- isu:{name:"Iowa State B&W",need:5,H:"#111111",h:"#555555",M:"#f2f2f2",J:"#f2f2f2",j:"#111111",N:"#111111",P:"#111111",S:"#f2f2f2",K:"#111111"},
- usa:{name:"South Alabama Blue",need:10,H:"#1f5fbf",h:"#4f8ae0",M:"#c9ced8",J:"#1f5fbf",j:"#ffffff",N:"#ffffff",P:"#ffffff",S:"#1f5fbf",K:"#15171c"},
+ isu:{name:"Iowa State B&W",need:5,H:"#111111",h:"#444444",M:"#8a8f98",J:"#111111",j:"#111111",N:"#ffffff",P:"#111111",S:"#111111",K:"#15171c"},
+ usa:{name:"South Alabama Blue",need:10,H:"#1a2b55",h:"#2c4475",M:"#c9ced8",J:"#1a2b55",j:"#ffffff",N:"#ffffff",P:"#1a2b55",S:"#c8102e",K:"#15171c"},
  tamu:{name:"Texas A&M Maroon",need:30,H:"#6b1a2a",h:"#9a3346",M:"#c9ced8",J:"#6b1a2a",j:"#ffffff",N:"#ffffff",P:"#ffffff",S:"#6b1a2a",K:"#15171c"},
- aub:{name:"Auburn White",need:50,H:"#f7f7f2",h:"#ffffff",M:"#0c2340",J:"#f7f7f2",j:"#0c2340",N:"#e87722",P:"#0c2340",S:"#0c2340",K:"#15171c"},
+ aub:{name:"Auburn White",need:50,lines:true,H:"#f7f7f2",h:"#ffffff",M:"#0c2340",J:"#f7f7f2",j:"#e87722",N:"#0c2340",P:"#f7f7f2",S:"#e87722",K:"#15171c"},
  miami:{name:"Miami Color Rush",need:100,H:"#f47321",h:"#ffb27a",M:"#c9ced8",J:"#f47321",j:"#005030",N:"#ffffff",P:"#f47321",S:"#005030",K:"#15171c"},
  oregon:{name:"Oregon White",need:75,detail:true,H:"#154733",h:"#2f7a55",M:"#15171c",J:"#f4f4f4",j:"#fee123",N:"#15171c",P:"#f4f4f4",S:"#154733",K:"#15171c"},
  fiu:{name:"FIU Color Rush",need:0,code:"fiu",H:"#1b2f5b",h:"#3a4f7a",M:"#d4a72c",J:"#1b2f5b",j:"#d4a72c",N:"#d4a72c",P:"#1b2f5b",S:"#d4a72c",K:"#15171c"},
@@ -328,7 +330,7 @@ function drawPlayer(cx,feet,sk,fr,d,sc=2,shadow=true){
   const rows=[...UPPER,...(fr?LEG_B:LEG_A)];
   const ox=Math.round(cx-7*sc),oy=Math.round(feet-rows.length*sc);
   if(shadow)R(cx-7*sc,feet+1,14*sc,3,"rgba(0,0,0,.3)");
-  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4));if(sk.detail&&(ch==="J"||ch==="P")&&hash(r*31+c*7)>0.72)R(ox+c*sc,oy+r*sc,sc,sc,dark(hash(r*13+c)>0.5?"#15171c":"#9aa0a6",d*.4))}));
+  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4));if(sk.lines&&ch==="J"&&(c<=2||c>=11)&&r%2===0)R(ox+c*sc,oy+r*sc,sc,sc,"#15171c");if(sk.detail&&(ch==="J"||ch==="P")&&hash(r*31+c*7)>0.72)R(ox+c*sc,oy+r*sc,sc,sc,dark(hash(r*13+c)>0.5?"#15171c":"#9aa0a6",d*.4))}));
   R(ox+4*sc,oy+2*sc,sc,sc,"rgba(255,255,255,.35)");
 }
 
@@ -406,7 +408,7 @@ function frame(){
   STOPS.forEach(s=>{const cx=160+s.p*3-cam;if(cx>-180&&cx<W+180)stad(cx,s,d,lt)});
   ground(cam,d);
   P=P.filter(p=>(p.l-=.03)>0);P.forEach(p=>R(p.x-cam,p.y-(1-p.l)*8,3,3,"rgba(232,222,190,"+p.l*.7+")"));
-  drawPlayer(px-cam,feet,skinOf(),fr,d);
+  if(!MENU_ON)drawPlayer(px-cam,feet,skinOf(),fr,d);
   drawCel();
 }
 let CEL=[],CEL_END=0,celT=null;
@@ -729,15 +731,16 @@ function profTab(msg){
 }
 
 function attachSkinPreviews(){
+  const sc=2;
   document.querySelectorAll(".skpv").forEach(el=>{
     const sk=SKINS[el.dataset.k];if(!sk)return;
     el.innerHTML="";
     const c=document.createElement("canvas");
-    c.width=16;c.height=30;
-    c.style.width="48px";c.style.height="78px";c.style.imageRendering="pixelated";
+    c.width=14*sc+4;c.height=(UPPER.length+LEG_A.length)*sc+6;
+    c.style.cssText=`position:static;inset:auto;display:block;z-index:auto;width:${c.width*1.5}px;height:${c.height*1.5}px;image-rendering:pixelated`;
     const cg=c.getContext("2d");cg.clearRect(0,0,c.width,c.height);
     const prev=G;G=cg;
-    try{drawPlayer(8,c.height-1,sk,0,0,1,false)}finally{G=prev}
+    try{drawPlayer(c.width/2,c.height-3,sk,0,0,sc,true)}finally{G=prev}
     el.appendChild(c);
   });
 }
@@ -820,7 +823,7 @@ function rsFrame(){
   g.beginPath();g.moveTo(cx,hz);g.lineTo(-W*0.2,H);g.moveTo(cx,hz);g.lineTo(W*1.2,H);g.stroke();
   g.beginPath();g.ellipse(cx,hz+(H-hz)*0.35,W*0.12,(H-hz)*0.10,0,0,7);g.stroke();
   // the player at center field, facing you (sits just above the white box)
-  drawPlayer(cx,hz+60,skinOf(),Math.floor(T*2)%2,0,2.6);
+  if(!MENU_ON)drawPlayer(cx,hz+60,skinOf(),Math.floor(T*2)%2,0,2.6);
 }
 function rsGoDaily(){
   RS_SCENE=false;RS_ON=false;clearInterval(RS_TIMER);
@@ -1002,7 +1005,8 @@ async function hubTab(){
   $("hl").innerHTML=list.map(({x,c})=>`<div class="li hubrow" data-n="${esc(x.name)}" style="cursor:pointer"><div style="flex:1"><b style="color:${x.primary}">${esc(x.name)}</b> <small>${esc(x.nickname)}</small><div style="height:8px;border-radius:4px;background:var(--chip);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${c/max*100}%;background:${x.primary}"></i></div></div><div style="margin-left:10px"><b>${c}</b></div></div>`).join("");
 }
 /* ===================== admin (password protected) ===================== */
-function setTopBack(on){const b=$("topback");if(b)b.style.display=on?"block":"none"}
+let MENU_ON=false;
+function setTopBack(on){const b=$("topback");if(b)b.style.display=on?"block":"none";MENU_ON=!!on}
 function showStage(){
   setTopBack(false);if($("start"))$("start").remove();document.body.classList.remove("pre")}
 function adminGate(){
