@@ -65,5 +65,15 @@
     "p4": "Arkansas|ARK, Arkansas State|ARST, Colorado State|CSU, Boise State|BOIS, Northern Illinois|NIU, Ball State|BALL, Indiana|IU, Western Kentucky|WKU, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU, Nevada|NEV, UNLV|UNLV, New Mexico|UNM, New Mexico State|NMSU, Bowling Green|BGSU, Kent State|KENT, Miami (OH)|MIOH, Toledo|TOL, Tulsa|TLSA, Middle Tennessee|MTSU, Utah State|USU, Wyoming|WYO",
     "heisman": "Air Force|AFA",
     "counts": {}
+  },
+  "2026-12-12": {
+    "q": "Name a current FBS or FCS school located in a state that borders the Atlantic Ocean.",
+    "kind": "team",
+    "common": "Duke|DUKE, Clemson|CLEM, Georgia|UGA, Georgia Tech|GT, Florida State|FSU, Florida|UF, Miami (FL)|MIA, Boston College|BC, Rutgers|RUTG, Maryland|UMD",
+    "fcs": "UConn|UCONN, Wake Forest|WAKE, North Carolina|UNC, NC State|NCST, Syracuse|SYR, Army|ARMY, Navy|NAVY, Harvard|HARV, Virginia|UVA, Virginia Tech|VT",
+    "mid": "Appalachian State|APP, East Carolina|ECU, Charlotte|CLT, James Madison|JMU, Old Dominion|ODU, Liberty|LIB, Coastal Carolina|CCU, South Carolina|SC, Georgia Southern|GASO, Georgia State|GSU, UCF|UCF, USF|USF, Buffalo|BUF, Princeton|PRIN, Yale|YALE, Columbia|COL",
+    "p4": "Central Connecticut|CCSU, New Haven, Sacred Heart|SHU, Delaware|DEL, Delaware State|DSU, FIU|FIU, Florida Atlantic|FAU, Bethune-Cookman|BCU, Florida A&M|FAMU, West Florida|UWF, Kennesaw State|KENN, Mercer|MER, West Georgia|UWG, Maine|ME, Morgan State|MORG, Towson|TOW, UMass|UMASS, Holy Cross|HC, Merrimack|MRMK, Stonehill|STON, Dartmouth|DART, New Hampshire|UNH, Monmouth|MONM, Albany|ALB, Colgate|COLG, Cornell|CORN, Fordham|FORD, LIU|LIU, Marist|MRST, Stony Brook|SBU, Wagner|WAG, Campbell|CAMP, Davidson|DAV, Elon|ELON, Gardner-Webb|GWU, North Carolina A&T|NCAT, North Carolina Central|NCCU, Western Carolina|WCU, Brown|BRWN, Bryant|BRY, Rhode Island|URI, Charleston Southern|CHSO, Furman|FUR, Presbyterian|PRES, South Carolina State|SCST, The Citadel|CIT, Wofford|WOF, Hampton|HAMP, Norfolk State|NSU, Richmond|RICH, VMI|VMI, William & Mary|WM",
+    "heisman": "Stetson|STET",
+    "counts": {}
   }
 }
