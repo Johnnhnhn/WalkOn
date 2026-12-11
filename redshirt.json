@@ -55,5 +55,15 @@
     "p4": "Baylor|BAY, Boston College|BC, BYU|BYU, Indiana|IU, Iowa|IOWA, Louisville|LOU, Minnesota|MINN, Oklahoma State|OKST, Oregon|UO, Oregon State|ORST, Penn State|PSU, Pittsburgh|PITT, SMU|SMU, South Carolina|SC, Stanford|STAN, Syracuse|SYR, TCU|TCU, UCLA|UCLA",
     "heisman": "Houston|HOU",
     "counts": {}
+  },
+  "2026-12-11": {
+    "q": "Name an FBS school in a landlocked state.",
+    "kind": "team",
+    "common": "Michigan|UM, Ohio State|OSU, Notre Dame|ND, Michigan State|MSU, Tennessee|TENN, Kentucky|UK, Oklahoma|OU, Kansas|KU",
+    "fcs": "Wisconsin|WIS, Nebraska|NEB, Iowa|IOWA, Iowa State|ISU, Minnesota|MINN, Louisville|LOU, Cincinnati|CIN, Utah|UTAH, BYU|BYU, Colorado|CU, Missouri|MIZ, Arizona State|ASU, Arizona|ARIZ, Oklahoma State|OKST, Kansas State|KSU",
+    "mid": "Vanderbilt|VU, Memphis|MEM, West Virginia|WVU, Akron|AKR, Ohio|OHIO, Purdue|PUR, Illinois|ILL, Northwestern|NU, Missouri State|MOST",
+    "p4": "Arkansas|ARK, Arkansas State|ARST, Colorado State|CSU, Boise State|BOIS, Northern Illinois|NIU, Ball State|BALL, Indiana|IU, Western Kentucky|WKU, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU, Nevada|NEV, UNLV|UNLV, New Mexico|UNM, New Mexico State|NMSU, Bowling Green|BGSU, Kent State|KENT, Miami (OH)|MIOH, Toledo|TOL, Tulsa|TLSA, Middle Tennessee|MTSU, Utah State|USU, Wyoming|WYO",
+    "heisman": "Air Force|AFA",
+    "counts": {}
   }
 }
