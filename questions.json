@@ -862,5 +862,77 @@
       "heisman": "Sewanee",
       "counts": {}
     }
+  ],
+  "2026-12-12": [
+    {
+      "q": "Name a current Division I (FBS or FCS) school located in California.",
+      "kind": "team",
+      "common": "UCLA|UCLA, USC|USC, Stanford|STAN, California|CAL",
+      "fcs": "Fresno State|FRES, San Diego State|SDSU, San Jose State|SJSU",
+      "mid": "Sacramento State|SAC",
+      "p4": "Cal Poly|CP, UC Davis|UCD",
+      "heisman": "San Diego",
+      "counts": {}
+    },
+    {
+      "q": "Name a current or former college football head coach who won a National Championship as a head coach.",
+      "kind": "player",
+      "common": "Nick Saban|Saban, Urban Meyer|Meyer, Bear Bryant|Bryant, Lou Holtz|Holtz, Bob Stoops|Stoops, Joe Paterno|Paterno, Woody Hayes|Hayes, Pete Carroll|Carroll, Jim Tressel|Tressel, Kirby Smart|Smart, Ryan Day|Day, Jim Harbaugh|Harbaugh, Dabo Swinney|Swinney",
+      "fcs": "Mack Brown|Brown, Steve Spurrier|Spurrier, Bobby Bowden|Bowden, Phillip Fulmer|Fulmer, Tom Osborne|Osborne, Jimbo Fisher|Fisher, Les Miles|Miles, Ed Orgeron|Orgeron, Gene Chizik|Chizik, Larry Coker|Coker, Curt Cignetti|Cignetti, Barry Switzer|Switzer, Darrell Royal|Royal, Ara Parseghian|Parseghian, John McKay|McKay, Lloyd Carr|Carr, Danny Ford|Ford",
+      "mid": "Dennis Erickson|Erickson, Don James|James, Bobby Ross|Ross, Bill McCartney|McCartney, LaVell Edwards|Edwards, Howard Schnellenberger|Schnellenberger, Frank Broyles|Broyles, John Vaught|Vaught, Duffy Daugherty|Daugherty, Bob Devaney|Devaney, Johnny Majors|Majors, Frank Kush|Kush, Bud Wilkinson|Wilkinson, Frank Leahy|Leahy, Fritz Crisler|Crisler, Bernie Bierman|Bierman, Gene Stallings|Stallings, Vince Dooley|Dooley",
+      "p4": "Knute Rockne|Rockne, Howard Jones|Jones, Fielding Yost|Yost, Pop Warner|Warner, Amos Alonzo Stagg|Stagg",
+      "heisman": "Walter Camp|Camp",
+      "counts": {}
+    },
+    {
+      "q": "Name a current FBS or FCS school located in the state of Texas.",
+      "kind": "team",
+      "common": "Texas|UT, Texas A&M|TAMU, Baylor|BAY, TCU|TCU, Houston|HOU",
+      "fcs": "SMU|SMU, Texas Tech|TTU, Rice|RICE, North Texas|UNT, UTSA|UTSA, UTEP|UTEP, Texas State|TXST",
+      "mid": "Sam Houston|SHSU, Lamar|LAM, Stephen F. Austin|SFA, Prairie View A&M|PVAM, Texas Southern|TSU",
+      "p4": "Abilene Christian|ACU, East Texas A&M|ETAMU, Houston Christian|HCU, Incarnate Word|UIW, UT Rio Grande Valley|UTRGV",
+      "heisman": "Tarleton State|TAR",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS school located in a state that touches one of the Great Lakes.",
+      "kind": "team",
+      "common": "Ohio State|OSU, Michigan|UM, Michigan State|MSU, Notre Dame|ND, Penn State|PSU, Wisconsin|WIS, Illinois|ILL, Minnesota|MINN, Cincinnati|CIN, Syracuse|SYR",
+      "fcs": "Indiana|IU, Purdue|PUR, Northwestern|NU, Pittsburgh|PITT, Army|ARMY, Temple|TEM, Buffalo|BUF, Central Michigan|CMU, Western Michigan|WMU, Eastern Michigan|EMU, Ohio|OHIO",
+      "mid": "Akron|AKR, Miami (OH)|MIOH, Ball State|BALL",
+      "p4": "Bowling Green|BGSU, Kent State|KENT, Toledo|TOL",
+      "heisman": "Northern Illinois|NIU",
+      "counts": {}
+    },
+    {
+      "q": "Name a current or former FBS conference that has dissolved or stopped sponsoring FBS football.",
+      "kind": "team",
+      "common": "Big East, Western Athletic Conference, Big Eight Conference, Southwest Conference",
+      "fcs": "Pacific Coast Conference, Border Conference",
+      "mid": "Metro Conference, Missouri Valley Conference",
+      "p4": "Southern Intercollegiate Athletic Association, Skyline Conference",
+      "heisman": "Big West Conference",
+      "counts": {}
+    },
+    {
+      "q": "Name a current Division I (FBS or FCS) football school located in the state of Florida.",
+      "kind": "team",
+      "common": "Florida|UF, Florida State|FSU, Miami (FL)|MIA, UCF|UCF",
+      "fcs": "FIU|FIU, USF|USF, Florida Atlantic|FAU",
+      "mid": "Bethune-Cookman|BCU, Florida A&M|FAMU",
+      "p4": "Stetson|STET",
+      "heisman": "West Florida|UWF",
+      "counts": {}
+    },
+    {
+      "q": "Name a current Division I (FBS or FCS) school whose nickname is a profession, trade or worker.",
+      "kind": "team",
+      "common": "Texas A&M|TAMU, Purdue|PUR, Oklahoma State|OKST, West Virginia|WVU",
+      "fcs": "Navy|NAVY, UTEP|UTEP, Wyoming|WYO, Utah State|USU, Colorado State|CSU, Appalachian State|APP",
+      "mid": "New Mexico State|NMSU, Charlotte|CLT, Stephen F. Austin|SFA, Western Carolina|WCU",
+      "p4": "Lehigh|LEH, McNeese|MCN, Northern Arizona|NAU",
+      "heisman": "UC Davis|UCD",
+      "counts": {}
+    }
   ]
 }
