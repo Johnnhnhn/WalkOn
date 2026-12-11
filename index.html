@@ -131,7 +131,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
   </div>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
-  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="fbl" style="font-size:7px">Feedback</a><a href="#" id="codeb" style="font-size:7px">Special Codes</a></div>
+  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="newsl" style="font-size:7px;display:none">News</a><a href="#" id="fbl" style="font-size:7px">Feedback</a><a href="#" id="codeb" style="font-size:7px">Special Codes</a></div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
 </div>
 <main>
@@ -145,6 +145,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 <button id="topback">← TITLE</button>
 <div id="codepop" class="pop" hidden><div class="pbox" style="max-width:400px"><div class="pa-h">SPECIAL CODES</div><input id="codeIn" placeholder="Enter a code" style="width:100%"><div class="row" style="margin-top:8px"><button class="go sm" id="codeGo">SUBMIT</button><button class="go sm" id="codeX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="codeMsg"></div></div></div>
 <div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
+<div id="newsbox" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">NEWS</div><div class="hp" id="newsTxt"></div><div class="row" style="margin-top:12px;gap:10px"><button class="go sm" id="newsSub">SUBMIT LINK</button><button class="go sm" id="newsX" style="background:#7b818c">CLOSE</button></div></div></div>
+<div id="linkpop" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">ATTACH A LINK</div><div class="sub">Paste a link to your post (YouTube, TikTok, Instagram or Reddit).</div><input id="lkIn" placeholder="https://" style="width:100%"><div class="row" style="margin-top:8px;gap:10px"><button class="go sm" id="lkGo">SUBMIT</button><button class="go sm" id="lkX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="lkMsg"></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
@@ -172,8 +174,9 @@ const SKINS={
  aub:{name:"Auburn White",need:50,lines:true,H:"#f7f7f2",h:"#ffffff",M:"#0c2340",J:"#f7f7f2",j:"#e87722",N:"#0c2340",P:"#f7f7f2",S:"#e87722",K:"#15171c"},
  miami:{name:"Miami Color Rush",need:100,H:"#f47321",h:"#ffb27a",M:"#c9ced8",J:"#f47321",j:"#005030",N:"#ffffff",P:"#f47321",S:"#005030",K:"#15171c"},
  oregon:{name:"Oregon White",need:75,detail:true,H:"#154733",h:"#2f7a55",M:"#15171c",J:"#f4f4f4",j:"#fee123",N:"#15171c",P:"#f4f4f4",S:"#154733",K:"#15171c"},
- fiu:{name:"FIU Color Rush",need:0,code:"fiu",H:"#1b2f5b",h:"#3a4f7a",M:"#d4a72c",J:"#1b2f5b",j:"#d4a72c",N:"#d4a72c",P:"#1b2f5b",S:"#d4a72c",K:"#15171c"},
+ fiu:{name:"FIU Color Rush",need:0,code:"fiu",H:"#1b2f5b",h:"#3a4f7a",M:"#d4a72c",J:"#1b2f5b",j:"#1b2f5b",N:"#d4a72c",P:"#1b2f5b",S:"#1b2f5b",K:"#15171c"},
  gt:{name:"Georgia Tech Color Rush",need:0,code:"gt",H:"#b3a369",h:"#d6c98e",M:"#ffffff",J:"#b3a369",j:"#003057",N:"#003057",P:"#b3a369",S:"#003057",K:"#15171c"},
+ nd:{name:"Notre Dame Color Rush",need:0,code:"nd",edge:true,edgeC:"#d4a72c",emblem:true,H:"#d4a72c",h:"#f0cf6a",M:"#ffffff",J:"#23a552",j:"#23a552",N:"#ffffff",P:"#23a552",S:"#23a552",K:"#15171c"},
  unc:{name:"UNC Color Rush",need:0,code:"unc",H:"#7bafd4",h:"#a9cdea",M:"#ffffff",J:"#7bafd4",j:"#7bafd4",N:"#ffffff",P:"#7bafd4",S:"#7bafd4",K:"#15171c"}
 };
 function skinUnlocked(k,v){
@@ -330,7 +333,7 @@ function drawPlayer(cx,feet,sk,fr,d,sc=2,shadow=true){
   const rows=[...UPPER,...(fr?LEG_B:LEG_A)];
   const ox=Math.round(cx-7*sc),oy=Math.round(feet-rows.length*sc);
   if(shadow)R(cx-7*sc,feet+1,14*sc,3,"rgba(0,0,0,.3)");
-  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4));if(sk.lines&&ch==="J"&&(c<=2||c>=11)&&r%2===0)R(ox+c*sc,oy+r*sc,sc,sc,"#15171c");if(sk.detail&&(ch==="J"||ch==="P")&&hash(r*31+c*7)>0.72)R(ox+c*sc,oy+r*sc,sc,sc,dark(hash(r*13+c)>0.5?"#15171c":"#9aa0a6",d*.4))}));
+  rows.forEach((row,r)=>[...row.padEnd(14,".")].forEach((ch,c)=>{if(ch!==".")R(ox+c*sc,oy+r*sc,sc,sc,dark(pal[ch]||"#ff00ff",d*.4));if(sk.lines&&ch==="J"&&(c<=2||c>=11)&&r%2===0)R(ox+c*sc,oy+r*sc,sc,sc,"#15171c");if(sk.edge&&(ch==="J"||ch==="P")&&(c<=1||c>=12))R(ox+c*sc,oy+r*sc,sc,sc,sk.edgeC||sk.j);if(sk.emblem&&ch==="P"&&r>=UPPER.length+1&&r<=UPPER.length+3&&c>=6&&c<=8)R(ox+c*sc,oy+r*sc,sc,sc,(r===UPPER.length+2&&c===7)?"#23a552":"#ffffff");if(sk.detail&&(ch==="J"||ch==="P")&&hash(r*31+c*7)>0.72)R(ox+c*sc,oy+r*sc,sc,sc,dark(hash(r*13+c)>0.5?"#15171c":"#9aa0a6",d*.4))}));
   R(ox+4*sc,oy+2*sc,sc,sc,"rgba(255,255,255,.35)");
 }
 
@@ -688,7 +691,7 @@ async function loadProfileExtras(){
 function profTab(msg){
   setTopBack(true);
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
-    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
+    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.code==="nd"?"post a link to unlock":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
   const tm=PROF.team?teamOf(PROF.team):null;
   const p=tm?tm.primary:"#000000",s=tm?tm.secondary:"#000000";
   const ink=tm?bannerInk(p,s):{c:"#fff",sh:"2px 2px 0 #000"};
@@ -730,7 +733,29 @@ function profTab(msg){
   loadProfileExtras();
 }
 
+const NEWS_TEXT="We Need YOUR HELP to spread Walk-On. If you make one social media post (YouTube, TikTok, Instagram, Reddit) and provide a valid link to it, we will give you the rare Notre Dame Color Rush Uniform along with the FIU Color Rush, Georgia Tech and UNC!<br><br>If you would like to do this, please click on the Notre Dame uniform in your profile and then click ATTACH LINK. Once we approve it, the skins are yours.<br><br>Please help spread this game!<br><br>Thank you so much - Finn920 :P";
+function openLinkPopup(){
+  $("lkIn").value="";$("lkMsg").textContent="";$("linkpop").hidden=false;
+}
+async function submitLink(){
+  const v=$("lkIn").value.trim();
+  const ok=/^https?:\/\//i.test(v)&&/(youtube\.com|youtu\.be|tiktok\.com|instagram\.com|reddit\.com)/i.test(v);
+  if(!ok){$("lkMsg").textContent="Paste a full YouTube, TikTok, Instagram or Reddit link.";return}
+  if(!sbOn()){$("lkMsg").textContent="Links need the database. Try again later.";return}
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_skin_request",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,n:PROF.name||"Anonymous",lk:v})});
+    if(!r.ok)throw new Error(r.status);
+    $("lkMsg").textContent="Thanks! We'll review your link and unlock the skins once it's approved.";$("lkIn").value="";
+  }catch(e){$("lkMsg").textContent="Couldn’t send the link. Try again."}
+}
+async function syncCodes(){
+  if(!sbOn())return;
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_device_codes",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV})});
+    const codes=await r.json();
+    if(Array.isArray(codes)){PROF.codes=Array.from(new Set([...(PROF.codes||[]),...codes]));saveProf()}
+  }catch(e){}
+}
 function attachSkinPreviews(){
+  document.querySelectorAll("[data-link]").forEach(b=>b.onclick=openLinkPopup);
   const sc=2;
   document.querySelectorAll(".skpv").forEach(el=>{
     const sk=SKINS[el.dataset.k];if(!sk)return;
@@ -747,7 +772,7 @@ function attachSkinPreviews(){
 function skinsTab(msg){
   setTopBack(true);
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
-    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:"🔒"}</div></div>`}).join("");
+    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.code==="nd"?"post a link to unlock":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
   $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
   attachSkinPreviews();
   document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
@@ -1030,6 +1055,21 @@ async function loadSug(){
     });
   }catch(e){el.textContent="Couldn’t load suggestions. Check the database setup."}
 }
+async function loadSkinReqAdmin(){
+  $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">SKIN LINK REQUESTS</div><div id="srl" class="msg">Loading…</div>`);
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/rpc/get_skin_requests",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
+    if(!r.ok)throw new Error(r.status);const rows=await r.json();
+    $("srl").innerHTML=rows.length?rows.map(x=>`<div class="li"><div style="flex:1">${esc(x.name)}<small>${esc(x.link)} · ${new Date(x.created_at).toLocaleString()}</small></div><button class="go sm sra" data-id="${x.id}" style="font-size:8px;padding:6px 8px">APPROVE</button></div>`).join(""):"No pending requests.";
+    document.querySelectorAll(".sra").forEach(b=>b.onclick=async()=>{
+      b.disabled=true;
+      try{const r2=await fetch(SB_URL+"/rest/v1/rpc/approve_skin_request",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW,rid:+b.dataset.id})});
+        if(!r2.ok)throw new Error(r2.status);b.closest(".li").remove();
+        if(!document.querySelector(".sra"))$("srl").textContent="No pending requests.";
+      }catch(e){b.disabled=false;alert("Couldn’t approve. Check the database setup.")}
+    });
+  }catch(e){$("srl").textContent="Couldn’t load link requests. Check the database setup."}
+}
 async function loadFbAdmin(){
   $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">FEEDBACK</div><div id="fbl2" class="msg">Loading…</div><div class="sub" style="margin-top:12px">QUESTION RATINGS (1–5)</div><div id="rtl" class="msg">Loading…</div>`);
   try{
@@ -1055,6 +1095,7 @@ async function openLBAdmin(){
   $("axb").onclick=()=>location.reload();
   loadSug();
   loadFbAdmin();
+  loadSkinReqAdmin();
   try{
     const rows=await sbGet("lb_daily?day=eq."+TODAY+"&select=device,name,score&order=score.desc&limit=100");
     $("am").textContent=rows.length?"Tap REMOVE to delete a player’s score for today.":"No scores on the leaderboard today.";
@@ -1130,6 +1171,11 @@ $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("rsb").onclick=rsOpen;
 $("topback").onclick=()=>location.reload();
+$("newsX").onclick=()=>{$("newsbox").hidden=true};
+$("newsl").onclick=e=>{e.preventDefault();$("newsbox").hidden=false};
+$("newsSub").onclick=()=>{$("newsbox").hidden=true;openLinkPopup()};
+$("lkX").onclick=()=>{$("linkpop").hidden=true};
+$("lkGo").onclick=()=>submitLink();
 $("profb").onclick=()=>{showStage();$("stage").classList.add("end");$("stage").innerHTML=`<div class="tabs"><button class="on">PROFILE</button></div><div id="tc"></div>`;TAB="p";profTab()};
 $("codeb").onclick=e=>{e.preventDefault();$("codeMsg").textContent="";$("codeIn").value="";$("codepop").hidden=false};
 $("codeX").onclick=()=>{$("codepop").hidden=true};
@@ -1188,6 +1234,12 @@ sbCount();
   if(DB){try{const s=await DB.collection("days").get();s.docs.forEach(d=>{const v=d.data();if(v&&v.qs)DBDAYS[d.id]=v.qs});const keep=CUR?null:PLAY;loadDay(keep);startLabel()}catch(e){}}
   try{const rr=await fetch("redshirt.json",{cache:"no-store"});if(rr.ok){const j=await rr.json();Object.keys(j).forEach(k=>{RS_DAYS[k]=j[k]})}}catch(e){}
   if(PROF.name)regAccount();
+  await syncCodes();
+  $("newsTxt").innerHTML=NEWS_TEXT;
+  const NEWS_DAYS=4*24*60*60*1000;
+  let nstart=lsGet("wo:newsstart",null);
+  if(!nstart){nstart=Date.now();lsSet("wo:newsstart",nstart);$("newsbox").hidden=false}
+  if(Date.now()-nstart<NEWS_DAYS)$("newsl").style.display="inline";
   try{const tr=await fetch("teams.json",{cache:"no-store"});if(tr.ok){FBS_TEAMS=(await tr.json()).teams}}catch(e){}
   try{const r=await fetch("questions.json",{cache:"no-store"});if(!r.ok)throw new Error("file returned HTTP "+r.status);const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}catch(e){QERR=String(e.message||e);startLabel()}
 })();
