@@ -1055,6 +1055,21 @@ async function loadSug(){
     });
   }catch(e){el.textContent="Couldn’t load suggestions. Check the database setup."}
 }
+async function loadRsAdmin(){
+  $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">REDSHIRT LEADERBOARD · TODAY</div><div id="rsal" class="msg">Loading…</div>`);
+  try{
+    const rows=await sbGet("rs_daily?day=eq."+TODAY+"&select=name,score,device&order=score.desc&limit=100");
+    $("rsal").innerHTML=rows.length?rows.map(x=>`<div class="li"><div style="flex:1">${esc(x.name)}<small>${x.score} pts</small></div><button class="go sm rsrm" data-n="${esc(x.name)}" data-dv="${esc(x.device||"")}" style="font-size:8px;padding:6px 8px;background:#b91c1c">REMOVE</button></div>`).join(""):"No Redshirt scores yet.";
+    document.querySelectorAll(".rsrm").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Remove "+b.dataset.n+" from today's Redshirt leaderboard?"))return;
+      b.disabled=true;
+      try{const r=await fetch(SB_URL+"/rest/v1/rpc/remove_rs",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW,d:TODAY,n:b.dataset.n,dv:b.dataset.dv})});
+        if(!r.ok)throw new Error(r.status);b.closest(".li").remove();
+        if(!document.querySelector(".rsrm"))$("rsal").textContent="No Redshirt scores yet.";
+      }catch(e){b.disabled=false;alert("Couldn’t remove that. Check the database setup.")}
+    });
+  }catch(e){$("rsal").textContent="Couldn’t load the Redshirt leaderboard."}
+}
 async function loadSkinReqAdmin(){
   $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">SKIN LINK REQUESTS</div><div id="srl" class="msg">Loading…</div>`);
   try{
@@ -1096,6 +1111,7 @@ async function openLBAdmin(){
   loadSug();
   loadFbAdmin();
   loadSkinReqAdmin();
+  loadRsAdmin();
   try{
     const rows=await sbGet("lb_daily?day=eq."+TODAY+"&select=device,name,score&order=score.desc&limit=100");
     $("am").textContent=rows.length?"Tap REMOVE to delete a player’s score for today.":"No scores on the leaderboard today.";
