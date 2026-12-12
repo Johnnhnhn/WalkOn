@@ -174,13 +174,13 @@ const SKINS={
  usa:{name:"South Alabama Blue",need:10,H:"#1a2b55",h:"#2c4475",M:"#c9ced8",J:"#1a2b55",j:"#ffffff",N:"#ffffff",P:"#1a2b55",S:"#c8102e",K:"#15171c"},
  tamu:{name:"Texas A&M Maroon",need:30,H:"#6b1a2a",h:"#9a3346",M:"#c9ced8",J:"#6b1a2a",j:"#ffffff",N:"#ffffff",P:"#ffffff",S:"#6b1a2a",K:"#15171c"},
  aub:{name:"Auburn White",need:50,lines:true,H:"#f7f7f2",h:"#ffffff",M:"#0c2340",J:"#f7f7f2",j:"#e87722",N:"#0c2340",P:"#f7f7f2",S:"#e87722",K:"#15171c"},
- miami:{name:"Miami Color Rush",need:100,H:"#f47321",h:"#ffb27a",M:"#c9ced8",J:"#f47321",j:"#005030",N:"#ffffff",P:"#f47321",S:"#005030",K:"#15171c"},
  oregon:{name:"Oregon White",need:75,detail:true,H:"#154733",h:"#2f7a55",M:"#15171c",J:"#f4f4f4",j:"#fee123",N:"#15171c",P:"#f4f4f4",S:"#154733",K:"#15171c"},
+ miami:{name:"Miami Color Rush",need:100,H:"#f47321",h:"#ffb27a",M:"#c9ced8",J:"#f47321",j:"#005030",N:"#ffffff",P:"#f47321",S:"#005030",K:"#15171c"},
  fiu:{name:"FIU Color Rush",need:0,code:"fiu",H:"#1b2f5b",h:"#3a4f7a",M:"#d4a72c",J:"#1b2f5b",j:"#1b2f5b",N:"#d4a72c",P:"#1b2f5b",S:"#1b2f5b",K:"#15171c"},
  gt:{name:"Georgia Tech Color Rush",need:0,code:"gt",H:"#b3a369",h:"#d6c98e",M:"#ffffff",J:"#b3a369",j:"#003057",N:"#003057",P:"#b3a369",S:"#003057",K:"#15171c"},
- olemiss:{name:"Ole Miss Red",need:0,code:"olemiss",edge:true,edgeC:"#c8102e",H:"#1a2b55",h:"#2c4475",M:"#c9ced8",J:"#c8102e",j:"#c8102e",N:"#ffffff",P:"#ffffff",S:"#c8102e",K:"#15171c"},
+ unc:{name:"UNC Color Rush",need:0,code:"unc",H:"#7bafd4",h:"#a9cdea",M:"#ffffff",J:"#7bafd4",j:"#7bafd4",N:"#ffffff",P:"#7bafd4",S:"#7bafd4",K:"#15171c"},
  nd:{name:"Notre Dame Color Rush",need:0,code:"nd",edge:true,edgeC:"#d4a72c",emblem:true,H:"#d4a72c",h:"#f0cf6a",M:"#ffffff",J:"#23a552",j:"#23a552",N:"#ffffff",P:"#23a552",S:"#23a552",K:"#15171c"},
- unc:{name:"UNC Color Rush",need:0,code:"unc",H:"#7bafd4",h:"#a9cdea",M:"#ffffff",J:"#7bafd4",j:"#7bafd4",N:"#ffffff",P:"#7bafd4",S:"#7bafd4",K:"#15171c"}
+ olemiss:{name:"Ole Miss Red",need:0,code:"olemiss",edge:true,edgeC:"#c8102e",H:"#1a2b55",h:"#2c4475",M:"#c9ced8",J:"#c8102e",j:"#c8102e",N:"#ffffff",P:"#ffffff",S:"#c8102e",K:"#15171c"}
 };
 function skinUnlocked(k,v){
   if(v.code)return (PROF.codes||[]).includes(v.code);
@@ -748,13 +748,15 @@ function attachSkinPreviews(){
   document.querySelectorAll(".skpv").forEach(el=>{
     const sk=SKINS[el.dataset.k];if(!sk)return;
     el.innerHTML="";
+    try{
     const c=document.createElement("canvas");
     c.width=14*sc+4;c.height=(UPPER.length+LEG_A.length)*sc+6;
     c.style.cssText=`position:static;inset:auto;display:block;z-index:auto;width:${c.width*1.5}px;height:${c.height*1.5}px;image-rendering:pixelated`;
     const cg=c.getContext("2d");cg.clearRect(0,0,c.width,c.height);
     const prev=G;G=cg;
-    try{drawPlayer(c.width/2,c.height-3,sk,0,0,sc,true)}finally{G=prev}
+    try{drawPlayer(c.width/2,c.height-3,sk,0,0,sc,true)}catch(e){}finally{G=prev}
     el.appendChild(c);
+    }catch(e){}
   });
 }
 function skinsTab(msg){
