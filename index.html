@@ -114,6 +114,8 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 }
 #date{display:none}
 .bar{display:none}
+.li>div{min-width:0;overflow-wrap:anywhere}
+.li>button{flex:none}
 </style>
 </head>
 <body class="pre">
@@ -484,11 +486,6 @@ function attachFeedback(src){
   const day=src==="redshirt"?RS_DATE:PLAY;
   $("stage").insertAdjacentHTML("beforeend",`<div class="fbbox" style="margin-top:14px"><div class="sub">ANYTHING TO TELL US ABOUT THIS ${src==="redshirt"?"REDSHIRT":"GAME"}?</div><textarea id="fbt" maxlength="500" placeholder="Share feedback (optional)" style="width:100%;min-height:60px"></textarea><div class="row" style="margin-top:6px"><button class="go sm" id="fbs">SEND</button></div><div class="msg" id="fbm"></div></div>`);
   $("fbs").onclick=()=>sendFb(src,"fbt","fbm",day);
-  const extra=src==="redshirt"?`<button class="go" id="endProf" style="font-size:13px;padding:14px 16px">PROFILE</button><button class="go" id="endSkins" style="font-size:13px;padding:14px 16px">SKINS</button>`:"";
-  $("stage").insertAdjacentHTML("beforeend",`<div class="row" style="justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap">${extra}<button class="go" id="endHub" style="font-size:13px;padding:14px 16px;background:#1f5fbf">TEAM HUB</button></div>`);
-  $("endHub").onclick=()=>{TAB="hub";hubTab()};
-  if($("endProf"))$("endProf").onclick=()=>{TAB="p";profTab()};
-  if($("endSkins"))$("endSkins").onclick=()=>{TAB="s";skinsTab()};
 }
 function reveal(e,lastQ){
   hud();const t=tp(e);if(e.ti>=0)chime(e.ti);else snd(150,.2,"sawtooth",.03);
@@ -560,7 +557,7 @@ function done(){
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();
   $("stage").classList.add("end");
   if(CUR&&S.a.length>=QS.length)finishToday();
-  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button><button data-t="rs" style="background:#b91c1c;border-color:#b91c1c;color:#fff">REDSHIRT</button>${CUR?'<button data-t="hb">HEISMAN BOARD</button>':''}</div><div id="tc"></div>`;
+  $("stage").innerHTML=`<div class="tabs"><button data-t="r">RESULTS</button>${CUR?'<button data-t="l">LEADERBOARD</button><button data-t="p">PROFILE</button>':''}<button data-t="s">SKINS</button><button data-t="a">ARCHIVE</button><button data-t="rs" style="background:#b91c1c;border-color:#b91c1c;color:#fff">REDSHIRT</button>${CUR?'<button data-t="hb">HEISMAN BOARD</button><button data-t="hub">TEAM HUB</button>':''}</div><div id="tc"></div>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
   showTab("r");
   attachFeedback("daily");
@@ -570,7 +567,7 @@ function done(){
 function showTab(t){
   if(!$("tc"))return;TAB=t;clearInterval(cdT);
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-  ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab,rs:()=>rsOpen(),hb:heismanTab})[t]();
+  ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab,rs:()=>rsOpen(),hb:heismanTab,hub:hubTab})[t]();
 }
 function showNamePopup(){$("pop").hidden=false;setTimeout(()=>$("pn").focus(),50)}
 function resTab(){
@@ -905,10 +902,13 @@ function rsView(key){
   const rr=lsGet("wo:rs:"+key,null);
   $("qn").textContent="REDSHIRT · ROSE BOWL";if($("rsFeed"))$("rsFeed").innerHTML="";
   if(!rr){rsStart();return}
-  $("stage").innerHTML=`<div class="tabs"><button data-r="r" class="on">RESULTS</button><button data-r="l">LEADERBOARD</button><button data-r="a">ARCHIVE</button><button data-r="d" style="background:#2e9e5b;border-color:#2e9e5b;color:#fff">DAILY</button></div><div id="tc"></div>`;
+  $("stage").innerHTML=`<div class="tabs"><button data-r="r" class="on">RESULTS</button><button data-r="l">LEADERBOARD</button><button data-r="a">ARCHIVE</button><button data-r="h">TEAM HUB</button><button data-r="p">PROFILE</button><button data-r="s">SKINS</button><button data-r="d" style="background:#2e9e5b;border-color:#2e9e5b;color:#fff">DAILY</button></div><div id="tc"></div>`;
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
     if(b.dataset.r==="d"){rsGoDaily();return}
     document.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===b));
+    if(b.dataset.r==="h"){TAB="hub";hubTab();return}
+    if(b.dataset.r==="p"){TAB="p";profTab();return}
+    if(b.dataset.r==="s"){TAB="s";skinsTab();return}
     b.dataset.r==="r"?rsResTab(key,rr):b.dataset.r==="l"?rsLbTab():rsArcTab();
   });
   rsResTab(key,rr);
