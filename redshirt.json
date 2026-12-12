@@ -75,5 +75,35 @@
     "p4": "Central Connecticut|CCSU, New Haven, Sacred Heart|SHU, Delaware|DEL, Delaware State|DSU, FIU|FIU, Florida Atlantic|FAU, Bethune-Cookman|BCU, Florida A&M|FAMU, West Florida|UWF, Kennesaw State|KENN, Mercer|MER, West Georgia|UWG, Maine|ME, Morgan State|MORG, Towson|TOW, UMass|UMASS, Holy Cross|HC, Merrimack|MRMK, Stonehill|STON, Dartmouth|DART, New Hampshire|UNH, Monmouth|MONM, Albany|ALB, Colgate|COLG, Cornell|CORN, Fordham|FORD, LIU|LIU, Marist|MRST, Stony Brook|SBU, Wagner|WAG, Campbell|CAMP, Davidson|DAV, Elon|ELON, Gardner-Webb|GWU, North Carolina A&T|NCAT, North Carolina Central|NCCU, Western Carolina|WCU, Brown|BRWN, Bryant|BRY, Rhode Island|URI, Charleston Southern|CHSO, Furman|FUR, Presbyterian|PRES, South Carolina State|SCST, The Citadel|CIT, Wofford|WOF, Hampton|HAMP, Norfolk State|NSU, Richmond|RICH, VMI|VMI, William & Mary|WM",
     "heisman": "Stetson|STET",
     "counts": {}
+  },
+  "2026-12-13": {
+    "q": "Name a School Whose logo contains Letters",
+    "kind": "team",
+    "common": "Notre Dame|ND, Michigan|UM, Ohio State|OSU, USC|USC, Alabama|ALA, Georgia|UGA, Tennessee|TENN, LSU|LSU, UCLA|UCLA, Miami (FL)|MIA, Georgia Tech|GT, Duke|DUKE",
+    "fcs": "Oklahoma|OU, Texas A&M|TAMU, Oregon|UO, Stanford|STAN, Wisconsin|WIS, Washington|UW, Ole Miss|MISS, Kentucky|UK, Mississippi State|MSST, South Carolina|SC, Nebraska|NEB, Syracuse|SYR, Virginia Tech|VT, Wake Forest|WAKE, North Carolina|UNC, NC State|NCST",
+    "mid": "California|CAL, Boston College|BC, Virginia|UVA, Baylor|BAY, Houston|HOU, Missouri|MIZ, Vanderbilt|VU, Minnesota|MINN, Illinois|ILL, Indiana|IU, Purdue|PUR, Rutgers|RUTG, Northwestern|NU, Maryland|UMD, Arizona|ARIZ, BYU|BYU",
+    "p4": "Pittsburgh|PITT, Cincinnati|CIN, Colorado|CU, Iowa State|ISU, Oklahoma State|OKST, Texas Tech|TTU, UCF|UCF, Utah|UTAH, West Virginia|WVU, Army|ARMY, Charlotte|CLT, East Carolina|ECU, Florida Atlantic|FAU, Memphis|MEM, North Texas|UNT, Rice|RICE, South Florida|USF, Tulsa|TLSA, UTSA|UTSA, Delaware|DEL, FIU|FIU, Jacksonville State|JSU, Kennesaw State|KENN, Liberty|LIB, Louisiana Tech|LT, Middle Tennessee|MTSU, Sam Houston|SHSU, Western Kentucky|WKU, Akron|AKR, Ball State|BALL, Bowling Green|BGSU, Buffalo|BUF, Central Michigan|CMU, Eastern Michigan|EMU, Miami (OH)|MIOH, Northern Illinois|NIU, Ohio|OHIO, Western Michigan|WMU, Hawaii|HAW, Nevada|NEV, New Mexico|UNM, North Dakota State|NDSU, San Jose State|SJSU, UNLV|UNLV, Boise State|BOIS, Colorado State|CSU, Fresno State|FRES, Oregon State|ORST, Utah State|USU, Washington State|WSU, Appalachian State|APP, Arkansas State|ARST, Coastal Carolina|CCU, Georgia Southern|GASO, Georgia State|GSU, James Madison|JMU, Louisiana|ULL, Marshall|MRSH, Old Dominion|ODU, South Alabama|USA, Southern Miss|USM, Troy|TROY",
+    "heisman": "Wyoming|WYO",
+    "counts": {}
+  },
+  "2026-12-14": {
+    "q": "Name an FBS team with a single-word school name",
+    "kind": "team",
+    "common": "Alabama|ALA, Georgia|UGA, Michigan|UM, Texas|UT, Oregon|ORE, Clemson|CLEM, Tennessee|TENN, Florida|UF, Oklahoma|OU, USC|USC",
+    "fcs": "LSU|LSU, Auburn|AUB, Wisconsin|WIS, Nebraska|NEB, Iowa|IOWA, Minnesota|MINN, Illinois|ILL, Indiana|IU, Purdue|PUR, Northwestern|NU, Maryland|UMD, Rutgers|RUTG, Kentucky|UK, Louisville|LOU, Missouri|MIZ, Arkansas|ARK, Vanderbilt|VU",
+    "mid": "Utah|UTAH, BYU|BYU, Colorado|CU, Arizona|ARIZ, California|CAL, Stanford|STAN, UCLA|UCLA, Washington|UW, Syracuse|SYR, Pittsburgh|PITT, Duke|DUKE, Virginia|UVA, Miami (FL)|MIA, Baylor|BAY, TCU|TCU, Houston|HOU, SMU|SMU",
+    "p4": "Cincinnati|CIN, UCF|UCF, USF|USF, Temple|TEM, Navy|NAVY, Army|ARMY, Rice|RICE, Tulsa|TLSA, Tulane|TULN, Memphis|MEM, UAB|UAB, Marshall|MRSH, Liberty|LIB, UConn|CONN, UMass|UMASS, Wyoming|WYO, Nevada|NEV, UNLV|UNLV, Hawaii|HAW, Toledo|TOL, Ohio|OHIO, Akron|AKR, Buffalo|BUF, Troy|TROY, Louisiana|ULL, UTEP|UTEP, UTSA|UTSA, FIU|FIU, Florida Atlantic|FAU, Charlotte|CLT",
+    "heisman": "Delaware|DEL",
+    "counts": {}
+  },
+  "2026-12-15": {
+    "q": "Name an FBS team located in the Eastern time zone",
+    "kind": "team",
+    "common": "Georgia|UGA, Ohio State|OSU, Michigan|UM, Florida|UF, Florida State|FSU, Clemson|CLEM, Miami (FL)|MIA, Penn State|PSU, Notre Dame|ND, Tennessee|TENN",
+    "fcs": "North Carolina|UNC, South Carolina|SC, Virginia Tech|VT, Georgia Tech|GT, Kentucky|UK, Louisville|LOU, Michigan State|MSU, Indiana|IU, NC State|NCST, West Virginia|WVU",
+    "mid": "Virginia|UVA, Duke|DUKE, Wake Forest|WAKE, Pittsburgh|PITT, Syracuse|SYR, Maryland|UMD, Rutgers|RUTG, Boston College|BC, Cincinnati|CIN, Purdue|PUR, UCF|UCF, South Florida|USF",
+    "p4": "Appalachian State|APP, East Carolina|ECU, Coastal Carolina|CCU, Charlotte|CLT, Georgia Southern|GASO, Georgia State|GSU, Kennesaw State|KENN, Florida Atlantic|FAU, FIU|FIU, Marshall|MRSH, James Madison|JMU, Old Dominion|ODU, Liberty|LIB, UConn|CONN, UMass|UMASS, Temple|TEM, Army|ARMY, Navy|NAVY, Toledo|TOL, Ohio|OHIO, Miami (OH)|MIOH, Akron|AKR, Kent State|KENT, Bowling Green|BGSU, Central Michigan|CMU, Eastern Michigan|EMU, Western Michigan|WMU, Buffalo|BUF",
+    "heisman": "Delaware|DEL",
+    "counts": {}
   }
 }
