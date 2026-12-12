@@ -471,17 +471,6 @@ function submit(i,to){
   $("stage").innerHTML=`<div class="sub">${!x?"TIME’S UP":r.fixed?"READ AS":"LOCKED IN"}</div><h2 class="q">${esc(e.n)}</h2><div class="msg">${x?"Running… your rarity is revealed when he stops.":"No points this time."}</div>`;
   chk=setInterval(()=>{if(dp>=tg-.01){clearInterval(chk);reveal(e,lastQ)}},80);
 }
-function rateBlock(){
-  return `<div class="rate" style="margin-top:14px"><div class="sub">HOW GOOD IS THIS QUESTION?</div><div class="row" style="justify-content:center;gap:8px">${[1,2,3,4,5].map(i=>`<button class="go sm rb" data-r="${i}">${i}</button>`).join("")}</div><div class="msg" id="rmsg"></div></div>`;
-}
-function bindRate(){
-  const qi=S.a.length;
-  document.querySelectorAll(".rb").forEach(b=>b.onclick=async()=>{
-    document.querySelectorAll(".rb").forEach(x=>{x.disabled=true;x.style.opacity=x===b?"1":".4"});
-    $("rmsg").textContent="Thanks for rating!";
-    if(sbOn()){try{await fetch(SB_URL+"/rest/v1/rpc/submit_rating",{method:"POST",headers:sbHeaders,body:JSON.stringify({d:PLAY,q:qi,dv:DEV,s:+b.dataset.r})})}catch(e){}}
-  });
-}
 async function sendFb(src,txtId,msgId,day){
   const v=$(txtId).value.trim();
   if(!v){$(msgId).textContent="Write something first.";return}
@@ -506,9 +495,8 @@ function reveal(e,lastQ){
   $("stage").innerHTML=`<div class="sub">${e.ti<0?"TIME’S UP":"LOCKED IN"}</div><h2 class="q">${esc(e.n)}</h2>
   <span class="tier t${Math.max(0,e.ti)}">${t.n.toUpperCase()}</span><div class="big">+${t.p}</div>
   <button class="go" id="nx">${lastQ?"SEE RESULTS":"NEXT QUESTION"}</button>
-  <div id="sugbox" style="text-align:right;margin-top:10px"><button class="go sm" id="sug" style="font-size:7px;padding:5px 7px">ADD AN ANSWER WE MISSED</button></div>${rateBlock()}`;
+  <div id="sugbox" style="text-align:right;margin-top:10px"><button class="go sm" id="sug" style="font-size:7px;padding:5px 7px">ADD AN ANSWER WE MISSED</button></div>`;
   $("sug").onclick=()=>suggest(S.a.length-1);
-  bindRate();
   $("nx").onclick=()=>lastQ?done():ask();
 }
 
@@ -1075,7 +1063,7 @@ async function loadSkinReqAdmin(){
   try{
     const r=await fetch(SB_URL+"/rest/v1/rpc/get_skin_requests",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
     if(!r.ok)throw new Error(r.status);const rows=await r.json();
-    $("srl").innerHTML=rows.length?rows.map(x=>`<div class="li"><div style="flex:1">${esc(x.name)}<small>${esc(x.link)} · ${new Date(x.created_at).toLocaleString()}</small></div><button class="go sm sra" data-id="${x.id}" style="font-size:8px;padding:6px 8px">APPROVE</button></div>`).join(""):"No pending requests.";
+    $("srl").innerHTML=rows.length?rows.map(x=>`<div class="li"><div style="flex:1">${esc(x.name)}<small>${esc(x.link)} · ${new Date(x.created_at).toLocaleString()}</small></div><button class="go sm sra" data-id="${x.id}" style="font-size:8px;padding:6px 8px">APPROVE</button> <button class="go sm srd" data-id="${x.id}" style="font-size:8px;padding:6px 8px;background:#b91c1c">DECLINE</button></div>`).join(""):"No pending requests.";
     document.querySelectorAll(".sra").forEach(b=>b.onclick=async()=>{
       b.disabled=true;
       try{const r2=await fetch(SB_URL+"/rest/v1/rpc/approve_skin_request",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW,rid:+b.dataset.id})});
@@ -1083,10 +1071,18 @@ async function loadSkinReqAdmin(){
         if(!document.querySelector(".sra"))$("srl").textContent="No pending requests.";
       }catch(e){b.disabled=false;alert("Couldn’t approve. Check the database setup.")}
     });
+    document.querySelectorAll(".srd").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Decline this link? The player won't get the skins."))return;
+      b.disabled=true;
+      try{const r3=await fetch(SB_URL+"/rest/v1/rpc/decline_skin_request",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW,rid:+b.dataset.id})});
+        if(!r3.ok)throw new Error(r3.status);b.closest(".li").remove();
+        if(!document.querySelector(".sra"))$("srl").textContent="No pending requests.";
+      }catch(e){b.disabled=false;alert("Couldn’t decline. Check the database setup.")}
+    });
   }catch(e){$("srl").textContent="Couldn’t load link requests. Check the database setup."}
 }
 async function loadFbAdmin(){
-  $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">FEEDBACK</div><div id="fbl2" class="msg">Loading…</div><div class="sub" style="margin-top:12px">QUESTION RATINGS (1–5)</div><div id="rtl" class="msg">Loading…</div>`);
+  $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">FEEDBACK</div><div id="fbl2" class="msg">Loading…</div>`);
   try{
     const r=await fetch(SB_URL+"/rest/v1/rpc/get_feedback",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
     if(!r.ok)throw new Error(r.status);const rows=await r.json();
@@ -1099,11 +1095,7 @@ async function loadFbAdmin(){
       }catch(e){b.disabled=false;alert("Couldn’t resolve that. Check the database setup.")}
     });
   }catch(e){$("fbl2").textContent="Couldn’t load feedback. Check the database setup."}
-  try{
-    const r=await fetch(SB_URL+"/rest/v1/rpc/get_ratings",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
-    if(!r.ok)throw new Error(r.status);const rows=await r.json();
-    $("rtl").innerHTML=rows.length?rows.map(x=>`<div class="li"><div>${esc(x.day)} · Q${x.qi}<small>${x.votes} rating${x.votes==1?"":"s"}</small></div><b>${x.avg}</b></div>`).join(""):"No ratings yet.";
-  }catch(e){$("rtl").textContent="Couldn’t load ratings. Check the database setup."}
+
 }
 async function openLBAdmin(){
   $("stage").innerHTML=`<div class="sub">REMOVE FROM LEADERBOARD · today</div><div class="msg" id="am">Loading…</div><div id="ral"></div><div class="row" style="margin-top:8px"><button class="go sm" id="axb">BACK</button></div><div class="sub" style="margin-top:12px">PLAYER-SUGGESTED ANSWERS</div><div id="sugl" class="msg">Loading…</div>`;
