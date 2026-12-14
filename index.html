@@ -145,7 +145,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 <div id="pop" class="pop" hidden><div class="pbox"><div class="pa-h">ONE MORE THING</div><div class="sub">Pick a display name for the leaderboard. You can change it anytime in your profile.</div><div class="row" style="margin:10px 0"><input id="pn" maxlength="20" placeholder="Display name"></div><div class="row"><button class="go" id="pns">SAVE</button></div><div class="msg" id="pnm"></div></div></div>
 <div id="tmap" class="pop" hidden><div class="pbox" style="max-width:640px"><div class="pa-h">PICK YOUR TEAM</div><input id="tmsearch" placeholder="Search teams" style="width:100%;margin-bottom:8px"><div id="tmlist" style="max-height:55vh;overflow:auto"></div><div class="msg" id="tmlabel"></div><div class="row"><button class="go sm" id="tmgo" disabled>JOIN</button><button class="go sm" id="tmx" style="background:#7b818c">CLOSE</button></div></div></div>
 <button id="topback">← TITLE</button>
-<div id="codepop" class="pop" hidden><div class="pbox" style="max-width:400px"><div class="pa-h">SPECIAL CODES</div><input id="codeIn" placeholder="Enter a code" style="width:100%"><div class="row" style="margin-top:8px"><button class="go sm" id="codeGo">SUBMIT</button><button class="go sm" id="codeX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="codeMsg"></div><div class="sub" style="margin-top:12px">AVAILABLE CODES</div><div class="hp" style="font-size:14px;line-height:1.7"><b>WarEagle33</b> unlocks FIU, Georgia Tech and UNC Color Rush<br><b>TyTOleMiss</b> unlocks Ole Miss Red</div></div></div>
+<div id="codepop" class="pop" hidden><div class="pbox" style="max-width:400px"><div class="pa-h">SPECIAL CODES</div><input id="codeIn" placeholder="Enter a code" style="width:100%"><div class="row" style="margin-top:8px"><button class="go sm" id="codeGo">SUBMIT</button><button class="go sm" id="codeX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="codeMsg"></div><div class="sub" style="margin-top:12px">AVAILABLE CODES</div><div class="hp" style="font-size:14px;line-height:1.7"><b>WarEagle33</b> unlocks FIU, Georgia Tech and UNC Color Rush<br><b>TyTOleMiss</b> unlocks Ole Miss Red<br><b>ENN999</b> unlocks Samford</div></div></div>
 <div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
 <div id="newsbox" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">NEWS</div><div class="hp" id="newsTxt"></div><div class="row" style="margin-top:12px;gap:10px"><button class="go sm" id="newsSub">SUBMIT LINK</button><button class="go sm" id="newsX" style="background:#7b818c">CLOSE</button></div></div></div>
 <div id="linkpop" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">ATTACH A LINK</div><div class="sub">Paste a link to your post (YouTube, TikTok, Instagram or Reddit).</div><input id="lkIn" placeholder="https://" style="width:100%"><div class="row" style="margin-top:8px;gap:10px"><button class="go sm" id="lkGo">SUBMIT</button><button class="go sm" id="lkX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="lkMsg"></div></div></div>
@@ -179,11 +179,16 @@ const SKINS={
  fiu:{name:"FIU Color Rush",need:0,code:"fiu",H:"#1b2f5b",h:"#3a4f7a",M:"#d4a72c",J:"#1b2f5b",j:"#1b2f5b",N:"#d4a72c",P:"#1b2f5b",S:"#1b2f5b",K:"#15171c"},
  gt:{name:"Georgia Tech Color Rush",need:0,code:"gt",H:"#b3a369",h:"#d6c98e",M:"#ffffff",J:"#b3a369",j:"#003057",N:"#003057",P:"#b3a369",S:"#003057",K:"#15171c"},
  unc:{name:"UNC Color Rush",need:0,code:"unc",H:"#7bafd4",h:"#a9cdea",M:"#ffffff",J:"#7bafd4",j:"#7bafd4",N:"#ffffff",P:"#7bafd4",S:"#7bafd4",K:"#15171c"},
+ samford:{name:"Samford",need:0,code:"samford",H:"#b5121b",h:"#d63a40",M:"#1b2a4a",J:"#b5121b",j:"#1b2a4a",N:"#ffffff",P:"#ffffff",S:"#1b2a4a",K:"#111111"},
+ tcu:{name:"TCU All White",need:0,score:401,sleeveStripe:[[6],"#4d1979"],H:"#f2f2f2",h:"#ffffff",M:"#4d1979",J:"#f2f2f2",j:"#4d1979",N:"#4d1979",P:"#f2f2f2",S:"#4d1979",K:"#111111"},
+ iowa:{name:"Iowa Gold",need:0,score:500,helmStripe:"#111111",H:"#ffcd00",h:"#ffe066",M:"#111111",J:"#ffcd00",j:"#111111",N:"#111111",P:"#ffcd00",S:"#111111",K:"#111111"},
+ scblack:{name:"South Carolina Camo",need:0,score:600,dots:3,helmStripe:"#ffffff",H:"#1b1b1b",h:"#333333",M:"#c9ced8",J:"#2b2d31",j:"#8a1538",N:"#8a1538",P:"#2b2d31",S:"#8a1538",K:"#111111"},
  nd:{name:"Notre Dame Color Rush",need:0,code:"nd",edge:true,edgeC:"#d4a72c",emblem:true,H:"#d4a72c",h:"#f0cf6a",M:"#ffffff",J:"#23a552",j:"#23a552",N:"#ffffff",P:"#23a552",S:"#23a552",K:"#15171c"},
  olemiss:{name:"Ole Miss Red",need:0,code:"olemiss",edge:true,edgeC:"#c8102e",H:"#1a2b55",h:"#2c4475",M:"#c9ced8",J:"#c8102e",j:"#c8102e",N:"#ffffff",P:"#ffffff",S:"#c8102e",K:"#15171c"}
 };
 function skinUnlocked(k,v){
   if(v.code)return (PROF.codes||[]).includes(v.code);
+  if(v.score)return (PROF.bestScore||0)>=v.score;
   return (PROF.best||0)>=v.need;
 }
 
@@ -553,6 +558,10 @@ function finishToday(){
     const newly=Object.entries(SKINS).filter(([k,v])=>v.need>0&&v.need>oldBest&&v.need<=PROF.best).map(([k,v])=>v.name);
     if(newly.length)setTimeout(()=>celebrate(newly),700);
   }
+  const oldScore=PROF.bestScore||0,sNow=score();
+  if(sNow>oldScore){PROF.bestScore=sNow;saveProf()}
+  const scoreNew=Object.entries(SKINS).filter(([k,v])=>v.score&&v.score>oldScore&&v.score<=sNow).map(([k,v])=>v.name);
+  if(scoreNew.length)setTimeout(()=>celebrate(scoreNew),1400);
   pushLB();
   sbBump();
   sendAnswers();
@@ -690,7 +699,7 @@ async function loadProfileExtras(){
 function profTab(msg){
   setTopBack(true);
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
-    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
+    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
   const tm=PROF.team?teamOf(PROF.team):null;
   const p=tm?tm.primary:"#000000",s=tm?tm.secondary:"#000000";
   const ink=tm?bannerInk(p,s):{c:"#fff",sh:"2px 2px 0 #000"};
@@ -830,7 +839,7 @@ function attachSkinPreviews(){
 function skinsTab(msg){
   setTopBack(true);
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
-    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
+    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
   $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
   attachSkinPreviews();
   document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
@@ -1264,6 +1273,7 @@ $("codeX").onclick=()=>{$("codepop").hidden=true};
 $("codeGo").onclick=()=>{
   const v=$("codeIn").value.trim().toLowerCase();
   if(v==="wareagle33"){PROF.codes=Array.from(new Set([...(PROF.codes||[]),"fiu","gt","unc"]));saveProf();$("codeMsg").textContent="Unlocked: FIU, Georgia Tech and UNC Color Rush! Check SKINS in your profile.";}
+  else if(v==="enn999"){PROF.codes=Array.from(new Set([...(PROF.codes||[]),"samford"]));saveProf();$("codeMsg").textContent="Unlocked: Samford! Check SKINS in your profile.";}
   else if(v==="tytolemiss"){PROF.codes=Array.from(new Set([...(PROF.codes||[]),"olemiss"]));saveProf();$("codeMsg").textContent="Unlocked: Ole Miss Red! Check SKINS in your profile.";}
   else{$("codeMsg").textContent="That code isn’t valid."}
 };
