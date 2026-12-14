@@ -229,8 +229,9 @@ function fuzzyName(pool,raw){
     if(same(l,nl)&&(same(f,nf)||(f.length===1&&nf[0]===f&&l===nl)))c.push(x)}
   return c.length===1?c[0]:null;
 }
+const stVariants=s=>{const l=s.toLowerCase();return [l,l.replace(/(^|\s)st\.?(?=\s|$)/g,"$1state"),l.replace(/(^|\s)st\.?(?=\s|$)/g,"$1saint"),l.replace(/\bsaint\b/g,"st")]};
 function match(pool,raw){
-  const ts=[...new Set([norm(raw),normStrip(raw)])].filter(Boolean);if(!ts.length)return{};
+  const ts=[...new Set(stVariants(raw).flatMap(v=>[norm(v),normStrip(v)]))].filter(Boolean);if(!ts.length)return{};
   const rv=rival(pool,raw);if(rv)return{x:rv,fixed:true};
   let bd=99,c=[];
   for(const x of pool){let m=99;
@@ -238,7 +239,8 @@ function match(pool,raw){
     if(m<bd){bd=m;c=[x]}else if(m===bd&&m<99)c.push(x)}
   if(!c.length){const f=fuzzyName(pool,raw);return f?{x:f,fixed:true}:{}}
   if(c.length>1)return{amb:c.map(x=>x.name)};
-  return{x:c[0],fixed:bd>0};
+  const same=raw.trim().toLowerCase()===c[0].name.toLowerCase();
+  return{x:c[0],fixed:bd>0||!same};
 }
 function build(q){
   const L=[];
