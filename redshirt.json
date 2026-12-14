@@ -135,5 +135,35 @@
     "p4": "Air Force|AFA, Akron|AKR, Appalachian State|APP, Arizona|ARIZ, Arkansas|ARK, Arkansas State|ARST, Army|ARMY, Ball State|BALL, Boston College|BC, Bowling Green|BGSU, Buffalo|BUF, BYU|BYU, California|CAL, Central Michigan|CMU, Charlotte|CLT, Coastal Carolina|CCU, Colorado|CU, Colorado State|CSU, Delaware|DEL, Duke|DUKE, East Carolina|ECU, Eastern Michigan|EMU, FIU|FIU, Florida|UF, Florida Atlantic|FAU, Fresno State|FRES, Georgia Southern|GASO, Georgia State|GSU, Georgia Tech|GT, Hawaiʻi|HAW, Illinois|ILL, Indiana|IU, Jacksonville State|JSU, James Madison|JMU, Kansas|KU, Kansas State|KSU, Kennesaw State|KENN, Kent State|KENT, Liberty|LIB, Louisiana|ULL, Louisiana Tech, Louisiana-Monroe|ULM, Marshall|MRSH, Maryland|UMD, Massachusetts|UMASS, Miami (OH)|MIOH, Michigan State|MSU, Middle Tennessee, Minnesota|MINN, Mississippi State|MSST, Missouri|MIZ, Missouri State|MOST, Navy|NAVY, NC State|NCST, Nevada|NEV, New Mexico|UNM, New Mexico State|NMSU, North Carolina|UNC, North Dakota State, North Texas|UNT, Northern Illinois|NIU, Northwestern|NU, Ohio|OHIO, Oklahoma State|OKST, Old Dominion|ODU, Pittsburgh|PITT, Purdue|PUR, Rice|RICE, Rutgers, Sacramento State, Sam Houston|SHSU, San Diego State|SDSU, San Jose State|SJSU, SMU|SMU, South Alabama, South Carolina|SC, South Florida, Southern Miss|USM, Syracuse|SYR, TCU|TCU, Temple|TEM, Texas A&M|TAMU, Texas State|TXST, Toledo|TOL, Troy|TROY, Tulane|TULN, Tulsa|TLSA, UAB|UAB, UCLA|UCLA, UConn|CONN, UNLV|UNLV, Utah State|USU, UTEP|UTEP, UTSA|UTSA, Vanderbilt|VU, Virginia|UVA, Wake Forest|WAKE, Washington State|WSU, West Virginia|WVU, Western Kentucky|WKU, Western Michigan|WMU",
     "heisman": "Wyoming|WYO",
     "counts": {}
+  },
+  "2026-12-19": {
+    "q": "Name a FBS team to Finish National Runner Up",
+    "kind": "team",
+    "common": "Alabama|ALA, Ohio State|OSU, Michigan|UM, Notre Dame|ND, Texas|UT, Oklahoma|OU, LSU|LSU, Georgia|UGA, USC|USC, Clemson|CLEM",
+    "fcs": "Florida State|FSU, Penn State|PSU, Nebraska|NEB, Miami (FL)|MIA, Oregon|UO, Tennessee|TENN, Auburn|AUB, Florida|UF, Texas A&M|TAMU, Washington|UW",
+    "mid": "Arkansas|ARK, Arizona State|ASU, Army|ARMY, Colorado|CU, Iowa|IOWA, Michigan State|MSU, Missouri|MIZ, Navy|NAVY, Pittsburgh|PITT, Purdue|PUR",
+    "p4": "California, Georgia Tech|GT, Maryland, Ole Miss, SMU|SMU, Syracuse, TCU|TCU, UCLA|UCLA, Virginia Tech|VT, West Virginia|WVU",
+    "heisman": "Duke|DUKE",
+    "counts": {}
+  },
+  "2026-12-20": {
+    "q": "Name an FBS Team That Played in a Bowl Game in 2025",
+    "kind": "team",
+    "common": "Alabama|ALA, Georgia|UGA, LSU|LSU, Michigan|UM, Ohio State|OSU, Oklahoma|OU, Oregon|UO, Penn State|PSU, Texas|UT, USC|USC",
+    "fcs": "Clemson|CLEM, Tennessee|TENN, Texas A&M|TAMU, Miami (FL)|MIA, Nebraska|NEB, Louisville|LOU, Ole Miss|MISS, Iowa|IOWA, Indiana|IU, Missouri|MIZ",
+    "mid": "Army|ARMY, Navy|NAVY, Boise State|BOIS, Memphis|MEM, Houston|HOU, Louisiana|ULL, Fresno State|FRES, Arizona State|ASU, Pittsburgh|PITT, TCU",
+    "p4": "Appalachian State|APP, Arizona|ARIZ, Arkansas State|ARST, BYU|BYU, California, Central Michigan|CMU, Cincinnati|CIN, Coastal Carolina|CCU, Duke|DUKE, East Carolina|ECU, FIU|FIU, Georgia Southern|GASO, Georgia Tech|GT, Hawaii|HAW, Illinois|ILL, Jacksonville State|JSU, James Madison|JMU, Kennesaw State|KENN, Louisiana Tech|LT, Miami (OH)|MIOH, Minnesota|MINN, Mississippi State|MSST, Missouri State|MOST, NC State|NCST, New Mexico|UNM, North Texas|UNT, Northwestern|NU, Ohio|OHIO, Old Dominion|ODU, Rice|RICE, SMU|SMU, San Diego State|SDSU, South Florida|USF, Southern Miss|USM, Texas State|TXST, Texas Tech|TTU, Toledo|TOL, Troy|TROY, Tulane|TULN, UConn|CONN, UNLV|UNLV, UTSA|UTSA, Utah|UTAH, Utah State|USU, Vanderbilt|VU, Virginia|UVA, Wake Forest|WAKE, Washington|UW, Washington State|WSU, Western Kentucky|WKU, Western Michigan|WMU",
+    "heisman": "Delaware|DEL",
+    "counts": {}
+  },
+  "2026-12-21": {
+    "q": "Name A FBS team whose name starts with a consonant",
+    "kind": "team",
+    "common": "Alabama|ALA, Ohio State|OSU, Michigan|UM, Texas|UT, Notre Dame|ND, Clemson|CLEM, Florida State|FSU, Georgia|UGA, LSU|LSU, USC|USC",
+    "fcs": "Kentucky|UK, Louisville|LOU, Tennessee|TENN, Penn State|PSU, Nebraska|NEB, Kansas|KU, Stanford|STAN, Minnesota|MINN, Wisconsin|WIS, Virginia Tech|VT",
+    "mid": "Baylor|BAY, Boise State|BOIS, Miami (FL)|MIA, Missouri|MIZ, Navy|NAVY, Oklahoma State|OKST, Purdue|PUR, Rutgers|RUTG, Memphis|MEM, Toledo|TOL",
+    "p4": "Ball State|BALL, Boston College|BC, Bowling Green|BGSU, Buffalo|BUF, BYU|BYU, California|CAL, Central Michigan|CMU, Charlotte|CLT, Cincinnati|CIN, Coastal Carolina|CCU, Colorado|CU, Colorado State|CSU, Delaware|DEL, Duke|DUKE, FIU|FIU, Florida|UF, Florida Atlantic|FAU, Fresno State|FRES, Georgia Southern|GASO, Georgia State|GSU, Georgia Tech|GT, Hawaii|HAW, Houston|HOU, Jacksonville State|JSU, James Madison|JMU, Kansas State|KSU, Kennesaw State|KENN, Kent State|KENT, Liberty|LIB, Louisiana|ULL, Louisiana Tech|LT, Marshall|MRSH, Maryland|UMD, Miami (OH)|MIOH, Michigan State|MSU, Middle Tennessee|MTSU, Mississippi State|MSST, Missouri State|MOST, NC State|NCST, Nevada|NEV, New Mexico|UNM, New Mexico State|NMSU, North Carolina|UNC, North Dakota State|NDSU, North Texas|UNT, Northern Illinois|NIU, Northwestern|NU, Pittsburgh|PITT, Rice|RICE, Sacramento State|SAC, Sam Houston|SHSU, San Diego State|SDSU, San Jose State|SJSU, SMU|SMU, South Alabama|USA, South Carolina|SC, South Florida|USF, Southern Miss|USM, Syracuse|SYR, TCU|TCU, Temple|TEM, Texas A&M|TAMU, Texas State|TXST, Texas Tech|TTU, Troy|TROY, Tulane|TULN, Tulsa|TLSA, Vanderbilt|VU, Virginia|UVA, Wake Forest|WAKE, Washington|UW, Washington State|WSU, West Virginia|WVU, Western Kentucky|WKU, Western Michigan|WMU",
+    "heisman": "Wyoming|WYO",
+    "counts": {}
   }
 }
