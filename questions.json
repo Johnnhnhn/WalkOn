@@ -1150,5 +1150,149 @@
       "heisman": "ULM|ULM",
       "counts": {}
     }
+  ],
+  "2026-12-16": [
+    {
+      "q": "Name a school in a State That Borders the Pacific Ocean",
+      "kind": "team",
+      "common": "USC|USC, UCLA|UCLA, Oregon|ORE, Washington|UW",
+      "fcs": "Stanford|STAN, California|CAL, Washington State|WSU",
+      "mid": "Oregon State|ORST, San Diego State|SDSU",
+      "p4": "Hawaiʻi|HAW, Fresno State|FRES, Sacramento State|SAC",
+      "heisman": "San Jose State|SJSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a FCS conference",
+      "kind": "team",
+      "common": "Ivy League|IVY, Big Sky Conference|BSC, Southern Conference|SOCON, Southland Conference|SLC",
+      "fcs": "Ohio Valley Conference|OVC, Missouri Valley Football Conference|MVFC, Patriot League|PAT, Pioneer Football League|PFL",
+      "mid": "Coastal Athletic Association|CAA, Northeast Conference|NEC",
+      "p4": "Mid-Eastern Athletic Conference|MEAC, Southwestern Athletic Conference|SWAC",
+      "heisman": "United Athletic Conference|UAC",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team in the Ohio Valley or SWAC",
+      "kind": "team",
+      "common": "Jackson State|JSU, Grambling State|GRAM, Alabama State|ALST, Florida A&M|FAMU",
+      "fcs": "Alcorn State|ALCN, Southern|SOU, Texas Southern|TSU, Tennessee State|TNST",
+      "mid": "Alabama A&M|AAMU, Bethune-Cookman|BCU, Prairie View A&M|PVAM, Mississippi Valley State|MVSU",
+      "p4": "Arkansas-Pine Bluff|UAPB, Eastern Illinois|EIU, Western Illinois|WIU, Southeast Missouri State|SEMO, Charleston Southern|CHSO, Gardner-Webb|GWU, UT Martin|UTM",
+      "heisman": "Lindenwood|LIN",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS or FCS school whose mascot is a bug or a reptile",
+      "kind": "team",
+      "common": "Florida|UF, Georgia Tech|GT, TCU|TCU",
+      "fcs": "Florida A&M|FAMU, Maryland|UMD, Alabama State|ALST",
+      "mid": "Richmond|RICH, UAB|UAB",
+      "p4": "Sacramento State|SAC",
+      "heisman": "Delaware State|DSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a Starting Big 10 Quarterback",
+      "kind": "player",
+      "common": "Dante Moore|Moore, Dylan Raiola|Raiola, Nico Iamaleava|Iamaleava, Julian Sayin|Sayin, Bryce Underwood|Underwood, Demond Williams Jr.|Williams",
+      "fcs": "Aidan Chiles|Chiles, Anthony Colandrea|Colandrea, Josh Hoover|Hoover, Malik Washington|Washington, Rocco Becht|Becht, Katin Houser|Houser",
+      "mid": "AJ Surace|Surace, Alessio Milivojevic|Milivojevic, Colton Joseph|Joseph, Drake Lindsey|Lindsey, Dylan Lonergan|Lonergan, Hank Brown|Brown",
+      "p4": "Jayden Maiava|Maiava, Jeremy Hecklinski|Hecklinski, Luke Fahey|Fahey, Ryan Browne|Browne",
+      "heisman": "Ty Dieffenbach|Dieffenbach",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS Running Back with over 1,000 rushing yards in a season (2016–2026)",
+      "kind": "player",
+      "common": "Christian McCaffrey|McCaffrey, Bijan Robinson|Robinson, Ashton Jeanty|Jeanty, Breece Hall|Hall, Travis Etienne|Etienne, Kenneth Walker III|Walker, Jonathan Taylor|Taylor, Dalvin Cook|Cook",
+      "fcs": "Chase Brown|Brown, Chuba Hubbard|Hubbard, Devin Singletary|Singletary, Tyjae Spears|Spears, Aaron Jones|Jones, Rashaad Penny|Penny, Cameron Skattebo|Skattebo, Kaleb Johnson|Johnson, Omarion Hampton|Hampton, Quinshon Judkins|Judkins",
+      "mid": "Deuce Vaughn|Vaughn, Tyler Allgeier|Allgeier, AJ Dillon|Dillon, D'Onta Foreman|Foreman, Darrell Henderson|Henderson, Ronald Jones|Jones, Eno Benjamin|Benjamin, Javian Hawkins|Hawkins, Jaret Patterson|Patterson, Jeremy McNichols|McNichols, Justin Jackson|Jackson, Brad Roberts|Roberts, Brian Hill|Hill, Cody Schrader|Schrader",
+      "p4": "Aiden Flora|Flora, Anthony Wales|Wales, Bryce Love|Love, Cam Cook|Cook, Carson Steele|Steele, D'Angelo Brewer|Brewer, DeWayne McBride|McBride, Diocemy Saint Juste|Saint Juste, Donnel Pumphrey|Pumphrey, Dylan Riley|Riley, I'Tavius Mathers|Mathers, James Flanders|Flanders, J.K. Dobbins|Dobbins, Kewan Lacy|Lacy, Khalan Laborn|Laborn, Kimani Vidal|Vidal, Lew Nichols III|Nichols, Mohamed Ibrahim|Ibrahim, Nate Sheppard|Sheppard, Ollie Gordon II|Gordon, R.J. Harvey|Harvey, Tahj Brooks|Brooks, Trayveon Williams|Williams, Tre Stewart|Stewart, Tyler Badie|Badie",
+      "heisman": "Ahmad Hardy|Hardy",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS Team Whose primary colors include Red (including maroon, crimson, and scarlet)",
+      "kind": "team",
+      "common": "Alabama|ALA, Ohio State|OSU, Georgia|UGA, Oklahoma|OU, USC|USC, Nebraska|NEB, Wisconsin|WIS",
+      "fcs": "Florida State|FSU, Texas A&M|TAMU, Louisville|LOU, Indiana|IU, Ole Miss|MISS, Utah|UTAH, Virginia Tech|VT, Mississippi State|MSST, Texas Tech|TTU, Stanford|STAN",
+      "mid": "Arizona|ARIZ, Arizona State|ASU, Arkansas|ARK, Iowa State|ISU, Houston|HOU, Maryland|UMD, Minnesota|MINN, NC State|NCST, Rutgers|RUTG, Washington State|WSU, Cincinnati|CIN, Boston College|BC, New Mexico|UNM, Western Kentucky|WKU, Louisiana|ULL",
+      "p4": "Arkansas State, Ball State, Central Michigan, Florida Atlantic, Fresno State, Jacksonville State, Liberty, Miami (OH), Missouri State, New Mexico State, Northern Illinois, San Diego State, South Alabama, Temple, Troy, Louisiana-Monroe|ULM",
+      "heisman": "UNLV",
+      "counts": {}
+    }
+  ],
+  "2026-12-17": [
+    {
+      "q": "Name a Rivalry that includes a team in the SEC",
+      "kind": "team",
+      "common": "Iron Bowl|Alabama vs Auburn, Red River Rivalry|Texas vs Oklahoma, Egg Bowl|Ole Miss vs Mississippi State, Tiger Rag|LSU vs Tulane, Third Saturday in October|Alabama vs Tennessee",
+      "fcs": "Deep South's Oldest Rivalry|Auburn vs Georgia, Magnolia Bowl|LSU vs Ole Miss, Sabre Trophy|Alabama vs LSU, Battle for Highway 82|Alabama vs Mississippi State, Lone Star Showdown|Texas vs Texas A&M, Clean|Clean, Old-Fashioned Hate|Old-Fashioned Hate, Tiger Bowl|Auburn vs LSU, World's Largest Outdoor Cocktail Party|Florida vs Georgia, Florida Cup|Florida vs Florida State vs Miami",
+      "mid": "Bedlam Series|Oklahoma vs Oklahoma State, Black and Blue Bowl|Ole Miss vs Vanderbilt, Sunshine Showdown|Florida vs Florida State, The Palmetto Bowl|South Carolina vs Clemson, Southwest Classic|Arkansas vs Texas A&M, Victory Bell|Missouri vs Nebraska, Peace Pipe|Missouri vs Oklahoma, Mayors' Cup|Missouri vs South Carolina, Bonham Trophy|Texas A&M vs Rice, Governor's Cup|Kentucky vs Louisville",
+      "p4": "Battle Line Rivalry|Arkansas vs Missouri, Border Showdown|Missouri vs Kansas, Seminole War Canoe|Florida vs Miami, Telephone Trophy|Missouri vs Iowa State, Beer Barrel|Tennessee vs Kentucky, Tennessee–Vanderbilt Rivalry|Tennessee vs Vanderbilt, Texas–Arkansas Rivalry|Texas vs Arkansas, Texas–Baylor Rivalry|Texas vs Baylor, Texas–Rice Rivalry|Texas vs Rice, Texas–TCU Rivalry|Texas vs TCU",
+      "heisman": "Chancellor's Spurs|Texas vs Texas Tech",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS/FCS Team in the Dakotas, Montana, or Idaho",
+      "kind": "team",
+      "common": "North Dakota State|NDSU, South Dakota State|SDSU, Boise State|BOIS, Idaho|IDA",
+      "fcs": "North Dakota|UND, Montana|MONT",
+      "mid": "Montana State|MTST",
+      "p4": "Idaho State|IDST",
+      "heisman": "South Dakota|SDAK",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS Team That Accepted a Bowl Invite in 2026",
+      "kind": "team",
+      "common": "Alabama|ALA, Georgia|UGA, Ohio State|OSU, Notre Dame|ND, Texas|UT, USC|USC, Oklahoma|OU, LSU|LSU, Clemson|CLEM, Penn State|PSU, Michigan|UM, Oregon|UO",
+      "fcs": "Tennessee|TENN, Ole Miss|MISS, Florida|UF, Iowa|IOWA, Nebraska|NEB, Utah|UTAH, UCLA|UCLA, Miami|MIA, Kentucky|UK, Louisville|LOU, Auburn|AUB, Florida State|FSU",
+      "mid": "Baylor|BAY, TCU|TCU, Missouri|MIZ, Indiana|IU, Iowa State|ISU, Stanford|STAN, Virginia Tech|VT, Wisconsin|WIS, Illinois|ILL, Minnesota|MINN, Oklahoma State|OKST, Texas Tech|TTU, Arizona State|ASU, Houston|HOU, Boise State|BOIS, Cincinnati|CIN, Memphis|MEM, SMU|SMU, James Madison|JMU",
+      "p4": "Air Force|AFA, Appalachian State, Arizona|ARIZ, Army|ARMY, BYU|BYU, Buffalo|BUF, Central Michigan|CMU, Delaware|DEL, Duke|DUKE, East Carolina|ECU, Florida Atlantic|FAU, Fresno State|FRES, Georgia Southern|GASO, Jacksonville State|JSU, Kennesaw State|KENN, Liberty|LIB, Louisiana|ULL, Louisiana Tech|LT, Marshall|MRSH, Miami (OH)|MIOH, Middle Tennessee|MTSU, New Mexico|UNM, North Carolina|UNC, North Dakota State|NDSU, North Texas|UNT, Northwestern|NU, Ohio|OHIO, Oregon State|ORST, Pittsburgh|PITT, San Diego State|SDSU, South Alabama|USA, South Carolina|SC, Texas State|TXST, Toledo|TOL, Tulane|TULN, Tulsa|TLSA, UCF, UConn|CONN, UNLV|UNLV, UTSA|UTSA, Virginia|UVA, Wake Forest|WAKE, Washington|UW, Western Michigan|WMU",
+      "heisman": "Wyoming|WYO",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team to beat Alabama since 2010",
+      "kind": "team",
+      "common": "Auburn|AUB, LSU|LSU, Georgia|UGA, Ohio State|OSU, Michigan|UM",
+      "fcs": "Clemson|CLEM, Florida State|FSU, Oklahoma|OU, Tennessee|TENN, Texas A&M|TAMU",
+      "mid": "Ole Miss|MISS, South Carolina|SC",
+      "p4": "Texas|UT, Indiana|IU",
+      "heisman": "Vanderbilt|VU",
+      "counts": {}
+    },
+    {
+      "q": "Name a G6 Team to beat a Big Ten Opponent since 2016",
+      "kind": "team",
+      "common": "Cincinnati|CIN, Toledo|TOL, Ohio|OHIO, Fresno State|FRES, Western Michigan|WMU",
+      "fcs": "Northern Illinois|NIU, Akron|AKR, Central Michigan|CMU, Bowling Green|BGSU, Eastern Michigan|EMU",
+      "mid": "Temple|TEM, Kent State|KENT, Nevada|NEV, Oregon State|ORST, UTSA|UTSA, Troy|TROY",
+      "p4": "Ball State, Miami (OH)|MIOH, South Florida, Washington State|WSU",
+      "heisman": "Georgia Southern|GASO",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team sponsored by Adidas",
+      "kind": "team",
+      "common": "Tennessee|TENN, Texas A&M|TAMU, Penn State|PSU, Nebraska|NEB, Louisville|LOU",
+      "fcs": "Mississippi State|MSST, Rutgers|RUTG, Indiana|IU, Washington|UW, Kansas|KU",
+      "mid": "Miami (FL)|MIA, Arizona State|ASU, Texas Tech|TTU, NC State|NCST, Troy|TROY",
+      "p4": "Arkansas State|ARST, Central Michigan|CMU, Colorado State|CSU, East Carolina|ECU, Eastern Michigan|EMU, FIU|FIU, Georgia Southern|GASO, Louisiana|ULL, Louisiana Tech|LT, Louisiana-Monroe|ULM, Massachusetts|UMASS, Miami (OH)|MIOH, Nevada|NEV, New Mexico State|NMSU, Northern Illinois|NIU, Ohio|OHIO, San Jose State|SJSU, South Alabama|USA, South Florida, Southern Miss|USM, Texas State|TXST, Tulsa|TLSA, UTSA|UTSA, Western Michigan|WMU",
+      "heisman": "Wyoming|WYO",
+      "counts": {}
+    },
+    {
+      "q": "Name a Player to Rush for Over 1,000 Yards and Pass for 2,000 in a Season",
+      "kind": "player",
+      "common": "Cam Newton|Newton, Lamar Jackson|Jackson, Deshaun Watson|Watson, Vince Young|Young, Johnny Manziel|Manziel, Jalen Hurts|Hurts",
+      "fcs": "Colin Kaepernick|Kaepernick, Denard Robinson|Robinson, Jayden Daniels|Daniels, Braxton Miller|Miller, Taysom Hill|Hill, Dan LeFevour|LeFevour",
+      "mid": "Malik Willis|Willis, Diego Pavia|Pavia, Jalen Milroe|Milroe, Kaidon Salter|Salter, Chandler Harnish|Harnish, Joe Webb|Webb",
+      "p4": "Blake Shapen|Shapen, Brad Smith|Smith, Bryson Daily|Daily, Byrum Brown|Brown, Cody Fajardo|Fajardo, Colton Joseph|Joseph, D'Eriq King|King, Dwight Dasher|Dasher, Greg Ward Jr.|Ward, Jordan Lynch|Lynch, Malik Cunningham|Cunningham, Michael Hawkins Jr.|Hawkins, Quinton Flowers|Flowers, Riley Leonard|Leonard, Taylor Martinez|Martinez, Thomas Castellanos|Castellanos",
+      "heisman": "Woodrow Dantzler|Dantzler",
+      "counts": {}
+    }
   ]
 }
