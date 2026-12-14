@@ -1366,5 +1366,221 @@
       "heisman": "Maverick McIvor|McIvor",
       "counts": {}
     }
+  ],
+  "2026-12-19": [
+    {
+      "q": "Name a FBS team to have over two heisman winners",
+      "kind": "team",
+      "common": "Alabama|ALA, Ohio State|OSU, Notre Dame|ND, USC|USC, Oklahoma|OU",
+      "fcs": "Michigan|UM, LSU|LSU, Florida State|FSU, Auburn|AUB",
+      "mid": "Florida|UF",
+      "p4": "Nebraska|NEB",
+      "heisman": "Army|ARMY",
+      "counts": {}
+    },
+    {
+      "q": "Name a FCS team in the Big Sky or UCC",
+      "kind": "team",
+      "common": "Montana|MONT, Idaho|IDA, Eastern Washington|EWU, Weber State|WEB",
+      "fcs": "Montana State|MTST, UC Davis|UCD, Cal Poly|CP, Idaho State|IDST, Northern Arizona|NAU",
+      "mid": "Portland State|PSU2, Northern Colorado|UNCO, Southern Utah|SUU, Austin Peay|APSU, Central Arkansas|UCA, Abilene Christian|ACU",
+      "p4": "Eastern Kentucky|EKU, North Alabama|UNA, Tarleton State|TAR, Utah Tech|UTT, West Georgia|UWG",
+      "heisman": "West Florida|UWF",
+      "counts": {}
+    },
+    {
+      "q": "Name a Catholic FBS or FCS school",
+      "kind": "team",
+      "common": "Notre Dame|ND, Boston College|BC, Villanova|VILL, Georgetown|GTWN",
+      "fcs": "Holy Cross|HC, Fordham|FORD, Dayton|DAY, Duquesne|DUQ, San Diego|USD",
+      "mid": "Incarnate Word|UIW, Mercyhurst|MERC, St. Thomas|STT",
+      "p4": "Sacred Heart|SHU, Stonehill|STON",
+      "heisman": "Merrimack|MRMK",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team to never beat a Power 4 school (post 2016)",
+      "kind": "team",
+      "common": "Delaware|DEL, North Dakota State|NDSU, Rice|RICE, Louisiana Tech|LT",
+      "fcs": "Jacksonville State|JSU, Kennesaw State|KENN, Sam Houston|SHSU, Texas State|TXST",
+      "mid": "Louisiana-Monroe|ULM, Missouri State|MOST",
+      "p4": "Sacramento State|SAC",
+      "heisman": "UTEP|UTEP",
+      "counts": {}
+    },
+    {
+      "q": "Name a G6 Team whose won a Conference title post 2016",
+      "kind": "team",
+      "common": "Boise State|BOIS, Cincinnati|CIN, Memphis|MEM, UCF|UCF, Fresno State|FRES",
+      "fcs": "Appalachian State|APP, Army|ARMY, Ball State|BALL, Coastal Carolina|CCU, Marshall|MRSH",
+      "mid": "James Madison|JMU, Louisiana|ULL, Toledo|TOL, Tulane|TULN, SMU|SMU",
+      "p4": "Georgia Southern|GASO, Jacksonville State|JSU, Kennesaw State|KENN, Liberty|LIB, Miami (OH)|MIOH, New Mexico|UNM, Northern Illinois|NIU, Ohio|OHIO, San Jose State|SJSU, Troy|TROY, UAB|UAB, Utah State|USU, UTSA|UTSA, Western Michigan|WMU",
+      "heisman": "Florida Atlantic|FAU",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team to go winless in a season (post 1970)",
+      "kind": "team",
+      "common": "Florida State|FSU, Kansas|KU, Iowa|IOWA, Northwestern|NU, Vanderbilt|VU",
+      "fcs": "Arizona|ARIZ, Duke|DUKE, Houston|HOU, Illinois|ILL, Indiana|IU, Kansas State|KSU, Rutgers|RUTG, Washington|UW, Boston College|BC, Colorado State|CSU",
+      "mid": "Akron|AKR, Ball State|BALL, Bowling Green|BGSU, Buffalo|BUF, Eastern Michigan|EMU, Kent State|KENT, Navy|NAVY, New Mexico|UNM, Ohio|OHIO, Rice|RICE",
+      "p4": "Army|ARMY, FIU|FIU, Florida|UF, Georgia State|GSU, Hawaiʻi|HAW, Iowa State|ISU, Louisiana|ULL, UMass, Miami (OH)|MIOH, New Mexico State|NMSU, Northern Illinois|NIU, Oklahoma State|OKST, Oregon State|ORST, Penn|PENN, Richmond|RICH, SMU|SMU, South Carolina|SC, Southern Miss|USM, TCU|TCU, UCF|UCF, UNLV|UNLV, UTEP|UTEP, Western Kentucky|WKU",
+      "heisman": "West Texas A&M|WTAMU",
+      "counts": {}
+    },
+    {
+      "q": "Name a FCS team to beat an FCS team (post 2016)",
+      "kind": "team",
+      "common": "Montana|MONT, James Madison|JMU, Villanova|VILL, North Dakota State|NDSU, Sacramento State|SAC",
+      "fcs": "Richmond|RICH, Furman, Samford, Delaware|DEL, Holy Cross|HC, Jackson State, Eastern Washington|EWU, Weber State|WEB, Idaho|IDA, Stephen F. Austin",
+      "mid": "Chattanooga, Elon, William & Mary, Tennessee State, Towson, Maine, Liberty|LIB, Kennesaw State|KENN",
+      "p4": "Abilene Christian|ACU, Austin Peay|APSU, Campbell, Central Arkansas|UCA, Duquesne|DUQ, East Tennessee State, Eastern Kentucky|EKU, Fordham|FORD, Gardner-Webb, Howard, Illinois State, Incarnate Word|UIW, Monmouth, Montana State|MTST, Morgan State, New Hampshire, Nicholls, North Carolina A&T, North Dakota, Northern Arizona|NAU, Northern Iowa, Rhode Island, South Dakota, South Dakota State, Southeast Missouri State, Southern Illinois, Tarleton State|TAR, UC Davis|UCD, Western Illinois",
+      "heisman": "St. Francis",
+      "counts": {}
+    }
+  ],
+  "2026-12-20": [
+    {
+      "q": "Name a FBS WR who had over 1,500 total yards (2021-2026)",
+      "kind": "player",
+      "common": "Jaxon Smith-Njigba|Smith-Njigba, Jeremiah Smith|Smith, Malik Nabers|Nabers, Jameson Williams|Williams",
+      "fcs": "Jordan Addison|Addison, Rome Odunze|Odunze",
+      "mid": "Jerreth Sterns|Sterns",
+      "p4": "Deven Thompkins|Thompkins",
+      "heisman": "Jesse Legree|Legree",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS Coach Who Has Coached Over Two Teams Since 2021",
+      "kind": "player",
+      "common": "Kalen DeBoer|DeBoer, Brian Kelly|Kelly, Lane Kiffin|Kiffin, Lincoln Riley|Riley, Curt Cignetti|Cignetti, Mario Cristobal|Cristobal",
+      "fcs": "James Franklin|Franklin, Hugh Freeze|Freeze, Billy Napier|Napier, Luke Fickell|Fickell, Charles Huff|Huff, Bronco Mendenhall|Mendenhall, Kyle Whittingham|Whittingham",
+      "mid": "Jake Dickert|Dickert, Jon Sumrall|Sumrall, Matt Campbell|Campbell, Jamey Chadwell|Chadwell, Bob Chesney|Chesney, Sonny Dykes|Dykes, Jason Eck|Eck, Mike Elko|Elko, Jedd Fisch|Fisch, Willie Fritz|Fritz, Alex Golesh|Golesh, Clay Helton|Helton, Sean Lewis|Lewis, Jim Mora|Mora, Jay Norvell|Norvell, Rich Rodriguez|Rodriguez, Scott Satterfield|Satterfield, Jonathan Smith|Smith, Lance Taylor|Taylor, Jeff Traylor|Traylor, Bryant Vincent|Vincent, Zach Kittley|Kittley",
+      "p4": "Bobby Petrino|Petrino",
+      "heisman": "Sonny Cumbie|Cumbie",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team with the color blue in its logo",
+      "kind": "team",
+      "common": "Florida|UF, Kentucky|UK, Michigan|UM, Notre Dame|ND, Penn State|PSU, Ole Miss|MISS, Memphis|MEM, Air Force|AFA",
+      "fcs": "Auburn|AUB, Illinois|ILL, Kansas|KU, Duke|DUKE, Pittsburgh|PITT, UCLA|UCLA, Arizona|ARIZ",
+      "mid": "Boise State|BOIS, BYU|BYU, Fresno State|FRES, Tulane|TULN, SMU|SMU, Toledo|TOL, Virginia|UVA, North Carolina|UNC, West Virginia|WVU, Utah State|USU, Rice|RICE, Buffalo|BUF, Akron|AKR, Kent State|KENT, Liberty|LIB, Coastal Carolina|CCU, Georgia Southern|GASO, Georgia State|GSU, Old Dominion|ODU",
+      "p4": "California, FIU|FIU, Florida Atlantic|FAU, Middle Tennessee|MTSU, Navy|NAVY, Nevada, San Jose State|SJSU, Tulsa|TLSA, UConn|CONN, UTEP|UTEP",
+      "heisman": "Delaware|DEL",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team to play in the Music City Bowl",
+      "kind": "team",
+      "common": "Alabama|ALA, Georgia|UGA, LSU|LSU, Tennessee|TENN, Clemson|CLEM, Notre Dame|ND",
+      "fcs": "Auburn|AUB, Florida State|FSU, Ole Miss|MISS, Texas A&M|TAMU, Vanderbilt|VU, Virginia Tech|VT, Louisville|LOU",
+      "mid": "Kentucky|UK, Nebraska|NEB, Missouri|MIZ, Wisconsin|WIS, Iowa|IOWA, Illinois|ILL, Minnesota|MINN, Maryland|UMD, Purdue|PUR",
+      "p4": "Northwestern|NU, Wake Forest|WAKE, Arkansas|ARK, Boston College|BC, Georgia Tech|GT, Mississippi State|MSST, NC State|NCST, North Carolina|UNC, Virginia|UVA, West Virginia|WVU",
+      "heisman": "Syracuse|SYR",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team to play for the national title in the BCS era",
+      "kind": "team",
+      "common": "Alabama|ALA, Ohio State|OSU, LSU|LSU, USC|USC, Florida|UF",
+      "fcs": "Florida State|FSU, Oklahoma|OU, Texas|UT, Notre Dame|ND, Oregon|UO",
+      "mid": "Auburn|AUB, Tennessee|TENN, Miami (FL)|MIA",
+      "p4": "Nebraska|NEB",
+      "heisman": "Virginia Tech|VT",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team to play a game out of the country",
+      "kind": "team",
+      "common": "Notre Dame|ND, Michigan|UM, Penn State|PSU, USC|USC, Oregon|UO, Clemson|CLEM, Ohio State|OSU, LSU|LSU, Florida|UF, Florida State|FSU",
+      "fcs": "Arizona State|ASU, Houston|HOU, Louisville|LOU, Miami (FL)|MIA, Stanford|STAN, Iowa State|ISU, Texas Tech|TTU, Kansas State|KSU, Nebraska|NEB, Tennessee|TENN",
+      "mid": "Ball State|BALL, Buffalo|BUF, Central Michigan|CMU, Charlotte|CLT, Eastern Michigan|EMU, Liberty|LIB, Middle Tennessee|MTSU, Navy|NAVY, Ohio|OHIO, Toledo|TOL, UAB|UAB, UTEP|UTEP",
+      "p4": "Air Force|AFA, Arizona|ARIZ, Army|ARMY, Auburn|AUB, BYU|BYU, Boston College|BC, California, Cincinnati|CIN, Colorado State|CSU, Duke|DUKE, FIU|FIU, Georgia Tech|GT, Hawaii|HAW, Kansas|KU, Miami (OH)|MIOH, Michigan State|MSU, Mississippi State|MSST, Nevada, North Carolina|UNC, Northern Illinois|NIU, Northwestern|NU, Oklahoma State, Old Dominion|ODU, Ole Miss|MISS, Oregon State|ORST, Pittsburgh|PITT, Rutgers, SMU|SMU, San Diego State|SDSU, South Florida|USF, Southern Miss|USM, Syracuse|SYR, TCU, Temple, Tulane|TULN, UCF, UCLA|UCLA, UConn|CONN, UNLV|UNLV, Utah State|USU, Wake Forest|WAKE, Washington State|WSU, Western Kentucky|WKU, Western Michigan|WMU, Wisconsin|WIS",
+      "heisman": "Wyoming|WYO",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team Whose Logo Contains No Letters",
+      "kind": "team",
+      "common": "Clemson|CLEM, Penn State|PSU, Texas|UT, Louisville|LOU, Michigan State|MSU",
+      "fcs": "Arkansas|ARK, Arizona State|ASU, Iowa|IOWA, Missouri|MIZ, Colorado|CU",
+      "mid": "Boise State|BOIS, Florida Atlantic|FAU, Coastal Carolina|CCU, Colorado State|CSU, Kansas State|KSU",
+      "p4": "Bowling Green|BGSU, Florida|UF, New Mexico|UNM, Oregon State|ORST, SMU|SMU, South Alabama|USA, Wyoming|WYO",
+      "heisman": "UConn|CONN",
+      "counts": {}
+    }
+  ],
+  "2026-12-21": [
+    {
+      "q": "Name a FBS team to play in the Outback Bowl",
+      "kind": "team",
+      "common": "Alabama|ALA, Ohio State|OSU, Georgia|UGA, LSU|LSU, Tennessee|TENN",
+      "fcs": "Michigan|UM, Penn State|PSU, Clemson|CLEM, Auburn|AUB, Florida|UF",
+      "mid": "Ole Miss|MISS, Iowa|IOWA, Wisconsin|WIS, Michigan State|MSU, NC State|NCST, Kentucky|UK",
+      "p4": "Northwestern|NU, Purdue|PUR, Syracuse|SYR, Duke|DUKE, Arkansas|ARK, Boston College|BC, Illinois|ILL, Indiana|IU, Minnesota|MINN, Mississippi State|MSST, South Carolina|SC",
+      "heisman": "Vanderbilt|VU",
+      "counts": {}
+    },
+    {
+      "q": "Name a FCS team on a State That Borders the Atlantic",
+      "kind": "team",
+      "common": "Harvard, Yale, Princeton, William & Mary, Richmond",
+      "fcs": "Holy Cross, Dartmouth, Cornell, Columbia, Maine, Fordham",
+      "mid": "Furman, The Citadel, Elon, Towson, Stony Brook, Monmouth",
+      "p4": "Brown, Presbyterian, Wofford, Mercer, Albany, Bethune-Cookman, Bryant, Campbell, Central Connecticut, Charleston Southern, Colgate, Davidson, Delaware State, Florida A&M, Gardner-Webb, Hampton, LIU, Marist, Merrimack, Morgan State, New Hampshire, Norfolk State, North Carolina A&T, North Carolina Central, Rhode Island, Sacred Heart, South Carolina State, Stetson, Stonehill, Wagner, Western Carolina",
+      "heisman": "VMI",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS or FCS team whose name starts and ends with the same letter",
+      "kind": "team",
+      "common": "Alabama|ALA",
+      "fcs": "Arizona|ARIZ, Northwestern|NU",
+      "mid": "Ohio|OHIO",
+      "p4": "Southern Miss|USM, Southern Illinois|SIU",
+      "heisman": "New Haven|NHV",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team to lose the conference championship (since 2021)",
+      "kind": "team",
+      "common": "Alabama|ALA, Georgia|UGA, Ohio State|OSU, LSU|LSU, Texas|UT",
+      "fcs": "Oregon|UO, Penn State|PSU, Louisville|LOU, USC|USC, Miami (FL)|MIA",
+      "mid": "Boise State|BOIS, Iowa State|ISU, TCU|TCU, Houston|HOU, Troy|TROY, Oklahoma State|OKST, Tulane|TULN",
+      "p4": "Appalachian State|APP, BYU|BYU, Buffalo|BUF, Coastal Carolina|CCU, Iowa|IOWA, Jacksonville State|JSU, Kent State|KENT, Liberty|LIB, Louisiana|ULL, Louisiana Tech|LT, Miami (OH)|MIOH, New Mexico State|NMSU, North Carolina|UNC, North Dakota State|NDSU, North Texas|UNT, Ohio|OHIO, Purdue|PUR, San Diego State|SDSU, SMU|SMU, Texas Tech|TTU, Toledo|TOL, UCF|UCF, UCLA|UCLA, UNLV|UNLV, Virginia|UVA, Wake Forest|WAKE",
+      "heisman": "Western Kentucky|WKU",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team in Louisiana, Arkansas, Kansas, or Nebraska",
+      "kind": "team",
+      "common": "LSU|LSU, Nebraska|NEB, Kansas|KU, Arkansas|ARK",
+      "fcs": "Kansas State|KSU, Tulane|TULN",
+      "mid": "Louisiana|ULL, Louisiana Tech|LT",
+      "p4": "Arkansas State|ARST",
+      "heisman": "ULM|ULM",
+      "counts": {}
+    },
+    {
+      "q": "Name a Active FBS Coach Who Has Head Coached over two teams",
+      "kind": "player",
+      "common": "Brian Kelly|Kelly, Lane Kiffin|Kiffin, Dan Mullen|Mullen, Mario Cristobal|Cristobal",
+      "fcs": "Kalen DeBoer|DeBoer, Bobby Petrino|Petrino, Rich Rodriguez|Rodriguez, Billy Napier|Napier",
+      "mid": "Bronco Mendenhall|Mendenhall, Charles Huff|Huff, Willie Fritz|Fritz, Neal Brown|Brown",
+      "p4": "Jake Dickert|Dickert, Jon Sumrall|Sumrall",
+      "heisman": "Blake Anderson|Anderson",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS Team Whose Name Starts with a Vowel",
+      "kind": "team",
+      "common": "Alabama|ALA, Auburn|AUB, Ohio State|OSU, USC|USC, Oklahoma|OU",
+      "fcs": "Arizona|ARIZ, Arkansas|ARK, Iowa|IOWA, Indiana|IU, Utah|UTAH",
+      "mid": "Air Force|AFA, Akron|AKR, Army|ARMY, East Carolina|ECU, Illinois|ILL, Iowa State|ISU",
+      "p4": "Oregon|UO, UCLA|UCLA, UNLV|UNLV, UTEP|UTEP, UAB|UAB, Appalachian State|APP, Arizona State|ASU, Arkansas State|ARST, Ohio|OHIO, Oklahoma State|OKST, Old Dominion|ODU, Ole Miss|MISS, Oregon State|ORST, UCF|UCF, UConn|CONN, ULM|ULM, UMass|UMASS, UTSA|UTSA, Utah State|USU",
+      "heisman": "Eastern Michigan|EMU",
+      "counts": {}
+    }
   ]
 }
