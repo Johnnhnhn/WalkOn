@@ -458,6 +458,7 @@ function tick(ts){
 /* ===================== HUD and questions ===================== */
 function hud(){lbl();$("sc").textContent=score()+" / "+QS.length*100}
 function ask(){
+  setTopBack(false);
   $("stage").classList.remove("end");
   clearInterval(RS_TIMER);RS_ON=false;RS_SCENE=false;
   clearInterval(tmr);clearInterval(chk);clearInterval(cdT);hud();const i=S.a.length;
@@ -733,7 +734,7 @@ function profTab(msg){
 
 const PROMO_DAY="2026-12-12";
 const PROMO_HTML=`<div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:#c8102e;color:#fff;font-weight:800;text-shadow:none">PROMO CODE: TyTOleMiss<br>Enter it under SPECIAL CODES on the title screen to unlock the Ole Miss Red skin!</div>`;
-const VOTE_DAY="2026-12-18";
+const VOTE_DAY="2026-12-15";
 const VOTE_LABELS={fl:"A. Florida Gator-Print Alternate",af:"B. Air Force Space Print Alternate",or:"C. Oregon Black and Silver Alternate"};
 const VOTE_SKINS={
  fl:{H:"#111111",h:"#2a2a2a",M:"#2a2a2a",J:"#6b7a3e",j:"#4f5b2c",P:"#6b7a3e",S:"#4f5b2c",K:"#111111",N:"#c8102e",dots:4,helmGreen:true},
