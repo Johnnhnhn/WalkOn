@@ -1294,5 +1294,77 @@
       "heisman": "Woodrow Dantzler|Dantzler",
       "counts": {}
     }
+  ],
+  "2026-12-18": [
+    {
+      "q": "Name an FBS coach who got fired since 2023",
+      "kind": "player",
+      "common": "Brian Kelly|Kelly, Jimbo Fisher|Fisher, Mack Brown|Brown, James Franklin|Franklin, Hugh Freeze|Freeze, Mike Gundy|Gundy",
+      "fcs": "Billy Napier|Napier, Sam Pittman|Pittman, Sherrone Moore|Moore, Sonny Dykes|Dykes, Mel Tucker|Tucker, Dave Aranda|Aranda, Jim Mora|Mora",
+      "mid": "Butch Jones|Jones, Dana Holgorsen|Holgorsen, Mike MacIntyre|MacIntyre, Scott Satterfield|Satterfield, Dino Babers|Babers, Neal Brown|Brown, Tom Herman|Herman, Mike Locksley|Locksley, Pat Fitzgerald|Fitzgerald, Dave Doeren|Doeren, Justin Wilcox|Wilcox, Mark Stoops|Stoops, Kevin Wilson|Wilson",
+      "p4": "Andy Avalos|Avalos, Biff Poggi|Poggi, Blake Anderson|Anderson, Brent Pry|Pry, Brian Bohannon|Bohannon, Chris Creighton|Creighton, Dana Dimel|Dimel, Danny Gonzales|Gonzales, DeShaun Foster|Foster, Don Brown|Brown, Jay Norvell|Norvell, Jonathan Smith|Smith, Ken Wilson|Wilson, Kenni Burns|Burns, Kyle Whittingham|Whittingham, Mike Bloomgren|Bloomgren, Mike Houston|Houston, Mike Neu|Neu, Mike Norvell|Norvell, Phil Longo|Longo, Rick Stockstill|Stockstill, Ryan Walters|Walters, Scotty Walden|Walden, Shawn Clark|Clark, Stan Drayton|Drayton, Terry Bowden|Bowden, Tim Beck|Beck, Tom Allen|Allen, Tony Sanchez|Sanchez, Tosh Lupoi|Lupoi, Trent Bray|Bray, Troy Taylor|Taylor, Will Hall|Hall, Zach Arnett|Arnett",
+      "heisman": "Trent Dilfer|Dilfer",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS TEAM to fire their coach since 2023",
+      "kind": "team",
+      "common": "Auburn|AUB, LSU|LSU, Florida State|FSU, Texas A&M|TAMU, Arkansas|ARK, Michigan State|MSU, Penn State|PSU, Kentucky|UK, Virginia Tech|VT, Mississippi State|MSST",
+      "fcs": "Baylor|BAY, Temple|TEM, Stanford|STAN, California|CAL, UCLA|UCLA, Purdue|PUR, Syracuse|SYR, Indiana|IU, Florida|UF, Maryland|UMD, Houston|HOU, Cincinnati|CIN, West Virginia|WVU",
+      "mid": "Tulsa|TLSA, Boise State|BOIS, Arkansas State|ARST, Colorado State|CSU, Coastal Carolina|CCU, Appalachian State|APP, East Carolina|ECU, Sam Houston|SHSU, UAB|UAB, Utah State|USU, Southern Miss|USM, Rice|RICE",
+      "p4": "Ball State|BALL, Charlotte|CLT, Eastern Michigan|EMU, FIU|FIU, Florida Atlantic|FAU, Kennesaw State|KENN, Kent State|KENT, Louisiana-Monroe|ULM, Massachusetts|UMASS, Michigan|UM, Middle Tennessee, NC State|NCST, Nevada|NEV, New Mexico|UNM, New Mexico State|NMSU, North Carolina|UNC, Northwestern|NU, Oklahoma State|OKST, Oregon State|ORST, TCU|TCU",
+      "heisman": "UTEP|UTEP",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS Team in Tornado Valley",
+      "kind": "team",
+      "common": "Texas|UT, Oklahoma|OU, Texas A&M|TAMU, Oklahoma State|OKST, Kansas|KU",
+      "fcs": "Nebraska|NEB, Kansas State|KSU, TCU|TCU, Baylor|BAY, Houston|HOU, SMU|SMU",
+      "mid": "Texas Tech|TTU, North Texas|UNT, Texas State|TXST, Rice|RICE, Tulsa|TLSA, UTSA|UTSA",
+      "p4": "UTEP|UTEP",
+      "heisman": "Sam Houston|SHSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a FCS team in the West (California, Nevada, Oregon, Washington, Idaho, Arizona, New Mexico, Utah, Montana, Colorado)",
+      "kind": "team",
+      "common": "Montana|MONT, Idaho|IDA, Eastern Washington|EWU, UC Davis|UCD",
+      "fcs": "Montana State|MTST, Idaho State|IDST, Weber State|WEB, Northern Arizona|NAU, Cal Poly|CP",
+      "mid": "San Diego|USD, Southern Utah|SUU, Northern Colorado|UNCO",
+      "p4": "Portland State|PSU2",
+      "heisman": "Utah Tech|UTT",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team in the Top 15 most followed fan bases",
+      "kind": "team",
+      "common": "Alabama|ALA, Ohio State|OSU, Michigan|UM, Texas|UT",
+      "fcs": "Georgia|UGA, Notre Dame|ND, Clemson|CLEM, Penn State|PSU, Oklahoma|OU",
+      "mid": "LSU|LSU, Florida State|FSU, Florida|UF, Tennessee|TENN",
+      "p4": "Oregon|UO",
+      "heisman": "Colorado|CU",
+      "counts": {}
+    },
+    {
+      "q": "Name a team in the 15 least followed FBS fan bases",
+      "kind": "team",
+      "common": "Akron|AKR, Ball State|BALL, Buffalo|BUF, Bowling Green|BGSU",
+      "fcs": "Eastern Michigan|EMU, FIU|FIU, Kent State|KENT, Miami (OH)|MIOH",
+      "mid": "Kennesaw State|KENN, Louisiana-Monroe|ULM, Massachusetts|UMASS, Sam Houston|SHSU",
+      "p4": "Missouri State|MOST, Northern Illinois|NIU",
+      "heisman": "New Mexico State|NMSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a QB Who Has Played over six years of FBS football",
+      "kind": "player",
+      "common": "Carson Beck|Beck, Cade McNamara|McNamara, Cam Rising|Rising, Casey Thompson|Thompson, Charlie Brewer|Brewer, Tyler Shough|Shough",
+      "fcs": "Gunnar Watson|Watson, Jack Coan|Coan, Zach Calzada|Calzada, Max Johnson|Johnson, Ty Thompson|Thompson, Grant Wells|Wells, Taquan Roberson|Roberson, Joey Aguilar|Aguilar",
+      "mid": "Alan Bowman|Bowman, Billy Edwards Jr.|Edwards, Dequan Finn|Finn, Frank Harris|Harris, Gerry Bohanon|Bohanon, Jacob Conover|Conover, Joe Fagnano|Fagnano, Mitch Griffis|Griffis, Noah Kim|Kim, TJ Finley|Finley",
+      "p4": "Zack Gibson|Gibson",
+      "heisman": "Maverick McIvor|McIvor",
+      "counts": {}
+    }
   ]
 }
