@@ -1223,21 +1223,21 @@
       "counts": {}
     }
   ],
-  "2026-12-17": [
+   "2026-12-17": [
     {
       "q": "Name a Rivalry that includes a team in the SEC",
       "kind": "team",
       "common": "Iron Bowl|Alabama vs Auburn, Red River Rivalry|Texas vs Oklahoma, Egg Bowl|Ole Miss vs Mississippi State, Tiger Rag|LSU vs Tulane, Third Saturday in October|Alabama vs Tennessee",
-      "fcs": "Deep South's Oldest Rivalry|Auburn vs Georgia, Magnolia Bowl|LSU vs Ole Miss, Sabre Trophy|Alabama vs LSU, Battle for Highway 82|Alabama vs Mississippi State, Lone Star Showdown|Texas vs Texas A&M, Clean|Clean, Old-Fashioned Hate|Old-Fashioned Hate, Tiger Bowl|Auburn vs LSU, World's Largest Outdoor Cocktail Party|Florida vs Georgia, Florida Cup|Florida vs Florida State vs Miami",
-      "mid": "Bedlam Series|Oklahoma vs Oklahoma State, Black and Blue Bowl|Ole Miss vs Vanderbilt, Sunshine Showdown|Florida vs Florida State, The Palmetto Bowl|South Carolina vs Clemson, Southwest Classic|Arkansas vs Texas A&M, Victory Bell|Missouri vs Nebraska, Peace Pipe|Missouri vs Oklahoma, Mayors' Cup|Missouri vs South Carolina, Bonham Trophy|Texas A&M vs Rice, Governor's Cup|Kentucky vs Louisville",
-      "p4": "Battle Line Rivalry|Arkansas vs Missouri, Border Showdown|Missouri vs Kansas, Seminole War Canoe|Florida vs Miami, Telephone Trophy|Missouri vs Iowa State, Beer Barrel|Tennessee vs Kentucky, Tennessee–Vanderbilt Rivalry|Tennessee vs Vanderbilt, Texas–Arkansas Rivalry|Texas vs Arkansas, Texas–Baylor Rivalry|Texas vs Baylor, Texas–Rice Rivalry|Texas vs Rice, Texas–TCU Rivalry|Texas vs TCU",
+      "fcs": "Deep South's Oldest Rivalry|Auburn vs Georgia, Magnolia Bowl|LSU vs Ole Miss, Sabre Trophy|Alabama vs LSU, Battle for Highway 82|Alabama vs Mississippi State, Lone Star Showdown|Texas vs Texas A&M, Clean Old-Fashioned Hate|Georgia vs Georgia Tech, Tiger Bowl|Auburn vs LSU, World's Largest Outdoor Cocktail Party|Florida vs Georgia, Florida Cup|Florida vs Florida State vs Miami",
+      "mid": "Bedlam Series|Oklahoma vs Oklahoma State, Black and Blue Bowl|Ole Miss vs Vanderbilt, Sunshine Showdown|Florida vs Florida State, The Palmetto Bowl|South Carolina vs Clemson, Southwest Classic|Arkansas vs Texas A&M, Victory Bell|Missouri vs Nebraska, Peace Pipe|Missouri vs Oklahoma, Mayors' Cup|Missouri vs South Carolina, Bonham Trophy|Texas A&M vs Rice, Governor's Cup|Kentucky vs Louisville, Battle for the Golden Boot|LSU vs Arkansas",
+      "p4": "Battle Line Rivalry|Arkansas vs Missouri, Border Showdown|Missouri vs Kansas, Seminole War Canoe|Florida vs Miami, Telephone Trophy|Missouri vs Iowa State, Beer Barrel|Tennessee vs Kentucky, Tennessee–Vanderbilt Rivalry|Tennessee vs Vanderbilt, Texas–Arkansas Rivalry|Texas vs Arkansas, Texas–Baylor Rivalry|Texas vs Baylor, Texas–Rice Rivalry|Texas vs Rice, Texas–TCU Rivalry|Texas vs TCU, Battle of the Brazos|Texas A&M vs Baylor, Arch Rivalry|Missouri vs Illinois",
       "heisman": "Chancellor's Spurs|Texas vs Texas Tech",
       "counts": {}
     },
     {
       "q": "Name a FBS/FCS Team in the Dakotas, Montana, or Idaho",
       "kind": "team",
-      "common": "North Dakota State|NDSU, South Dakota State|SDSU, Boise State|BOIS, Idaho|IDA",
+      "common": "North Dakota State|NDSU|North Dakota St, South Dakota State|SDSU, Boise State|Boise|Boise St, Idaho|IDA",
       "fcs": "North Dakota|UND, Montana|MONT",
       "mid": "Montana State|MTST",
       "p4": "Idaho State|IDST",
@@ -1247,50 +1247,50 @@
     {
       "q": "Name a FBS Team That Accepted a Bowl Invite in 2026",
       "kind": "team",
-      "common": "Alabama|ALA, Georgia|UGA, Ohio State|OSU, Notre Dame|ND, Texas|UT, USC|USC, Oklahoma|OU, LSU|LSU, Clemson|CLEM, Penn State|PSU, Michigan|UM, Oregon|UO",
-      "fcs": "Tennessee|TENN, Ole Miss|MISS, Florida|UF, Iowa|IOWA, Nebraska|NEB, Utah|UTAH, UCLA|UCLA, Miami|MIA, Kentucky|UK, Louisville|LOU, Auburn|AUB, Florida State|FSU",
-      "mid": "Baylor|BAY, TCU|TCU, Missouri|MIZ, Indiana|IU, Iowa State|ISU, Stanford|STAN, Virginia Tech|VT, Wisconsin|WIS, Illinois|ILL, Minnesota|MINN, Oklahoma State|OKST, Texas Tech|TTU, Arizona State|ASU, Houston|HOU, Boise State|BOIS, Cincinnati|CIN, Memphis|MEM, SMU|SMU, James Madison|JMU",
-      "p4": "Air Force|AFA, Appalachian State, Arizona|ARIZ, Army|ARMY, BYU|BYU, Buffalo|BUF, Central Michigan|CMU, Delaware|DEL, Duke|DUKE, East Carolina|ECU, Florida Atlantic|FAU, Fresno State|FRES, Georgia Southern|GASO, Jacksonville State|JSU, Kennesaw State|KENN, Liberty|LIB, Louisiana|ULL, Louisiana Tech|LT, Marshall|MRSH, Miami (OH)|MIOH, Middle Tennessee|MTSU, New Mexico|UNM, North Carolina|UNC, North Dakota State|NDSU, North Texas|UNT, Northwestern|NU, Ohio|OHIO, Oregon State|ORST, Pittsburgh|PITT, San Diego State|SDSU, South Alabama|USA, South Carolina|SC, Texas State|TXST, Toledo|TOL, Tulane|TULN, Tulsa|TLSA, UCF, UConn|CONN, UNLV|UNLV, UTSA|UTSA, Virginia|UVA, Wake Forest|WAKE, Washington|UW, Western Michigan|WMU",
-      "heisman": "Wyoming|WYO",
+      "common": "Alabama|Bama, Georgia, Clemson, Ohio State|Ohio St|OSU, Notre Dame, Texas, USC|Southern California|Southern Cal, Oklahoma, LSU|Louisiana State|Louisiana St, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Oregon",
+      "fcs": "Tennessee, Ole Miss|Mississippi, Florida, Iowa, Nebraska|NEB, Utah, UCLA|University of California Los Angeles|Los Angeles, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Kentucky, Louisville, Auburn",
+      "mid": "Baylor, TCU|Texas Christian, Missouri|Mizzou|MIZ, Indiana|IU, Iowa State|ISU, Stanford, Wisconsin, Minnesota, Oklahoma State|OKST|Oklahoma St, Texas Tech|Tx Tech, Arizona State|Arizona St|ASU, Houston, Boise State|Boise|Boise St, Cincinnati|Cinci, Memphis, SMU|Southern Methodist, James Madison|JMU, Washington, NC State|NCST|North Carolina State|North Carolina St",
+      "p4": "Air Force, Appalachian State|App State|App St|Appalachian St, Army, BYU|Brigham Young, Buffalo, Central Michigan|CMU, Delaware, Duke, East Carolina|ECU, Florida Atlantic|FAU, Fresno State|Fresno St, Georgia Southern|GA Southern, Jacksonville State|Jacksonville St|J-State|J st|J State, Kennesaw State|Kennesaw St, Liberty, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Louisiana Tech|La tech, Marshall, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, New Mexico, North Dakota State|NDSU|North Dakota St, North Texas|UNT, Northwestern, Ohio, Oregon State|Oregon St, Pittsburgh|Pitt, San Diego State|SDSU|San Diego St, South Alabama|USA, South Carolina, Texas State|Texas St|TXST, Toledo, Tulsa, UCF|University of Central Florida|Central Florida, UConn|Conneiticut|University of Connecticut, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, UTSA|university of texas san antonio|San Antonio, Wake Forest|Wake, Western Michigan|WMU",
+      "heisman": "Wyoming",
       "counts": {}
     },
     {
       "q": "Name a FBS team to beat Alabama since 2010",
       "kind": "team",
-      "common": "Auburn|AUB, LSU|LSU, Georgia|UGA, Ohio State|OSU, Michigan|UM",
-      "fcs": "Clemson|CLEM, Florida State|FSU, Oklahoma|OU, Tennessee|TENN, Texas A&M|TAMU",
-      "mid": "Ole Miss|MISS, South Carolina|SC",
-      "p4": "Texas|UT, Indiana|IU",
-      "heisman": "Vanderbilt|VU",
+      "common": "Auburn, LSU|Louisiana State|Louisiana St, Georgia, Ohio State|Ohio St|OSU, Michigan",
+      "fcs": "Clemson, Florida State|FSU, Oklahoma, Tennessee, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM",
+      "mid": "Ole Miss|Mississippi, South Carolina",
+      "p4": "Texas, Indiana|IU",
+      "heisman": "Vanderbilt|Vandy",
       "counts": {}
     },
     {
       "q": "Name a G6 Team to beat a Big Ten Opponent since 2016",
       "kind": "team",
-      "common": "Cincinnati|CIN, Toledo|TOL, Ohio|OHIO, Fresno State|FRES, Western Michigan|WMU",
-      "fcs": "Northern Illinois|NIU, Akron|AKR, Central Michigan|CMU, Bowling Green|BGSU, Eastern Michigan|EMU",
-      "mid": "Temple|TEM, Kent State|KENT, Nevada|NEV, Oregon State|ORST, UTSA|UTSA, Troy|TROY",
-      "p4": "Ball State, Miami (OH)|MIOH, South Florida, Washington State|WSU",
-      "heisman": "Georgia Southern|GASO",
+      "common": "Cincinnati|Cinci, Toledo, Ohio, Fresno State|Fresno St, Western Michigan|WMU",
+      "fcs": "Northern Illinois|NIU, Akron, Central Michigan|CMU, Bowling Green, Eastern Michigan|EMU",
+      "mid": "Temple, Kent State|Kent St, Nevada, Oregon State|Oregon St, UTSA|university of texas san antonio|San Antonio, Troy, Buffalo, BYU|Brigham Young",
+      "p4": "Ball State|Ball St, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, South Florida|USF, Washington State|Washington St",
+      "heisman": "Georgia Southern|GA Southern",
       "counts": {}
     },
     {
       "q": "Name a FBS team sponsored by Adidas",
       "kind": "team",
-      "common": "Tennessee|TENN, Texas A&M|TAMU, Penn State|PSU, Nebraska|NEB, Louisville|LOU",
-      "fcs": "Mississippi State|MSST, Rutgers|RUTG, Indiana|IU, Washington|UW, Kansas|KU",
-      "mid": "Miami (FL)|MIA, Arizona State|ASU, Texas Tech|TTU, NC State|NCST, Troy|TROY",
-      "p4": "Arkansas State|ARST, Central Michigan|CMU, Colorado State|CSU, East Carolina|ECU, Eastern Michigan|EMU, FIU|FIU, Georgia Southern|GASO, Louisiana|ULL, Louisiana Tech|LT, Louisiana-Monroe|ULM, Massachusetts|UMASS, Miami (OH)|MIOH, Nevada|NEV, New Mexico State|NMSU, Northern Illinois|NIU, Ohio|OHIO, San Jose State|SJSU, South Alabama|USA, South Florida, Southern Miss|USM, Texas State|TXST, Tulsa|TLSA, UTSA|UTSA, Western Michigan|WMU",
-      "heisman": "Wyoming|WYO",
+      "common": "Tennessee, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Nebraska|NEB, Louisville",
+      "fcs": "Mississippi State|MSST|Mississippi St, Rutgers, Indiana|IU, Washington, Kansas|KU",
+      "mid": "Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Arizona State|Arizona St|ASU, Texas Tech|Tx Tech, NC State|NCST|North Carolina State|North Carolina St, Troy, Boston College|BC",
+      "p4": "Arkansas State|ARKST, Central Michigan|CMU, Colorado State|Colorado St, East Carolina|ECU, Eastern Michigan|EMU, FIU|Florida International, Florida Atlantic|FAU, Georgia Southern|GA Southern, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Louisiana Tech|La tech, Louisiana–Monroe|ULM|Louisiana Monroe, UMass|Massachusetts|University of Massachusetts, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Nevada, New Mexico State|NMST|New Mexico St, Northern Illinois|NIU, Ohio, Rice, San Jose State|SJST|San Jose St, South Alabama|USA, South Florida|USF, Southern Miss|Southern Mississippi, Texas State|Texas St|TXST, Tulsa, UTSA|university of texas san antonio|San Antonio, Western Michigan|WMU",
+      "heisman": "Wyoming",
       "counts": {}
     },
     {
       "q": "Name a Player to Rush for Over 1,000 Yards and Pass for 2,000 in a Season",
       "kind": "player",
-      "common": "Cam Newton|Newton, Lamar Jackson|Jackson, Deshaun Watson|Watson, Vince Young|Young, Johnny Manziel|Manziel, Jalen Hurts|Hurts",
-      "fcs": "Colin Kaepernick|Kaepernick, Denard Robinson|Robinson, Jayden Daniels|Daniels, Braxton Miller|Miller, Taysom Hill|Hill, Dan LeFevour|LeFevour",
+      "common": "Cam Newton|Newton, Lamar Jackson|Jackson, Deshaun Watson|Watson, Vince Young|Young, Johnny Manziel|Manziel, Jalen Hurts|Hurts, Jayden Daniels|Daniels",
+      "fcs": "Colin Kaepernick|Kaepernick, Denard Robinson|Robinson, Braxton Miller|Miller, Taysom Hill|Hill, Dan LeFevour|LeFevour, Eric Crouch|Crouch, Antwaan Randle El|Randle El, Joshua Dobbs|Dobbs",
       "mid": "Malik Willis|Willis, Diego Pavia|Pavia, Jalen Milroe|Milroe, Kaidon Salter|Salter, Chandler Harnish|Harnish, Joe Webb|Webb",
-      "p4": "Blake Shapen|Shapen, Brad Smith|Smith, Bryson Daily|Daily, Byrum Brown|Brown, Cody Fajardo|Fajardo, Colton Joseph|Joseph, D'Eriq King|King, Dwight Dasher|Dasher, Greg Ward Jr.|Ward, Jordan Lynch|Lynch, Malik Cunningham|Cunningham, Michael Hawkins Jr.|Hawkins, Quinton Flowers|Flowers, Riley Leonard|Leonard, Taylor Martinez|Martinez, Thomas Castellanos|Castellanos",
+      "p4": "Blake Shapen|Shapen, Brad Smith|Smith, Bryson Daily|Daily, Byrum Brown|Brown, Cody Fajardo|Fajardo, Colton Joseph|Joseph, D'Eriq King|King, Dwight Dasher|Dasher, Greg Ward Jr.|Greg Ward|Ward, Jordan Lynch|Lynch, Malik Cunningham|Cunningham, Michael Hawkins Jr.|Michael Hawkins|Hawkins, Quinton Flowers|Flowers, Riley Leonard|Leonard, Taylor Martinez|Martinez, Thomas Castellanos|Castellanos",
       "heisman": "Woodrow Dantzler|Dantzler",
       "counts": {}
     }
