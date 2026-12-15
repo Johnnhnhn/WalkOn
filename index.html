@@ -116,6 +116,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .bar{display:none}
 .li>div{min-width:0;overflow-wrap:anywhere}
 .li>button{flex:none}
+#newsbox .pbox{max-height:82vh;overflow-y:auto}
 </style>
 </head>
 <body class="pre">
@@ -752,7 +753,7 @@ const VOTE_SKINS={
 };
 function voteBlockHtml(){
   const cards=Object.keys(VOTE_LABELS).map(k=>`<div style="width:170px;text-align:center;padding:10px;border:2px solid #7a8ab8;border-radius:10px;background:rgba(0,0,0,.18)"><span class="vpv" data-v="${k}" style="display:inline-block;width:92px;height:120px"></span><div style="font-size:12px;font-weight:700;margin:6px 0">${VOTE_LABELS[k]}</div><button class="go sm vbtn" data-v="${k}" style="font-size:9px;padding:8px 10px">VOTE</button></div>`).join("");
-  return `<div style="margin-top:14px"><div class="sub">VOTE FOR THE NEXT SKIN</div><div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:8px">${cards}</div><div class="msg" id="voteMsg" style="margin-top:10px"></div></div>`;
+  return `<div id="voteBox" style="margin-top:14px"><div class="sub">VOTE FOR THE NEXT SKIN</div><div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:8px">${cards}</div><div class="msg" id="voteMsg" style="margin-top:10px"></div></div>`;
 }
 function attachVotePreviews(){
   const sc=3;
@@ -769,6 +770,11 @@ function attachVotePreviews(){
   });
 }
 function showMyVote(choice){
+  if(choice&&$("voteBox")){
+    $("voteBox").innerHTML=`<div class="sub">THANK YOU FOR VOTING!</div><div class="msg" style="margin:10px 0">You voted for ${VOTE_LABELS[choice]}.</div><div class="row" style="justify-content:center"><button class="go" id="voteClose">CLOSE</button></div>`;
+    $("voteClose").onclick=()=>{$("newsbox").hidden=true};
+    return;
+  }
   document.querySelectorAll(".vbtn").forEach(b=>{b.disabled=!!choice;b.style.opacity=choice&&b.dataset.v!==choice?".4":"1"});
   if($("voteMsg"))$("voteMsg").textContent=choice?"You voted for "+VOTE_LABELS[choice]+". Thanks!":"";
 }
@@ -1328,7 +1334,7 @@ sbCount();
   try{const rr=await fetch("redshirt.json",{cache:"no-store"});if(rr.ok){const j=await rr.json();Object.keys(j).forEach(k=>{RS_DAYS[k]=j[k]})}}catch(e){}
   if(PROF.name)regAccount();
   await syncCodes();
-  $("newsTxt").innerHTML=NEWS_TEXT+(TODAY>=PROMO_DAY?PROMO_HTML:"")+(TODAY>=VOTE_DAY?voteBlockHtml():"");
+  $("newsTxt").innerHTML=(TODAY>=VOTE_DAY)?voteBlockHtml():(NEWS_TEXT+(TODAY>=PROMO_DAY?PROMO_HTML:""));
   if(TODAY>=VOTE_DAY){attachVotePreviews();bindVoteButtons();loadMyVote();$("newsl").style.display="inline";
     if(!lsGet("wo:votepop:"+VOTE_DAY,null)){lsSet("wo:votepop:"+VOTE_DAY,1);$("newsbox").hidden=false}}
   if(TODAY>=PROMO_DAY&&!lsGet("wo:promo:"+PROMO_DAY,null)){lsSet("wo:promo:"+PROMO_DAY,1);$("newsbox").hidden=false}
