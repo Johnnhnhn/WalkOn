@@ -1582,5 +1582,77 @@
       "heisman": "Eastern Michigan|EMU",
       "counts": {}
     }
+  ],
+  "2026-12-22": [
+    {
+      "q": "Name a FBS School Whose Football Team Started Post 1950",
+      "kind": "team",
+      "common": "UCF|University of Central Florida|Central Florida, Air Force, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas",
+      "fcs": "South Florida|USF, Boise State|Boise|Boise St, UAB|University of Alabama at Birmingham|Alabama Birmingham|Alabama-Birmingham",
+      "mid": "Coastal Carolina|Coastal, James Madison|JMU, Florida Atlantic|FAU, UTSA|university of texas san antonio|San Antonio",
+      "p4": "FIU|Florida International, Georgia State|Georgia St, Liberty, South Alabama|USA, Charlotte, Old Dominion|ODU",
+      "heisman": "Kennesaw State|Kennesaw St, Sacramento State|Sac State|Sacramento St",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS School Who's never Gone Winless in a season (including 1800s)",
+      "kind": "team",
+      "common": "Ohio State|Ohio St|OSU, Michigan, Texas, Oklahoma, Georgia",
+      "fcs": "Clemson, UCLA|University of California Los Angeles|Los Angeles, Boise State|Boise|Boise St, Arkansas, Georgia Tech|GT",
+      "mid": "Air Force, Syracuse, Texas Tech|Tx Tech, Memphis, San Diego State|SDSU|San Diego St, East Carolina|ECU, South Florida|USF",
+      "p4": "Appalachian State|App State|App St|Appalachian St, Charlotte, Coastal Carolina|Coastal, Florida Atlantic|FAU, Georgia Southern, Jacksonville State|Jacksonville St|J-State|J st|J State, James Madison|JMU, Liberty, Middle Tennessee|MTSU, Nevada, North Dakota State|NDSU|North Dakota St, Old Dominion|ODU, Sam Houston|SHSU, San Jose State|SJSU|San Jose St, South Alabama|USA, Troy, UTSA|university of texas san antonio|San Antonio",
+      "heisman": "Kennesaw State|Kennesaw St",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS school to make a Heisman winner in the 1980s",
+      "kind": "team",
+      "common": "Notre Dame|ND, USC|Southern California|Southern Cal, Auburn",
+      "fcs": "Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Georgia, Nebraska|NEB",
+      "mid": "Oklahoma State|OKST|Oklahoma St, Boston College|BC",
+      "p4": "South Carolina",
+      "heisman": "Houston",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS coach whose had a heisman winner in the 2010s",
+      "kind": "player",
+      "common": "Nick Saban|Saban, Lincoln Riley|Riley",
+      "fcs": "Jimbo Fisher|Fisher, Ed Orgeron|Orgeron",
+      "mid": "Bobby Petrino|Petrino, Kevin Sumlin|Sumlin",
+      "p4": "Gene Chizik|Chizik, Art Briles|Briles",
+      "heisman": "Mark Helfrich|Helfrich",
+      "counts": {}
+    },
+    {
+      "q": "Name a PAC-12 starting QB (Must Have Started ONE game)",
+      "kind": "player",
+      "common": "Maalik Murphy|Murphy, Maddux Madsen|Madsen",
+      "fcs": "Jayden Denegal|Denegal, Hauss Hejny|Hejny, Brad Jackson|Jackson",
+      "mid": "McCae Hillstead|Hillstead, Braden Atkinson|Atkinson, Stone Saunders|Saunders",
+      "p4": "Max Cutforth|Cutforth, Jayden Mandal|Mandal, Caden Pinnick|Pinnick, Grady Brosterhous|Brosterhous, Owen Eshelman|Eshelman",
+      "heisman": "K'saan Farrar|Ksaan Farrar|Farrar, Darius Curry|Curry, Khristian Martin|Martin",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS Team Whose logo contains yellow",
+      "kind": "team",
+      "common": "Michigan, LSU|Louisiana State|Louisiana St, Oregon, Notre Dame|ND, Iowa",
+      "fcs": "Florida State|FSU, Pittsburgh|Pitt, West Virginia|WVU, UCLA|University of California Los Angeles|Los Angeles, Arizona State|Arizona St|ASU, Baylor, USC|Southern California|Southern Cal, Miami (FL)|Miami of Florida|Miami FL|Miami Florida",
+      "mid": "Colorado, Georgia Tech|GT, Missouri|Mizzou, Minnesota, Kansas|KU, Purdue, Navy, Army, UCF|University of Central Florida|Central Florida, California|Cal, Maryland, Washington|UW",
+      "p4": "Boston College|BC, Wake Forest|Wake, Vanderbilt|Vandy, South Florida|USF, East Carolina|ECU, Appalachian State|App State|App St|Appalachian St, Central Michigan|CMU, Toledo, Southern Miss|Southern Mississippi, Wyoming, Louisiana Tech|La tech, Tulsa, North Dakota State|NDSU|North Dakota St, Delaware, San Jose State|SJSU|San Jose St, ULM|Louisiana–Monroe|Louisiana Monroe",
+      "heisman": "Akron, FIU|Florida International, Kennesaw State|Kennesaw St, Kent State|Kent St",
+      "counts": {}
+    },
+    {
+      "q": "Name a Team in the Central Time Zone",
+      "kind": "team",
+      "common": "Alabama|Bama, Texas, LSU|Louisiana State|Louisiana St, Oklahoma, Auburn",
+      "fcs": "Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Ole Miss|Mississippi, Wisconsin, Iowa, Nebraska|NEB, Arkansas, Missouri|Mizzou",
+      "mid": "Minnesota, Illinois, Northwestern, Kansas|KU, Kansas State|K-State|Kansas St|K St|K state, Iowa State|ISU, Oklahoma State|OKST|Oklahoma St, TCU|Texas Christian, Baylor, Texas Tech|Tx Tech, Houston, SMU|Southern Methodist, Mississippi State|MSST|Mississippi St, Vanderbilt|Vandy",
+      "p4": "Memphis, Tulane, UAB|University of Alabama at Birmingham|Alabama Birmingham|Alabama-Birmingham, Troy, South Alabama|USA, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Louisiana Tech|La tech, ULM|Louisiana–Monroe|Louisiana Monroe, Arkansas State|ARKST, North Texas|UNT, UTSA|university of texas san antonio|San Antonio, Texas State|Texas St|TXST, Rice, Sam Houston|SHSU, Tulsa, Northern Illinois|NIU, Western Kentucky|WKU, Middle Tennessee|MTSU, Jacksonville State|Jacksonville St|J-State|J st|J State, North Dakota State|NDSU|North Dakota St",
+      "heisman": "Missouri State|Missouri St",
+      "counts": {}
+    }
   ]
 }
