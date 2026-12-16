@@ -146,4 +146,14 @@
   "heisman": "Wyoming",
   "counts": {}
 }
+  "2026-12-20": {
+    "q": "Name a FBS team whose hasn’t officially changed their nickname EVER (ex: Virginia Tech Hokies)",
+    "kind": "team",
+    "common": "Ohio State|Ohio St|OSU, Michigan, Texas, Oklahoma, Georgia, LSU|Louisiana State|Louisiana St, Florida",
+    "fcs": "Florida State|FSU, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Tennessee, Auburn, Clemson, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Iowa, Kentucky",
+    "mid": "Wisconsin, Virginia Tech|Va Tech|VT, Northwestern, Arizona, Indiana|IU, Illinois, Minnesota, Missouri|Mizzou|MIZ, Kansas|KU, Iowa State|ISU, Baylor, Georgia Tech|GT, Boston College|BC, California|Cal",
+    "p4": "Air Force, Vanderbilt|Vandy, Houston, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, South Florida|USF, James Madison|JMU, Coastal Carolina|Coastal, Liberty, UTSA|university of texas san antonio|San Antonio, Florida Atlantic|FAU, South Alabama|USA, Charlotte",
+    "heisman": "Delaware, Georgia State|Georgia St, Kennesaw State|Kennesaw St",
+    "counts": {}
+  },
 }
