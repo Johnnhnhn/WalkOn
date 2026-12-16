@@ -1557,9 +1557,9 @@
       "kind": "team",
       "common": "LSU|Louisiana State|Louisiana St, Nebraska|NEB, Kansas|KU, Arkansas",
       "fcs": "Kansas State|K-State|Kansas St|K St|K state, Tulane",
-      "mid": "Louisiana Tech|La tech",
-      "p4": "Arkansas State|ARKST, Louisiana–Monroe|ULM|Louisiana Monroe",
-      "heisman": "Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette",
+      "mid": "Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Louisiana Tech|La tech",
+      "p4": "Arkansas State|ARKST",
+      "heisman": "Louisiana–Monroe|ULM|Louisiana Monroe",
       "counts": {}
     },
     {
@@ -1580,6 +1580,150 @@
       "mid": "Air Force, Akron, Army, East Carolina|ECU, Illinois, Iowa State|ISU",
       "p4": "Oregon, UCLA|University of California Los Angeles|Los Angeles, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, UTEP|University of Texas El Paso|Texas El Paso|El Paso, UAB|University of Alabama at Birmingham|Alabama Birmingham|Alabama-Birmingham, Appalachian State|App State|App St|Appalachian St, Arizona State|Arizona St|ASU, Arkansas State|ARKST, Ohio, Oklahoma State|OKST|Oklahoma St, Old Dominion|ODU, Ole Miss|Mississippi, Oregon State|Oregon St, UCF|University of Central Florida|Central Florida, UConn|Conneiticut|University of Connecticut, Louisiana–Monroe|ULM|Louisiana Monroe, UMass|Massachusetts|University of Massachusetts, UTSA|university of texas san antonio|San Antonio, Utah State|Utah St",
       "heisman": "Eastern Michigan|EMU",
+      "counts": {}
+    }
+  ],
+  "2026-12-22": [
+    {
+      "q": "Name an FBS team located in a state that borders Mexico",
+      "kind": "team",
+      "common": "Texas, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, USC|Southern California|Southern Cal, UCLA|University of California Los Angeles|Los Angeles, Arizona State|Arizona St|ASU",
+      "fcs": "Baylor, TCU|Texas Christian, Houston, SMU|Southern Methodist, Stanford, California|Cal, Arizona",
+      "mid": "Texas Tech|Tx Tech, Texas State|Texas St|TXST, UTSA|university of texas san antonio|San Antonio, UTEP|University of Texas El Paso|Texas El Paso|El Paso, Rice, North Texas|UNT, New Mexico, San Diego State|SDSU|San Diego St",
+      "p4": "Fresno State|Fresno St, San Jose State|SJST|San Jose St",
+      "heisman": "New Mexico State|NMST|New Mexico St",
+      "counts": {}
+    },
+    {
+      "q": "Name a Heisman Trophy winner from the 2000s",
+      "kind": "player",
+      "common": "Tim Tebow|Tebow, Sam Bradford|Bradford, Carson Palmer|Palmer, Matt Leinart|Leinart",
+      "fcs": "Troy Smith|Smith, Jason White|White, Mark Ingram|Ingram",
+      "mid": "Reggie Bush|Bush,",
+      "p4": "Chris Weinke|Weinke",
+      "heisman": "Eric Crouch|Crouch",
+      "counts": {}
+    },
+    {
+      "q": "Name a Big 12 Conference team",
+      "kind": "team",
+      "common": "Baylor, Kansas|KU, Iowa State|ISU, Utah, Cincinnati|Cinci",
+      "fcs": "TCU|Texas Christian, Arizona State|Arizona St|ASU, Texas Tech|Tx Tech, West Virginia, Kansas State|K-State|Kansas St|K St|K state",
+      "mid": "BYU|Brigham Young, Colorado, Houston, Arizona",
+      "p4": "UCF|University of Central Florida|Central Florida",
+      "heisman": "Oklahoma State|OKST|Oklahoma St",
+      "counts": {}
+    },
+    {
+      "q": "Name an Atlantic Coast Conference (ACC) team",
+      "kind": "team",
+      "common": "Clemson, Florida State|FSU, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, North Carolina|UNC, Duke",
+      "fcs": "Georgia Tech|GT, Louisville, NC State|NCST|North Carolina State|North Carolina St, Syracuse, Virginia|UVA",
+      "mid": "Boston College|BC, Pittsburgh|Pitt, Stanford, California|Cal",
+      "p4": "SMU|Southern Methodist, Virginia Tech|Va Tech|VT",
+      "heisman": "Wake Forest|Wake",
+      "counts": {}
+    },
+    {
+      "q": "Name a Heisman Trophy winner from Oklahoma",
+      "kind": "player",
+      "common": "Kyler Murray|Murray, Sam Bradford|Bradford",
+      "fcs": "Billy Sims|Sims",
+      "mid": "Steve Owens|Owens",
+      "p4": "Jason White|White",
+      "heisman": "Billy Vessels|Vessels",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team whose nickname is the Wildcats",
+      "kind": "team",
+      "common": "Kentucky, Arizona, Northwestern, Kansas State|K-State|Kansas St|K St|K state",
+      "fcs": "Villanova, New Hampshire",
+      "mid": "Davidson, Abilene Christian",
+      "p4": "Bethune-Cookman",
+      "heisman": "Weber State",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team with 'Golden' in its nickname",
+      "kind": "team",
+      "common": "Minnesota, California|Cal",
+      "fcs": "Kent State|Kent St",
+      "mid": "Tulsa",
+      "p4": "Southern Miss|Southern Mississippi, Tennessee Tech",
+      "heisman": "Arkansas-Pine Bluff",
+      "counts": {}
+    }
+  ],
+  "2026-12-23": [
+    {
+      "q": "Name an FBS team located in the state of Ohio",
+      "kind": "team",
+      "common": "Ohio State|Ohio St|OSU, Cincinnati|Cinci",
+      "fcs": "Ohio, Akron",
+      "mid": "Toledo, Kent State|Kent St",
+      "p4": "Bowling Green",
+      "heisman": "Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio",
+      "counts": {}
+    },
+    {
+      "q": "Name a Heisman Trophy winner from the 1980s",
+      "kind": "player",
+      "common": "Doug Flutie|Flutie, Herschel Walker|Walker, Bo Jackson|Jackson, Barry Sanders|Sanders",
+      "fcs": "Marcus Allen|Allen, Vinny Testaverde|Testaverde, Mike Rozier|Rozier",
+      "mid": "Tim Brown|Brown",
+      "p4": "Andre Ware|Ware",
+      "heisman": "George Rogers|Rogers",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS team in the Mountain West Conference",
+      "kind": "team",
+      "common": "Boise State|Boise|Boise St, Fresno State|Fresno St, Air Force",
+      "fcs": "Nevada, San Diego State|SDSU|San Diego St",
+      "mid": "Hawaii|Hawai’i, New Mexico, Wyoming",
+      "p4": "Colorado State|Colorado St, San Jose State|SJST|San Jose St, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas",
+      "heisman": "Utah State|Utah St",
+      "counts": {}
+    },
+    {
+      "q": "Name a quarterback drafted first overall in the NFL Draft since 2010",
+      "kind": "player",
+      "common": "Andrew Luck|Luck, Joe Burrow|Burrow, Trevor Lawrence|Lawrence, Bryce Young|Young",
+      "fcs": "Cam Newton|Newton, Jameis Winston|Winston, Baker Mayfield|Mayfield",
+      "mid": "Kyler Murray|Murray",
+      "p4": "Caleb Williams|Williams",
+      "heisman": "Sam Bradford|Bradford",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team whose nickname is the Eagles",
+      "kind": "team",
+      "common": "Boston College|BC, Georgia Southern|GA Southern",
+      "fcs": "Eastern Washington, Morehead State, North Carolina Central",
+      "mid": "Southern Miss|Southern Mississippi",
+      "p4": "Eastern Michigan|EMU",
+      "heisman": "Tennessee Tech",
+      "counts": {}
+    },
+    {
+      "q": "Name a team by its stadium nickname",
+      "kind": "team",
+      "common": "Michigan, Ohio State|Ohio St|OSU, Florida, Georgia, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Auburn, Oregon",
+      "fcs": "LSU|Louisiana State|Louisiana St, Clemson, USC|Southern California|Southern Cal, Nebraska|NEB, Florida State|FSU, Oklahoma",
+      "mid": "Georgia Tech|GT, Arizona State|Arizona St|ASU, Texas Tech|Tx Tech, Kansas State|K-State|Kansas St|K St|K state, UCLA|University of California Los Angeles|Los Angeles, UCF|University of Central Florida|Central Florida, Boise State|Boise|Boise St, South Carolina",
+      "p4": "Eastern Michigan|EMU, Toledo, Wyoming, Western Michigan|WMU, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, Southern Miss|Southern Mississippi, Georgia Southern|GA Southern, Appalachian State|App State|App St|Appalachian St",
+      "heisman": "Houston",
+      "counts": {}
+    },
+    {
+      "q": "Name a FBS or FCS team in North or South Carolina",
+      "kind": "team",
+      "common": "North Carolina|UNC, Duke, Clemson, South Carolina, NC State|NCST|North Carolina State|North Carolina St",
+      "fcs": "Wake Forest|Wake, Appalachian State|App State|App St|Appalachian St, East Carolina|ECU, Coastal Carolina|Coastal, Charlotte",
+      "mid": "Elon, Davidson, Campbell, Furman, Wofford, North Carolina A&T",
+      "p4": "Gardner-Webb, Western Carolina, Charleston Southern, The Citadel, Presbyterian, North Carolina Central",
+      "heisman": "South Carolina State",
       "counts": {}
     }
   ]
