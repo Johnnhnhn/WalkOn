@@ -165,5 +165,25 @@
     "p4": "Ball State|Ball St, Boston College|BC, Bowling Green, Buffalo, BYU|Brigham Young, California|Cal, Central Michigan|CMU, Charlotte, Cincinnati|Cinci, Coastal Carolina|Coastal, Colorado, Colorado State|Colorado St, Delaware, Duke, FIU|Florida International, Florida, Florida Atlantic|FAU, Fresno State|Fresno St, Georgia Southern|GA Southern, Georgia State|Georgia St, Georgia Tech|GT, Hawaii|Hawai’i, Houston, Jacksonville State|Jacksonville St|J-State|J st|J State, James Madison|JMU, Kansas State|K-State|Kansas St|K St|K state, Kennesaw State|Kennesaw St, Kent State|Kent St, Liberty, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Louisiana Tech|La tech, Marshall, Maryland, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Michigan State|Mich St|Michigan St, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, Mississippi State|MSST|Mississippi St, Missouri State|Missouri St, NC State|NCST|North Carolina State|North Carolina St, Nevada, New Mexico, New Mexico State|NMST|New Mexico St, North Carolina|UNC, North Dakota State|NDSU|North Dakota St, North Texas|UNT, Northern Illinois|NIU, Northwestern, Pittsburgh|Pitt, Rice, Sacramento State|Sacramento St|SAC State|SACST, Sam Houston|Sam Houston State|Sam Houston St|SHTU, San Diego State|SDSU|San Diego St, San Jose State|SJST|San Jose St, SMU|Southern Methodist, South Alabama|USA, South Carolina, South Florida|USF, Southern Miss|Southern Mississippi, Syracuse, TCU|Texas Christian, Temple, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Texas State|Texas St|TXST, Texas Tech|Tx Tech, Troy, Tulane, Tulsa, Vanderbilt|Vandy, Virginia|UVA, Wake Forest|Wake, Washington, Washington State|Washington St, West Virginia, Western Kentucky|WKU, Western Michigan|WMU",
     "heisman": "Wyoming",
     "counts": {}
+  },
+  "2026-12-22": {
+    "q": "Name an FBS or FCS team whose school name includes a compass direction (North, South, East or West)",
+    "kind": "team",
+    "common": "North Carolina|UNC, South Carolina, USC|Southern California|Southern Cal, North Texas|UNT, Northwestern, West Virginia",
+    "fcs": "NC State|NCST|North Carolina State|North Carolina St, South Alabama|USA, South Florida|USF, SMU|Southern Methodist, East Carolina|ECU, Eastern Michigan|EMU, Western Kentucky|WKU, Western Michigan|WMU",
+    "mid": "North Alabama, North Carolina A&T, North Carolina Central, North Dakota, North Dakota State|NDSU|North Dakota St, Northern Arizona, Northern Colorado, Northern Iowa",
+    "p4": "Northern Illinois|NIU, Southern Miss|Southern Mississippi, Northwestern State, South Carolina State, South Dakota, South Dakota State, Southeastern Louisiana, Southern Illinois, Southern, Southern Utah, East Tennessee State, East Texas A&M, Eastern Illinois, Eastern Kentucky, Eastern Washington, West Georgia, Western Carolina",
+    "heisman": "Western Illinois",
+    "counts": {}
+  },
+  "2026-12-23": {
+    "q": "Name an FBS team whose school name is the same as its state's name",
+    "kind": "team",
+    "common": "Alabama|Bama, Florida, Georgia, Michigan, Texas, Tennessee",
+    "fcs": "Oklahoma, Kentucky, Nebraska|NEB, Iowa, Indiana|IU, Missouri|Mizzou|MIZ, Arkansas, Illinois",
+    "mid": "Arizona, Nevada, Colorado, Kansas|KU, Maryland, Virginia|UVA, Washington, Utah",
+    "p4": "Wyoming, Hawaii|Hawai’i, Massachusetts, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Ohio, Minnesota, California|Cal, New Mexico, Oregon, West Virginia, Wisconsin, North Carolina|UNC, South Carolina",
+    "heisman": "Delaware",
+    "counts": {}
   }
 }
