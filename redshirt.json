@@ -136,16 +136,16 @@
     "heisman": "Wyoming",
     "counts": {}
   },
-  "2026-12-19": {
+ "2026-12-19": {
     "q": "Name a FBS team to Finish National Runner Up",
     "kind": "team",
-  "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Michigan, Notre Dame, Texas, Oklahoma, LSU|Louisiana State|Louisiana St, Georgia, USC|Southern California|Southern Cal, Clemson",
-  "fcs": "Florida State|FSU, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Nebraska|NEB, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Oregon, Tennessee, Auburn, Florida, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Washington",
-  "mid": "Arkansas, Arizona State|Arizona St|ASU, Army, Colorado, Georgia Tech|GT, Indiana|IU, Iowa, Kansas State|K-State|Kansas St|K St|K state, Michigan State|Mich St|Michigan St, Minnesota, Missouri|Mizzou|MIZ, Navy, Ole Miss|Mississippi, Pittsburgh|Pitt, Purdue, SMU|Southern Methodist, Stanford, Syracuse, TCU|Texas Christian, UCLA|University of California Los Angeles|Los Angeles, Virginia Tech|Va Tech|VT, West Virginia, Wisconsin",
-  "p4": "BYU|Brigham Young, California|Cal, Duke, Illinois, Kentucky, Maryland, North Carolina|UNC, Oklahoma State|OKST|Oklahoma St, Rice, Tulane, Vanderbilt|Vandy",
-  "heisman": "Wyoming",
-  "counts": {}
-}
+    "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Michigan, Notre Dame, Texas, Oklahoma, LSU|Louisiana State|Louisiana St, Georgia, USC|Southern California|Southern Cal, Clemson",
+    "fcs": "Florida State|FSU, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Nebraska|NEB, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Oregon, Tennessee, Auburn, Florida, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Washington",
+    "mid": "Arkansas, Arizona State|Arizona St|ASU, Army, Colorado, Georgia Tech|GT, Indiana|IU, Iowa, Kansas State|K-State|Kansas St|K St|K state, Michigan State|Mich St|Michigan St, Minnesota, Missouri|Mizzou|MIZ, Navy, Ole Miss|Mississippi, Pittsburgh|Pitt, Purdue, SMU|Southern Methodist, Stanford, Syracuse, TCU|Texas Christian, UCLA|University of California Los Angeles|Los Angeles, Virginia Tech|Va Tech|VT, West Virginia, Wisconsin",
+    "p4": "BYU|Brigham Young, California|Cal, Duke, Illinois, Kentucky, Maryland, North Carolina|UNC, Oklahoma State|OKST|Oklahoma St, Rice, Tulane, Vanderbilt|Vandy",
+    "heisman": "Wyoming",
+    "counts": {}
+  },
   "2026-12-20": {
     "q": "Name a FBS team whose hasn’t officially changed their nickname EVER (ex: Virginia Tech Hokies)",
     "kind": "team",
@@ -156,4 +156,24 @@
     "heisman": "Delaware, Georgia State|Georgia St, Kennesaw State|Kennesaw St",
     "counts": {}
   },
+  "2026-12-21": {
+    "q": "Name a FBS team with a 1-of-1 nickname not shared by any other FBS team (ex: Penn State Nittany Lions)",
+    "kind": "team",
+    "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Michigan, Texas, Notre Dame|ND, USC|Southern California|Southern Cal, Oklahoma, Florida, Tennessee",
+    "fcs": "Penn State|Pennsylvania State|Pennsylvania St|Penn St, Florida State|FSU, Oregon, Nebraska|NEB, Iowa, Wisconsin, Virginia Tech|Va Tech|VT, Stanford, Arkansas",
+    "mid": "Texas Tech|Tx Tech, Iowa State|ISU, Kansas|KU, West Virginia|WVU, Indiana|IU, Purdue, Illinois, Minnesota, Maryland, Syracuse, Pittsburgh|Pitt, North Carolina|UNC, Duke, Wake Forest|Wake, UCF|University of Central Florida|Central Florida, Utah, Arizona State|Arizona St|ASU, Colorado, Oregon State|Oregon St, Army, Navy, Vanderbilt|Vandy, Rutgers, UCLA|University of California Los Angeles|Los Angeles, Louisville, Virginia|UVA, TCU|Texas Christian, SMU|Southern Methodist",
+    "p4": "San Diego State|SDSU|San Diego St, New Mexico, Hawaii|Hawai’i, North Dakota State|NDSU|North Dakota St, Sacramento State|Sac State|Sacramento St, Tulane, East Carolina|ECU, Memphis, Tulsa, North Texas|UNT, UTSA|university of texas san antonio|San Antonio, UAB|University of Alabama at Birmingham|Alabama Birmingham|Alabama-Birmingham, Appalachian State|App State|App St|Appalachian St, Coastal Carolina|Coastal, James Madison|JMU, Marshall, Old Dominion|ODU, Troy, South Alabama|USA, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, ULM|Louisiana–Monroe|Louisiana Monroe, Arkansas State|ARKST, Toledo, Central Michigan|CMU, Western Kentucky|WKU, Middle Tennessee|MTSU, Liberty, Jacksonville State|Jacksonville St|J-State|J st|J State, Delaware, Charlotte",
+    "heisman": "Akron, Kent State|Kent St, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, UMass|Massachusetts|University of Massachusetts, FIU|Florida International, UTEP|University of Texas El Paso|Texas El Paso|El Paso",
+    "counts": {}
+  },
+  "2026-12-22": {
+    "q": "Name a FBS team that has NEVER won an FBS bowl game (ex: UMass)",
+    "kind": "team",
+    "common": "UMass|Massachusetts|University of Massachusetts, Charlotte",
+    "fcs": "ULM|Louisiana–Monroe|Louisiana Monroe",
+    "mid": "Akron",
+    "p4": "Kennesaw State|Kennesaw St, Missouri State|Missouri St",
+    "heisman": "North Dakota State|NDSU|North Dakota St, Sacramento State|Sac State|Sacramento St",
+    "counts": {}
+  }
 }
