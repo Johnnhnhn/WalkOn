@@ -1350,6 +1350,7 @@ sbCount();
   if(PROF.name)regAccount();
   await syncCodes();
   $("newsTxt").innerHTML=(TODAY>=VOTE_DAY)?voteBlockHtml():(NEWS_TEXT+(TODAY>=PROMO_DAY?PROMO_HTML:""));
+  grantXmas();
   if(TODAY===NO_NEWS_DAY){$("newsbox").hidden=true;$("newsl").style.display="none"}
   if(TODAY>=VOTE_DAY){attachVotePreviews();bindVoteButtons();loadMyVote();if(TODAY!==NO_NEWS_DAY)$("newsl").style.display="inline";
     if(!lsGet("wo:votepop:"+VOTE_DAY,null)){lsSet("wo:votepop:"+VOTE_DAY,1);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}}
