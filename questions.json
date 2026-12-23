@@ -1153,7 +1153,7 @@
   ],
   "2026-12-16": [
     {
-      "q": "Name a FBS or FCS school in a State That Borders the Pacific Ocean",
+      "q": "Name a school in a State That Borders the Pacific Ocean",
       "kind": "team",
       "common": "USC|Southern California|Southern Cal, UCLA|University of California Los Angeles|Los Angeles, Oregon, Washington",
       "fcs": "Stanford, California|Cal, Washington State|Washington St",
@@ -1599,9 +1599,9 @@
       "kind": "player",
       "common": "Tim Tebow|Tebow, Sam Bradford|Bradford, Carson Palmer|Palmer, Matt Leinart|Leinart",
       "fcs": "Troy Smith|Smith, Jason White|White, Mark Ingram|Ingram",
-      "mid": "Reggie Bush|Bush,",
+      "mid": "Eric Crouch|Crouch",
       "p4": "Chris Weinke|Weinke",
-      "heisman": "Eric Crouch|Crouch",
+      "heisman": "Reggie Bush|Bush",
       "counts": {}
     },
     {
@@ -1724,6 +1724,78 @@
       "mid": "Elon, Davidson, Campbell, Furman, Wofford, North Carolina A&T",
       "p4": "Gardner-Webb, Western Carolina, Charleston Southern, The Citadel, Presbyterian, North Carolina Central",
       "heisman": "South Carolina State",
+      "counts": {}
+    }
+  ],
+  "2026-12-24": [
+    {
+      "q": "Name an FBS or FCS team whose nickname is a bird of prey",
+      "kind": "team",
+      "common": "Air Force, Boston College|BC, Georgia Southern|GA Southern",
+      "fcs": "Bowling Green, Rice",
+      "mid": "Florida Atlantic|FAU, Temple",
+      "p4": "Kennesaw State|Kennesaw St",
+      "heisman": "Southern Miss|Southern Mississippi",
+      "counts": {}
+    },
+    {
+      "q": "Name a Heisman Trophy winner from the 1990s",
+      "kind": "player",
+      "common": "Eddie George|George, Danny Wuerffel|Wuerffel, Ron Dayne|Dayne, Ricky Williams|Williams",
+      "fcs": "Charlie Ward|Ward, Desmond Howard|Howard, Charles Woodson|Woodson",
+      "mid": "Ty Detmer|Detmer",
+      "p4": "Rashaan Salaam|Salaam",
+      "heisman": "Gino Torretta|Torretta",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team located in the state of Michigan",
+      "kind": "team",
+      "common": "Michigan",
+      "fcs": "Michigan State|Mich St|Michigan St",
+      "mid": "Western Michigan|WMU",
+      "p4": "Central Michigan|CMU",
+      "heisman": "Eastern Michigan|EMU",
+      "counts": {}
+    },
+    {
+      "q": "Name an SEC or Big Ten team in the Eastern time zone",
+      "kind": "team",
+      "common": "Ohio State|Ohio St|OSU, Michigan, Georgia, Penn State|Pennsylvania State|Pennsylvania St|Penn St",
+      "fcs": "Florida, Tennessee, Michigan State|Mich St|Michigan St, Rutgers",
+      "mid": "South Carolina, Kentucky, Indiana|IU",
+      "p4": "Maryland",
+      "heisman": "Purdue",
+      "counts": {}
+    },
+    {
+      "q": "Name a Big Ten team",
+      "kind": "team",
+      "common": "Ohio State|Ohio St|OSU, Michigan, USC|Southern California|Southern Cal, Penn State|Pennsylvania State|Pennsylvania St|Penn St",
+      "fcs": "Wisconsin, Nebraska|NEB, Iowa, Michigan State|Mich St|Michigan St",
+      "mid": "Oregon, UCLA|University of California Los Angeles|Los Angeles, Washington, Minnesota",
+      "p4": "Illinois, Indiana|IU, Maryland, Northwestern, Purdue",
+      "heisman": "Rutgers",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team whose nickname is the Tigers",
+      "kind": "team",
+      "common": "Auburn, Clemson",
+      "fcs": "LSU|Louisiana State|Louisiana St, Missouri|Mizzou|MIZ",
+      "mid": "Memphis",
+      "p4": "Princeton, Grambling State",
+      "heisman": "Tennessee State",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team from the state of California",
+      "kind": "team",
+      "common": "USC|Southern California|Southern Cal, UCLA|University of California Los Angeles|Los Angeles",
+      "fcs": "Stanford",
+      "mid": "California|Cal",
+      "p4": "San Diego State|SDSU|San Diego St, San Jose State|SJST|San Jose St",
+      "heisman": "Fresno State|Fresno St",
       "counts": {}
     }
   ]

@@ -185,5 +185,15 @@
     "p4": "Wyoming, Hawaii|Hawai’i, Massachusetts, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Ohio, Minnesota, California|Cal, New Mexico, Oregon, West Virginia, Wisconsin, North Carolina|UNC, South Carolina",
     "heisman": "Delaware",
     "counts": {}
+  },
+  "2026-12-24": {
+    "q": "Name an FBS or FCS team whose school name starts with 'North'",
+    "kind": "team",
+    "common": "North Carolina|UNC, Northwestern",
+    "fcs": "North Texas|UNT, Northern Illinois|NIU",
+    "mid": "North Dakota State|NDSU|North Dakota St, Northern Iowa",
+    "p4": "North Dakota, Northern Arizona, North Alabama, North Carolina A&T, North Carolina Central",
+    "heisman": "Northern Colorado",
+    "counts": {}
   }
 }
