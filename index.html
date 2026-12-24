@@ -864,12 +864,17 @@ function attachSkinPreviews(){
     }catch(e){}
   });
 }
-function skinsTab(msg){
+const SKIN_TABS={"Streaks":["classic","ucf","isu","usa","tamu","aub","oregon","miami"],"High Scores":["tcu","iowa","scblack"],"Promo Codes":["fiu","gt","unc","samford","olemiss","oregony"],"Special":["fl","af","oregonbs","nd","xmas"]};
+let SKIN_TAB="Streaks";
+function skinsTab(msg,tab){
   setTopBack(true);
-  const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
+  if(tab)SKIN_TAB=tab;
+  const tabs=`<div class="row" style="flex-wrap:wrap;gap:6px;margin:6px 0">${Object.keys(SKIN_TABS).map(n=>`<button class="go sm" data-st="${n}" style="${n===SKIN_TAB?"":"opacity:.55"}">${n.toUpperCase()}</button>`).join("")}</div>`;
+  const sk=Object.entries(SKINS).filter(([k])=>SKIN_TABS[SKIN_TAB].includes(k)).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
     return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}<small>${v.freeFrom?"free for everyone":v.xmas?"unlocks automatically on Dec 24 or 25":v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small></div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
-  $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
+  $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${tabs}${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
   attachSkinPreviews();
+  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>skinsTab("",b.dataset.st));
   document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
     if(!PROF.name){$("pm").textContent="Save a display name first.";return}
     PROF.skin=b.dataset.s;saveProf();skinsTab("Skin equipped.");
