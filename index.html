@@ -882,7 +882,7 @@ function nyDecorate(){
 
 /* ---- direct links: /game /redshirt /howtoplaydaily /howtoplayredshirt /about /promo ---- */
 function openRoute(){
-  const p=location.pathname.replace(/\/+$/,'').toLowerCase();
+  const p=(window.FORCE_ROUTE||location.pathname).replace(/\/+$/,'').toLowerCase();
   const map={"/game":"sbtn","/redshirt":"rsb","/howtoplaydaily":"hw","/howtoplayredshirt":"hr","/promo":"codeb","/about":"about"};
   const id=map[p]; if(!id) return;
   setTimeout(()=>{
@@ -891,6 +891,21 @@ function openRoute(){
   },900);
 }
 openRoute();
+
+/* ---- buttons with their own page: a real click opens that page's link ---- */
+const PAGE_LINKS=[["#sbtn","/game"],["#rsb","/redshirt"],["#hw","/howtoplaydaily"],["#hr","/howtoplayredshirt"],["#codeb","/promo"],[".seo-bio summary","/about"]];
+document.addEventListener("click",e=>{
+  if(!e.isTrusted) return;
+  for(const [sel,path] of PAGE_LINKS){
+    const el=e.target.closest(sel);
+    if(!el) continue;
+    const here=(window.FORCE_ROUTE||location.pathname).replace(/\/+$/,"").toLowerCase();
+    if(here===path) return;
+    e.preventDefault(); e.stopPropagation();
+    location.href=path;
+    return;
+  }
+},true);
 const NEWS_TEXT="We Need YOUR HELP to spread Walk-On. If you make one social media post (YouTube, TikTok, Instagram, Reddit) and provide a valid link to it, we will give you the rare Notre Dame Color Rush Uniform along with the FIU Color Rush, Georgia Tech and UNC!<br><br>If you would like to do this, please click on the Notre Dame uniform in your profile and then click ATTACH LINK. Once we approve it, the skins are yours.<br><br>Please help spread this game!<br><br>Thank you so much - Finn920 :P";
 function openLinkPopup(){
   $("lkIn").value="";$("lkMsg").textContent="";$("linkpop").hidden=false;
