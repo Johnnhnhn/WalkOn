@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Walk On · The Daily College Football Trivia Game</title>
+<title>Walk On · The Daily College Football Game</title>
 <meta name="description" content="Walk On is the daily college football trivia game. Seven questions, 25 seconds each, and the rarest answers score the most points. Free to play.">
 <meta property="og:title" content="Walk On · The Daily College Football Game">
 <meta property="og:description" content="Seven questions a day. The rarest answers score the most points. Free to play.">
@@ -12,9 +12,9 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://walkoncfb.com/">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 <style>
 :root{box-sizing:border-box;--ink:#0c2340;--mute:#4d5c75;--line:rgba(12,35,64,.18);--acc:#e8661c;--chip:rgba(12,35,64,.08);--glass:rgba(255,255,255,.9);--bg:#0c2340;--ch:260px}
@@ -134,7 +134,7 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .ny-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 #nyfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 @media (max-width:700px){
-  body.ny #nyfx{background:url("ny-mobile-bg.png") center top/cover no-repeat}
+  body.ny #nyfx{background:url("/ny-mobile-bg.png") center top/cover no-repeat}
   body.ny #nyfx>*:not(.ny-line){display:none}
   body.ny #nyfx>.ny-line{display:block;top:2.2%;font-size:10px}
 }
@@ -879,6 +879,18 @@ function nyDecorate(){
   h+='<div class="skyn"></div><div class="moon"></div><div class="ny-line">HAPPY NEW YEAR 2027</div>';
   L.id="nyfx"; L.innerHTML=h; document.getElementById("c").after(L);
 }
+
+/* ---- direct links: /game /redshirt /howtoplaydaily /howtoplayredshirt /about /promo ---- */
+function openRoute(){
+  const p=location.pathname.replace(/\/+$/,'').toLowerCase();
+  const map={"/game":"sbtn","/redshirt":"rsb","/howtoplaydaily":"hw","/howtoplayredshirt":"hr","/promo":"codeb","/about":"about"};
+  const id=map[p]; if(!id) return;
+  setTimeout(()=>{
+    if(id==="about"){ const d=document.querySelector(".seo-bio"); if(d) d.open=true; return; }
+    const el=document.getElementById(id); if(el) el.click();
+  },900);
+}
+openRoute();
 const NEWS_TEXT="We Need YOUR HELP to spread Walk-On. If you make one social media post (YouTube, TikTok, Instagram, Reddit) and provide a valid link to it, we will give you the rare Notre Dame Color Rush Uniform along with the FIU Color Rush, Georgia Tech and UNC!<br><br>If you would like to do this, please click on the Notre Dame uniform in your profile and then click ATTACH LINK. Once we approve it, the skins are yours.<br><br>Please help spread this game!<br><br>Thank you so much - Finn920 :P";
 function openLinkPopup(){
   $("lkIn").value="";$("lkMsg").textContent="";$("linkpop").hidden=false;
@@ -1412,7 +1424,7 @@ sbCount();
 (async()=>{
   try{if(window.claude&&claude.use)DB=await claude.use("db")}catch(e){DB=null}
   if(DB){try{const s=await DB.collection("days").get();s.docs.forEach(d=>{const v=d.data();if(v&&v.qs)DBDAYS[d.id]=v.qs});const keep=CUR?null:PLAY;loadDay(keep);startLabel()}catch(e){}}
-  try{const rr=await fetch("redshirt.json",{cache:"no-store"});if(rr.ok){const j=await rr.json();Object.keys(j).forEach(k=>{RS_DAYS[k]=j[k]})}}catch(e){}
+  try{const rr=await fetch("/redshirt.json",{cache:"no-store"});if(rr.ok){const j=await rr.json();Object.keys(j).forEach(k=>{RS_DAYS[k]=j[k]})}}catch(e){}
   if(PROF.name)regAccount();
   await syncCodes();
   $("newsTxt").innerHTML="";
@@ -1426,8 +1438,8 @@ sbCount();
   let nstart=lsGet("wo:newsstart",null);
   if(!nstart){nstart=Date.now();lsSet("wo:newsstart",nstart);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}
   if(Date.now()-nstart<NEWS_DAYS&&TODAY!==NO_NEWS_DAY)$("newsl").style.display="inline";
-  try{const tr=await fetch("teams.json",{cache:"no-store"});if(tr.ok){FBS_TEAMS=(await tr.json()).teams}}catch(e){}
-  try{const r=await fetch("questions.json",{cache:"no-store"});if(!r.ok)throw new Error("file returned HTTP "+r.status);const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}catch(e){QERR=String(e.message||e);startLabel()}
+  try{const tr=await fetch("/teams.json",{cache:"no-store"});if(tr.ok){FBS_TEAMS=(await tr.json()).teams}}catch(e){}
+  try{const r=await fetch("/questions.json",{cache:"no-store"});if(!r.ok)throw new Error("file returned HTTP "+r.status);const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}catch(e){QERR=String(e.message||e);startLabel()}
 })();
 </script>
 </body>
