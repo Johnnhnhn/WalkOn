@@ -231,6 +231,7 @@ const SKINS={
  olemiss:{name:"Ole Miss Red",need:0,code:"olemiss",edge:true,edgeC:"#c8102e",H:"#1a2b55",h:"#2c4475",M:"#c9ced8",J:"#c8102e",j:"#c8102e",N:"#ffffff",P:"#ffffff",S:"#c8102e",K:"#15171c"},
  oregony:{name:"Oregon Yellow",need:0,code:"oregony",shoulderBlack:true,H:"#111111",h:"#2a2a2a",M:"#2a2a2a",J:"#f5d800",j:"#f5d800",P:"#f5d800",S:"#111111",K:"#111111",N:"#111111"},
  nd:{name:"Notre Dame Color Rush",need:0,code:"nd",edge:true,edgeC:"#d4a72c",emblem:true,H:"#d4a72c",h:"#f0cf6a",M:"#ffffff",J:"#23a552",j:"#23a552",N:"#ffffff",P:"#23a552",S:"#23a552",K:"#15171c"},
+ ny27:{name:"2027 New Year",need:0,code:"ny27",ny27:true,chest27:true,helmStripe:"#ffd34d",sleeveStripe:[[6,8],"#0d1526"],legStripe:"#ffd34d",H:"#0d1526",h:"#1f3360",M:"#0d1526",J:"#f7f5ee",j:"#f7f5ee",N:"#f7f5ee",P:"#0d1526",S:"#ffd34d",K:"#0d1526"},
  xmas:{name:"Christmas",need:0,code:"xmas",xmas:true,tinsel:[3,6,9],tinselC:"#c0c6cf",topStar:true,tree:true,H:"#1f7a3a",h:"#2f9a50",M:"#c9ced8",J:"#c8102e",j:"#c8102e",N:"#ffffff",P:"#1f7a3a",S:"#c8102e",K:"#111111"}
 };
 function skinUnlocked(k,v){
@@ -386,8 +387,15 @@ const UPPER=[
 "jjjJJJJJJJJjjj","jjJJJJJJJJJJjj","AjJJJNNJJJJjA.","AjJJJNNNNJJjA.","AAJJJNNJJJJjAA","AAJJJJJJJJJJAA","..JJJJJJJJJJ.."];
 const LEG_A=["..PPPPPPPPPP..","..PPPPPPPPPP..",".PPP.PPPPPP.PP","...PPP..PPP...","...SSS..SSS...","..KKKK..KKKK.."];
 const LEG_B=["..PPPPPPPPPP..","..PPPPPPPPPP..","..PPPP....PPP.","..PPP....PPP..","..SSS....SSS..",".KKKK....KKKK."];
+const NY27_GOLD=new Set(["9,3","9,4","9,5","10,5","11,3","11,4","11,5","12,3","13,3","13,4","13,5","10,7","10,8","10,9","11,9","12,9","13,9","14,9"]);
 function voteFx(sk,ch,r,c,ox,oy,sc){
   const x=ox+c*sc,y=oy+r*sc;
+  if(sk.chest27&&r>=9&&r<=14&&c>=2&&c<=11&&(ch==="J"||ch==="j"||ch==="N")){
+    const g=(rr,cc)=>NY27_GOLD.has(rr+","+cc);
+    let col=((r+c)%2===0)?"#e2e0d6":"#f7f5ee";
+    if(g(r,c)) col="#ffd34d"; else if(g(r-1,c-1)||g(r,c-1)||g(r-1,c)) col="#0d1526";
+    R(x,y,sc,sc,col);
+  }
   if(sk.shoulderBlack&&((r===9||r===10)&&ch==="j"||r===9&&ch==="J"))R(x,y,sc,sc,"#111111");
   if(sk.tinsel&&(ch==="J"||ch==="j")&&sk.tinsel.includes(r))R(x,y,sc,sc,sk.tinselC);
   if(sk.tree&&(ch==="H"||ch==="h")&&r===2&&c>=5&&c<=9)R(x,y,sc,sc,"#0f5a2a");
@@ -487,6 +495,12 @@ function frame(){
   drawCel();
 }
 let CEL=[],CEL_END=0,celT=null;
+function grantNy27(){
+  if(TODAY!=="2026-12-31"&&TODAY!=="2027-01-01")return;
+  if((PROF.codes||[]).includes("ny27"))return;
+  PROF.codes=[...(PROF.codes||[]),"ny27"];saveProf();
+  setTimeout(()=>celebrate(["2027 New Year"]),900);
+}
 function grantXmas(){
   if(TODAY!=="2026-12-24"&&TODAY!=="2026-12-25")return;
   if((PROF.codes||[]).includes("xmas"))return;
@@ -758,7 +772,7 @@ async function loadProfileExtras(){
 function profTab(msg){
   setTopBack(true);
   const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
-    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}${(v.score||v.need>0||v.code==="nd"||v.xmas)?`<small>${v.freeFrom?"free for everyone":v.xmas?"unlocks automatically on Dec 24 or 25":v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small>`:""}</div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
+    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}${(v.score||v.need>0||v.code==="nd"||v.xmas||v.ny27)?`<small>${v.ny27?"Unlocks for Free on Dec. 31 or Jan. 1":v.freeFrom?"free for everyone":v.xmas?"unlocks automatically on Dec 24 or 25":v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small>`:""}</div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
   const tm=PROF.team?teamOf(PROF.team):null;
   const p=tm?tm.primary:"#000000",s=tm?tm.secondary:"#000000";
   const ink=tm?bannerInk(p,s):{c:"#fff",sh:"2px 2px 0 #000"};
@@ -882,7 +896,8 @@ function nyDecorate(){
 
 /* ---- direct links: /game /redshirt /howtoplaydaily /howtoplayredshirt /about /promo ---- */
 function openRoute(){
-  const p=(window.FORCE_ROUTE||location.pathname).replace(/\/+$/,'').toLowerCase();
+  const goQ=new URLSearchParams(location.search).get("go");
+  const p=(goQ?"/"+goQ:(window.FORCE_ROUTE||location.pathname)).replace(/\/+$/,'').toLowerCase();
   const map={"/game":"sbtn","/redshirt":"rsb","/howtoplaydaily":"hw","/howtoplayredshirt":"hr","/promo":"codeb","/about":"about"};
   const id=map[p]; if(!id) return;
   setTimeout(()=>{
@@ -944,14 +959,14 @@ function attachSkinPreviews(){
     }catch(e){}
   });
 }
-const SKIN_TABS={"Streaks":["classic","ucf","isu","usa","tamu","aub","oregon","miami"],"High Scores":["tcu","iowa","scblack"],"Promo Codes":["fiu","gt","unc","samford","olemiss","oregony"],"Special":["fl","af","oregonbs","nd","xmas"]};
+const SKIN_TABS={"Streaks":["classic","ucf","isu","usa","tamu","aub","oregon","miami"],"High Scores":["tcu","iowa","scblack"],"Promo Codes":["fiu","gt","unc","samford","olemiss","oregony"],"Special":["fl","af","oregonbs","nd","xmas","ny27"]};
 let SKIN_TAB="Streaks";
 function skinsTab(msg,tab){
   setTopBack(true);
   if(tab)SKIN_TAB=tab;
   const tabs=`<div class="row" style="flex-wrap:wrap;gap:6px;margin:6px 0">${Object.keys(SKIN_TABS).map(n=>`<button class="go sm" data-st="${n}" style="${n===SKIN_TAB?"":"opacity:.55"}">${n.toUpperCase()}</button>`).join("")}</div>`;
-  const sk=Object.entries(SKINS).filter(([k])=>SKIN_TABS[SKIN_TAB].includes(k)).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
-    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}${(v.score||v.need>0||v.code==="nd"||v.xmas)?`<small>${v.freeFrom?"free for everyone":v.xmas?"unlocks automatically on Dec 24 or 25":v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small>`:""}</div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
+  const sk=Object.entries(SKINS).filter(([k,v])=>SKIN_TABS[SKIN_TAB].includes(k)&&!(v.xmas&&!skinUnlocked(k,v))).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
+    return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}${(v.score||v.need>0||v.code==="nd"||v.xmas||v.ny27)?`<small>${v.ny27?"Unlocks for Free on Dec. 31 or Jan. 1":v.freeFrom?"free for everyone":v.xmas?"unlocks automatically on Dec 24 or 25":v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small>`:""}</div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
   $("tc").innerHTML=`<div class="sub">SKINS · your best streak: ${PROF.best||0}</div>${tabs}${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}${sk}<div class="msg" id="pm">${msg||""}</div>`;
   attachSkinPreviews();
   document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>skinsTab("",b.dataset.st));
@@ -1444,6 +1459,7 @@ sbCount();
   await syncCodes();
   $("newsTxt").innerHTML="";
   grantXmas();
+  grantNy27();
   nyDecorate();
   if(TODAY===NO_NEWS_DAY){$("newsbox").hidden=true;$("newsl").style.display="none"}
   if(TODAY>=VOTE_DAY){attachVotePreviews();bindVoteButtons();loadMyVote();if(TODAY!==NO_NEWS_DAY)$("newsl").style.display="inline";
