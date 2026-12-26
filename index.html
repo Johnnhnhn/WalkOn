@@ -903,11 +903,12 @@ function openRoute(){
   setTimeout(()=>{
     if(id==="about"){ const d=document.querySelector(".seo-bio"); if(d) d.open=true; return; }
     const el=document.getElementById(id); if(el) el.click();
+    history.replaceState({},"",p+"/");
   },900);
 }
 openRoute();
 
-/* ---- buttons with their own page: a real click opens that page's link ---- */
+/* ---- buttons with their own page: open it in place and show the clean address ---- */
 const PAGE_LINKS=[["#sbtn","/game"],["#rsb","/redshirt"],["#hw","/howtoplaydaily"],["#hr","/howtoplayredshirt"],["#codeb","/promo"],[".seo-bio summary","/about"]];
 document.addEventListener("click",e=>{
   if(!e.isTrusted) return;
@@ -917,7 +918,9 @@ document.addEventListener("click",e=>{
     const here=(window.FORCE_ROUTE||location.pathname).replace(/\/+$/,"").toLowerCase();
     if(here===path) return;
     e.preventDefault(); e.stopPropagation();
-    location.href=path;
+    history.pushState({},"",path+"/");
+    if(sel===".seo-bio summary"){ const d=document.querySelector(".seo-bio"); if(d) d.open=true; }
+    else el.click();
     return;
   }
 },true);
