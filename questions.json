@@ -1810,5 +1810,77 @@
       "heisman": "Merry Christmas",
       "counts": {}
     }
+  ],
+  "2026-12-26": [
+    {
+      "q": "Name a FBS school whose stadium is named after a former coach",
+      "kind": "team",
+      "common": "Alabama|Bama, Ole Miss|Mississippi, Tennessee, Texas",
+      "fcs": "Georgia Tech|GT, Auburn, Army, Kansas State|K-State|Kansas St|K St|K state",
+      "mid": "Duke, Appalachian State|App State|App St|Appalachian St, BYU|Brigham Young, Louisiana Tech|La tech",
+      "p4": "Central Michigan|CMU, Eastern Michigan|EMU, Ohio",
+      "heisman": "Bowling Green",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team whose nickname is an animal",
+      "kind": "team",
+      "common": "Florida, Georgia, Auburn, Clemson, LSU|Louisiana State|Louisiana St, Michigan",
+      "fcs": "Oregon, Texas, Iowa, Kentucky, Arizona, Arkansas",
+      "mid": "Ball State|Ball St, Baylor, Boise State|Boise|Boise St, Boston College|BC, Buffalo, BYU|Brigham Young, Cincinnati|Cinci, Colorado State|Colorado St, FIU|Florida International, Houston, Louisville, Memphis, Minnesota, Nevada, Ohio, Pittsburgh|Pitt, Rice, Sam Houston|Sam Houston State|Sam Houston St|SHTU",
+      "p4": "Air Force, Arkansas State|ARKST, Bowling Green, California|Cal, Coastal Carolina|Coastal, Colorado, Delaware, Eastern Michigan|EMU, Florida Atlantic|FAU, Fresno State|Fresno St, Georgia Southern|GA Southern, Georgia State|Georgia St, Georgia Tech|GT, Kansas|KU, Kansas State|K-State|Kansas St|K St|K state, Kennesaw State|Kennesaw St, Louisiana Tech|La tech, Maryland, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Mississippi State|MSST|Mississippi St, Missouri|Mizzou|MIZ, Missouri State|Missouri St, NC State|NCST|North Carolina State|North Carolina St, New Mexico, North Dakota State|NDSU|North Dakota St, Northern Illinois|NIU, Northwestern, Oregon State|Oregon St, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Sacramento State|Sacramento St|SAC State|SACST, SMU|Southern Methodist, South Alabama|USA, South Carolina, South Florida|USF, Southern Miss|Southern Mississippi, TCU|Texas Christian, Temple, Texas State|Texas St|TXST, UCLA|University of California Los Angeles|Los Angeles, UConn|Conneiticut|University of Connecticut, Louisiana–Monroe|ULM|Louisiana Monroe, UTSA|university of texas san antonio|San Antonio, Washington, Washington State|Washington St, Western Michigan|WMU, Wisconsin",
+      "heisman": "Jacksonville State|Jacksonville St|J-State|J st|J State",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team whose nickname is not an animal",
+      "kind": "team",
+      "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Notre Dame, Oklahoma",
+      "fcs": "Nebraska|NEB, Tennessee, Oklahoma State|OKST|Oklahoma St, USC|Southern California|Southern Cal, Syracuse, Virginia|UVA",
+      "mid": "Army, Navy, Michigan State|Mich St|Michigan St, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Texas Tech|Tx Tech, Toledo, Troy, Tulane, Tulsa, UCF|University of Central Florida|Central Florida, Utah, Wake Forest|Wake, West Virginia, Wyoming",
+      "p4": "Akron, Appalachian State|App State|App St|Appalachian St, Arizona State|Arizona St|ASU, Central Michigan|CMU, Charlotte, Duke, East Carolina|ECU, Florida State|FSU, Hawaii|Hawai’i, Illinois, Indiana|IU, Iowa State|ISU, James Madison|JMU, Kent State|Kent St, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Marshall, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, New Mexico State|NMST|New Mexico St, North Carolina|UNC, North Texas|UNT, Old Dominion|ODU, Ole Miss|Mississippi, Purdue, Rutgers, San Diego State|SDSU|San Diego St, San Jose State|SJST|San Jose St, Stanford, UAB|University of Alabama at Birmingham|Alabama Birmingham|Alabama-Birmingham, UMass|Massachusetts|University of Massachusetts, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, Utah State|Utah St, UTEP|University of Texas El Paso|Texas El Paso|El Paso, Vanderbilt|Vandy, Virginia Tech|Va Tech|VT, Western Kentucky|WKU",
+      "heisman": "Liberty",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team whose nickname has a colour in it",
+      "kind": "team",
+      "common": "Alabama|Bama, Minnesota, Duke, Rutgers",
+      "fcs": "Syracuse, Texas Tech|Tx Tech, Kent State|Kent St, Southern Miss|Southern Mississippi",
+      "mid": "Army, California|Cal, Delaware, Tulsa",
+      "p4": "Arkansas State|ARKST, Georgia Tech|GT, Hawaii|Hawai’i, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, North Texas|UNT, Tulane",
+      "heisman": "Stanford",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team located in a state capital",
+      "kind": "team",
+      "common": "Florida State|FSU, LSU|Louisiana State|Louisiana St, Ohio State|Ohio St|OSU, Texas",
+      "fcs": "Nebraska|NEB, Utah, Wisconsin, South Carolina",
+      "mid": "Boise State|Boise|Boise St, Georgia Tech|GT, Georgia State|Georgia St, NC State|NCST|North Carolina State|North Carolina St",
+      "p4": "Navy, Sacramento State|Sacramento St|SAC State|SACST, Vanderbilt|Vandy",
+      "heisman": "Hawaii|Hawai’i",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS school whose name starts with B",
+      "kind": "team",
+      "common": "Baylor, BYU|Brigham Young, Boston College|BC, Boise State|Boise|Boise St",
+      "fcs": "Bowling Green, Buffalo, Ball State|Ball St, Brown",
+      "mid": "Bethune–Cookman, Bryant",
+      "p4": "Bucknell",
+      "heisman": "Butler",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team to win a CFP game",
+      "kind": "team",
+      "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Georgia, Michigan",
+      "fcs": "Notre Dame, Texas, Clemson, LSU|Louisiana State|Louisiana St",
+      "mid": "Oregon, Ole Miss|Mississippi, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Iowa",
+      "p4": "BYU|Brigham Young, Indiana|IU, TCU|Texas Christian",
+      "heisman": "Penn State|Pennsylvania State|Pennsylvania St|Penn St",
+      "counts": {}
+    }
   ]
 }

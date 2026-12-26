@@ -205,5 +205,15 @@
     "p4": "",
     "heisman": "Merry Christmas",
     "counts": {}
+  },
+  "2026-12-26": {
+    "q": "Name a school that has at some point been a member of the SEC or PAC-12",
+    "kind": "team",
+    "common": "Alabama|Bama, Georgia, LSU|Louisiana State|Louisiana St, Tennessee",
+    "fcs": "Oregon, USC|Southern California|Southern Cal, Arizona, Florida",
+    "mid": "Texas, Oklahoma, Kentucky, Washington, Utah, Missouri|Mizzou|MIZ, Colorado, Stanford",
+    "p4": "Arizona State|Arizona St|ASU, Arkansas, Auburn, Boise State|Boise|Boise St, California|Cal, Colorado State|Colorado St, Fresno State|Fresno St, Georgia Tech|GT, Gonzaga, Idaho, Mississippi State|MSST|Mississippi St, Montana, Ole Miss|Mississippi, Oregon State|Oregon St, San Diego State|SDSU|San Diego St, South Carolina, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Texas State|Texas St|TXST, Tulane, UCLA|University of California Los Angeles|Los Angeles, Utah State|Utah St, Vanderbilt|Vandy, Washington State|Washington St",
+    "heisman": "Sewanee",
+    "counts": {}
   }
 }
