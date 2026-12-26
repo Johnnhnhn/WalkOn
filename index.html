@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Walk On · The Daily College Football Trivia Game</title>
+<title>Walk On · The Daily College Football Game</title>
 <meta name="description" content="Walk On is the daily college football trivia game. Seven questions, 25 seconds each, and the rarest answers score the most points. Free to play.">
-<meta property="og:title" content="Walk On · The Daily College Football Trivia Game">
+<meta property="og:title" content="Walk On · The Daily College Football Game">
 <meta property="og:description" content="Seven questions a day. The rarest answers score the most points. Free to play.">
 <meta property="og:image" content="https://walkoncfb.com/og-image.png">
 <meta property="og:url" content="https://walkoncfb.com/">
@@ -133,6 +133,11 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 /* ---- New Year theme (cosmetic only; shown 25 Dec to 5 Jan) ---- */
 .ny-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 #nyfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+@media (max-width:700px){
+  body.ny #nyfx{background:url("ny-mobile-bg.png") center top/cover no-repeat}
+  body.ny #nyfx>*:not(.ny-line){display:none}
+  body.ny #nyfx>.ny-line{display:block;top:2.2%;font-size:10px}
+}
 .ny-deco .moon{position:absolute;top:9%;right:11%;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#e8ebf5 60%,#c9cfdd);box-shadow:0 0 60px 20px rgba(230,236,255,.35)}
 .ny-deco .skyn{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(90deg,rgba(6,14,40,.72) 0%,rgba(6,14,40,.5) 12%,rgba(6,14,40,0) 24%,rgba(6,14,40,0) 70%,rgba(6,14,40,.5) 84%,rgba(6,14,40,.72) 100%)}
 body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 3px 0 #ffd34d,3px 3px 0 #ffd34d,6px 6px 0 #0c2340}
