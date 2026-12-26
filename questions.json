@@ -1882,5 +1882,84 @@
       "heisman": "Penn State|Pennsylvania State|Pennsylvania St|Penn St",
       "counts": {}
     }
+  ],
+  "2026-12-27": [
+    {
+      "q": "Name a FBS program whose primary stadium has a seating capacity under or equal to 35,000",
+      "kind": "team",
+      "common": "Navy, SMU|Southern Methodist, Wake Forest|Wake, Tulane, Wyoming",
+      "fcs": "Washington State|Washington St, Central Michigan|CMU, Eastern Michigan|EMU, Appalachian State|App State|App St|Appalachian St, Troy",
+      "mid": "Texas State|Texas St|TXST, Buffalo, Akron, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Bowling Green, Ohio, Kent State|Kent St, Delaware",
+      "p4": "North Texas|UNT, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, San Jose State|SJST|San Jose St, Arkansas State|ARKST, Western Michigan|WMU, Tulsa, Florida Atlantic|FAU, New Mexico State|NMST|New Mexico St, Louisiana Tech|La tech, Louisiana–Monroe|ULM|Louisiana Monroe, Nevada, Toledo, Utah State|Utah St, South Alabama|USA, Georgia Southern|GA Southern, Georgia State|Georgia St, Liberty, James Madison|JMU, Jacksonville State|Jacksonville St|J-State|J st|J State, Northern Illinois|NIU, Ball State|Ball St, Western Kentucky|WKU, Sacramento State|Sacramento St|SAC State|SACST, Coastal Carolina|Coastal, Old Dominion|ODU, FIU|Florida International, North Dakota State|NDSU|North Dakota St, Missouri State|Missouri St, UMass|Massachusetts|University of Massachusetts, Charlotte, Hawaii|Hawai’i, Sam Houston|Sam Houston State|Sam Houston St|SHTU, Kennesaw State|Kennesaw St",
+      "heisman": "Northwestern",
+      "hdesc": "Smallest Stadium in the Big 10 at 35,000",
+      "counts": {}
+    },
+    {
+      "q": "Name a quarterback who won the Heisman Trophy since 2000",
+      "kind": "player",
+      "common": "Tim Tebow|Tebow, Cam Newton|Newton, Lamar Jackson|Jackson, Joe Burrow|Burrow",
+      "fcs": "Carson Palmer|Palmer, Johnny Manziel|Manziel, Bryce Young|Young, Caleb Williams|Williams",
+      "mid": "Jameis Winston|Winston, Baker Mayfield|Mayfield, Kyler Murray|Murray, Jayden Daniels|Daniels",
+      "p4": "Chris Weinke|Weinke, Jason White|White, Matt Leinart|Leinart, Troy Smith|Smith, Sam Bradford|Bradford, Robert Griffin III|Griffin, Marcus Mariota|Mariota, Fernando Mendoza|Mendoza",
+      "heisman": "Eric Crouch|Crouch",
+      "hdesc": "He won the Heisman at Nebraska in 2001",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team with a bird mascot that is NOT an eagle, owl, or falcon",
+      "kind": "team",
+      "common": "Iowa, Kansas|KU, Oregon, South Carolina",
+      "fcs": "Louisville, Ball State|Ball St",
+      "mid": "Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Delaware",
+      "p4": "Coastal Carolina|Coastal, Louisiana–Monroe|ULM|Louisiana Monroe",
+      "heisman": "UTSA|university of texas san antonio|San Antonio",
+      "hdesc": "The Roadrunner Mascot was chosen in '77 after a Student Poll",
+      "counts": {}
+    },
+    {
+      "q": "Name a current FBS head coach who previously played in the NFL",
+      "kind": "player",
+      "common": "Deion Sanders|Sanders, Eddie George|George",
+      "fcs": "Jeff Brohm|Brohm, Scott Frost|Frost",
+      "mid": "Brian Hartline|Hartline",
+      "p4": "Timmy Chang|Chang",
+      "heisman": "Philip Rivers|Rivers",
+      "hdesc": "Player for the Colts and Chargers, then Coach St. Michael CHS. Took the NCST job last month",
+      "counts": {}
+    },
+    {
+      "q": "Name a Bowl Game that is NOT one of the New Year's Six (Rose, Sugar, Orange, Cotton, Fiesta, Peach)",
+      "kind": "team",
+      "common": "Alamo Bowl, Citrus Bowl, Gator Bowl, Holiday Bowl, Sun Bowl, Liberty Bowl",
+      "fcs": "Texas Bowl, Las Vegas Bowl, Music City Bowl, Armed Forces Bowl, Independence Bowl, Birmingham Bowl, Military Bowl, Pinstripe Bowl",
+      "mid": "Arizona Bowl, Boca Raton Bowl, Cactus Bowl, Cure Bowl, Gasparilla Bowl, Fenway Bowl, Frisco Bowl, New Orleans Bowl",
+      "p4": "Duke's Mayo Bowl, Famous Idaho Potato Bowl, First Responder Bowl, Frisco Football Classic, Hawaiʻi Bowl, Myrtle Beach Bowl, New Mexico Bowl, Poinsettia Bowl, Pop-Tarts Bowl, Puerto Rico Bowl, ReliaQuest Bowl, Salute to Veterans Bowl, San Juan Bowl",
+      "heisman": "68 Ventures Bowl",
+      "hdesc": "One of the Newest Bowl Games, Held in Mobile Alabama",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team whose primary colors include purple",
+      "kind": "team",
+      "common": "Clemson, LSU|Louisiana State|Louisiana St, TCU|Texas Christian",
+      "fcs": "Washington, Northwestern",
+      "mid": "Kansas State|K-State|Kansas St|K St|K state",
+      "p4": "James Madison|JMU",
+      "heisman": "East Carolina|ECU",
+      "hdesc": "The Pirates Chose Purple in 1909",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS school that is a private institution (not a public state university)",
+      "kind": "team",
+      "common": "Notre Dame, Duke, USC|Southern California|Southern Cal, Stanford",
+      "fcs": "Vanderbilt|Vandy, Baylor, Rice, Northwestern",
+      "mid": "Boston College|BC, BYU|Brigham Young, Syracuse, Wake Forest|Wake",
+      "p4": "Liberty, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, SMU|Southern Methodist, TCU|Texas Christian, Tulane",
+      "heisman": "Tulsa",
+      "hdesc": "A Private University in Oklahoma founded in 1836",
+      "counts": {}
+    }
   ]
 }
