@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Walk On · The Daily College Football Game</title>
+<title>Walk On · The Daily College Football Trivia Game</title>
 <meta name="description" content="Walk On is the daily college football trivia game. Seven questions, 25 seconds each, and the rarest answers score the most points. Free to play.">
-<meta property="og:title" content="Walk On · The Daily College Football Game">
+<meta property="og:title" content="Walk On · The Daily College Football Trivia Game">
 <meta property="og:description" content="Seven questions a day. The rarest answers score the most points. Free to play.">
 <meta property="og:image" content="https://walkoncfb.com/og-image.png">
 <meta property="og:url" content="https://walkoncfb.com/">
@@ -129,6 +129,23 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .li>button{flex:none}
 #newsbox .pbox{max-height:82vh;overflow-y:auto}
 #newsbox,#newsl{display:none!important}
+
+/* ---- New Year theme (cosmetic only; shown 25 Dec to 5 Jan) ---- */
+.ny-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+#nyfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ny-deco .moon{position:absolute;top:9%;right:11%;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe6,#e8ebf5 60%,#c9cfdd);box-shadow:0 0 60px 20px rgba(230,236,255,.35)}
+.ny-deco .skyn{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(90deg,rgba(6,14,40,.72) 0%,rgba(6,14,40,.5) 12%,rgba(6,14,40,0) 24%,rgba(6,14,40,0) 70%,rgba(6,14,40,.5) 84%,rgba(6,14,40,.72) 100%)}
+body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 3px 0 #ffd34d,3px 3px 0 #ffd34d,6px 6px 0 #0c2340}
+.ny-deco .star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.ny-deco .fw{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,transparent 0 10px,var(--c) 11px 13px,transparent 14px);animation:boom 2.8s infinite;opacity:0}
+@keyframes boom{0%{transform:scale(.2);opacity:0}25%{opacity:1}60%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+.ny-deco .bal{position:absolute;width:62px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffcd3c 42%,#c98a10);color:#7a4a08;font:9px "Press Start 2P",monospace;display:flex;align-items:center;justify-content:center;animation:bob 4s ease-in-out infinite;box-shadow:0 0 18px rgba(255,205,60,.5)}
+.ny-deco .bal:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:#ddd}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ny-deco .cf{position:absolute;top:-4%;width:7px;height:12px;animation:fall linear infinite;opacity:.9}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(120vh) rotate(360deg)}}
+.ny-deco .ny-line{position:absolute;top:3%;left:0;right:0;text-align:center;font:12px "Press Start 2P",monospace;color:#ffd34d;text-shadow:2px 2px 0 #0b1020}
 </style>
 </head>
 <body class="pre">
@@ -841,6 +858,22 @@ async function loadVoteAdmin(){
     $("val").innerHTML=Object.keys(VOTE_LABELS).map(k=>`<div class="li"><div style="flex:1">${VOTE_LABELS[k]}</div><b>${counts[k]}</b></div>`).join("")+`<div class="li"><div style="flex:1">Total votes</div><b>${total}</b></div>`;
   }catch(e){$("val").textContent="Couldn’t load the votes. Check the database setup."}
 }
+const NY_START="2026-12-25", NY_END="2027-01-06";
+function nyOn(){return TODAY>=NY_START && TODAY<NY_END}
+function nyDecorate(){
+  const s=document.getElementById("start"); if(!s||!nyOn())return;
+  document.body.classList.add("ny");
+  const L=document.createElement("div"); L.className="ny-deco"; L.setAttribute("aria-hidden","true");
+  let h='';
+  for(let i=0;i<60;i++){ h+=`<i class="star" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*44).toFixed(1)}%;animation-delay:${(-Math.random()*3).toFixed(2)}s"></i>`; }
+  const FW=[[6,10,'#ffd34d'],[15,30,'#f0a050'],[9,20,'#78c8ff'],[3,36,'#ff78a0'],[20,8,'#78ff9a'],[24,30,'#ffd34d'],[80,8,'#f0a050'],[88,28,'#ffd34d'],[76,30,'#78c8ff'],[93,14,'#ff78a0'],[96,38,'#78ff9a'],[84,12,'#ffffff'],[48,5,'#ff78a0'],[60,4,'#ffd34d']];
+  FW.forEach((f,i)=>{ h+=`<b class="fw" style="left:${f[0]}%;top:${f[1]}%;--c:${f[2]};animation-delay:${(i*0.45).toFixed(2)}s"></b>`; });
+  h+='<span class="bal" style="left:6%;top:22%">2027</span><span class="bal" style="left:84%;top:27%">2027</span>';
+  const cols=['#ffd34d','#f0a050','#ffffff','#78c8ff','#ff78a0','#78ff9a'];
+  for(let i=0;i<70;i++){ h+=`<i class="cf" style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%cols.length]};animation-delay:${(-Math.random()*8).toFixed(2)}s;animation-duration:${(6+Math.random()*6).toFixed(1)}s"></i>`; }
+  h+='<div class="skyn"></div><div class="moon"></div><div class="ny-line">HAPPY NEW YEAR 2027</div>';
+  L.id="nyfx"; L.innerHTML=h; document.getElementById("c").after(L);
+}
 const NEWS_TEXT="We Need YOUR HELP to spread Walk-On. If you make one social media post (YouTube, TikTok, Instagram, Reddit) and provide a valid link to it, we will give you the rare Notre Dame Color Rush Uniform along with the FIU Color Rush, Georgia Tech and UNC!<br><br>If you would like to do this, please click on the Notre Dame uniform in your profile and then click ATTACH LINK. Once we approve it, the skins are yours.<br><br>Please help spread this game!<br><br>Thank you so much - Finn920 :P";
 function openLinkPopup(){
   $("lkIn").value="";$("lkMsg").textContent="";$("linkpop").hidden=false;
@@ -1379,6 +1412,7 @@ sbCount();
   await syncCodes();
   $("newsTxt").innerHTML="";
   grantXmas();
+  nyDecorate();
   if(TODAY===NO_NEWS_DAY){$("newsbox").hidden=true;$("newsl").style.display="none"}
   if(TODAY>=VOTE_DAY){attachVotePreviews();bindVoteButtons();loadMyVote();if(TODAY!==NO_NEWS_DAY)$("newsl").style.display="inline";
     if(!lsGet("wo:votepop:"+VOTE_DAY,null)){lsSet("wo:votepop:"+VOTE_DAY,1);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}}
