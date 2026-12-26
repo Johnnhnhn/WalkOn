@@ -215,5 +215,15 @@
     "p4": "Arizona State|Arizona St|ASU, Arkansas, Auburn, Boise State|Boise|Boise St, California|Cal, Colorado State|Colorado St, Fresno State|Fresno St, Georgia Tech|GT, Gonzaga, Idaho, Mississippi State|MSST|Mississippi St, Montana, Ole Miss|Mississippi, Oregon State|Oregon St, San Diego State|SDSU|San Diego St, South Carolina, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Texas State|Texas St|TXST, Tulane, UCLA|University of California Los Angeles|Los Angeles, Utah State|Utah St, Vanderbilt|Vandy, Washington State|Washington St",
     "heisman": "Sewanee",
     "counts": {}
+  },
+  "2026-12-27": {
+    "q": "Name a FBS team to reach the AP Top 25 since 2000",
+    "kind": "team",
+    "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Georgia, Michigan, Notre Dame, Texas, Oklahoma, USC|Southern California|Southern Cal, LSU|Louisiana State|Louisiana St, Clemson",
+    "fcs": "Penn State|Pennsylvania State|Pennsylvania St|Penn St, Florida State|FSU, Oregon, Tennessee, Auburn, Wisconsin, Iowa, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Nebraska|NEB",
+    "mid": "Boise State|Boise|Boise St, Oklahoma State|OKST|Oklahoma St, Ole Miss|Mississippi, Kansas State|K-State|Kansas St|K St|K state, Utah, Washington, Iowa State|ISU, Louisville, Virginia Tech|Va Tech|VT, Stanford",
+    "p4": "Air Force, Appalachian State|App State|App St|Appalachian St, Arizona, Arizona State|Arizona St|ASU, Arkansas, Army, Ball State|Ball St, Baylor, Boston College|BC, Bowling Green, BYU|Brigham Young, California|Cal, Central Michigan|CMU, Cincinnati|Cinci, Coastal Carolina|Coastal, Colorado, Colorado State|Colorado St, Duke, East Carolina|ECU, Florida, Florida Atlantic|FAU, Fresno State|Fresno St, Georgia Tech|GT, Hawaii|Hawai’i, Houston, Illinois, Indiana|IU, James Madison|JMU, Kansas|KU, Kent State|Kent St, Kentucky, Liberty, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Louisiana Tech|La tech, Marshall, Maryland, Memphis, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Michigan State|Mich St|Michigan St, Minnesota, Mississippi State|MSST|Mississippi St, Missouri|Mizzou|MIZ, Navy, NC State|NCST|North Carolina State|North Carolina St, Nevada, North Carolina|UNC, North Texas|UNT, Northwestern, Ohio, Oregon State|Oregon St, Pittsburgh|Pitt, Purdue, Rutgers, San Diego State|SDSU|San Diego St, San Jose State|SJST|San Jose St, SMU|Southern Methodist, South Carolina, South Florida|USF, Southern Miss|Southern Mississippi, Syracuse, TCU|Texas Christian, Temple, Texas Tech|Tx Tech, Toledo, Troy, Tulane, Tulsa, UCLA|University of California Los Angeles|Los Angeles, UConn|Conneiticut|University of Connecticut, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, UTSA|university of texas san antonio|San Antonio, Vanderbilt|Vandy, Virginia|UVA, Wake Forest|Wake, Washington State|Washington St, West Virginia, Western Kentucky|WKU, Western Michigan|WMU",
+    "heisman": "Northern Illinois|NIU",
+    "counts": {}
   }
 }
