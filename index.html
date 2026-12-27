@@ -128,7 +128,6 @@ pre{white-space:pre-wrap;background:var(--chip);border:1px solid var(--line);bor
 .li>div{min-width:0;overflow-wrap:anywhere}
 .li>button{flex:none}
 #newsbox .pbox{max-height:82vh;overflow-y:auto}
-#newsbox,#newsl{display:none!important}
 
 /* ---- New Year theme (cosmetic only; shown 25 Dec to 5 Jan) ---- */
 .ny-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
@@ -157,7 +156,7 @@ body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 
 <canvas id="c" aria-label="Pixel art football player running past college stadiums"></canvas>
 <div id="start">
   <div class="logo"><div class="l0">🏈</div><div class="l1">WALK</div><div class="l2">ON</div></div>
-  <div class="stag">The Daily College Football Game</div>
+  <div class="stag">The Original College Football Krillion</div>
   <div class="desc">The rarest answers get more points!</div>
   <button class="sb" id="sbtn">START</button>
   <div class="sec">
@@ -189,7 +188,7 @@ body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 
 <button id="topback">← TITLE</button>
 <div id="codepop" class="pop" hidden><div class="pbox" style="max-width:400px"><div class="pa-h">SPECIAL CODES</div><input id="codeIn" placeholder="Enter a code" style="width:100%"><div class="row" style="margin-top:8px"><button class="go sm" id="codeGo">SUBMIT</button><button class="go sm" id="codeX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="codeMsg"></div><div class="sub" style="margin-top:12px">AVAILABLE CODES</div><div class="hp" style="font-size:14px;line-height:1.7"><b>WarEagle33</b> unlocks FIU, Georgia Tech and UNC Color Rush<br><b>TyTOleMiss</b> unlocks Ole Miss Red<br><b>ENN999</b> unlocks Samford<br><b>G6</b> unlocks Oregon Yellow</div></div></div>
 <div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
-<div id="newsbox" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">NEWS</div><div class="hp" id="newsTxt"></div><div class="row" style="margin-top:12px;gap:10px"><button class="go sm" id="newsSub">SUBMIT LINK</button><button class="go sm" id="newsX" style="background:#7b818c">CLOSE</button></div></div></div>
+<div id="newsbox" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">NEWS</div><div class="hp" id="newsTxt"></div><div class="row" style="margin-top:12px;gap:10px"><button class="go sm" id="newsX" style="background:#7b818c">CLOSE</button></div></div></div>
 <div id="linkpop" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">ATTACH A LINK</div><div class="sub">Paste a link to your post (YouTube, TikTok, Instagram or Reddit).</div><input id="lkIn" placeholder="https://" style="width:100%"><div class="row" style="margin-top:8px;gap:10px"><button class="go sm" id="lkGo">SUBMIT</button><button class="go sm" id="lkX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="lkMsg"></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
@@ -924,6 +923,31 @@ document.addEventListener("click",e=>{
     return;
   }
 },true);
+function newsHtml(){
+  return `<p style="margin:0 0 12px;line-height:1.5">We Need Help Spreading Walk-On, and making it the best college football krillion game. If you would like to, please leave feedback about how to make our game better or how it is performing well. Also there is an option to attach a link to a social media post about Walk-On to earn the notre dame color rush skin. Thank You</p>
+  <div class="sub">LEAVE FEEDBACK</div>
+  <textarea id="nwfb" placeholder="Your feedback" style="width:100%;min-height:70px;font:inherit;padding:8px;border:2px solid #1b2a44;border-radius:6px"></textarea>
+  <div class="row" style="margin:6px 0 14px"><button class="go sm" id="nwfbs">SUBMIT FEEDBACK</button></div>
+  <div id="nwfbm" class="msg"></div>
+  <div class="sub">ATTACH A LINK (NOTRE DAME COLOR RUSH)</div>
+  <input id="nwlk" placeholder="Paste a YouTube, TikTok, Instagram or Reddit link" style="width:100%;padding:8px;border:2px solid #1b2a44;border-radius:6px">
+  <div class="row" style="margin:6px 0 4px"><button class="go sm" id="nwlks">SUBMIT LINK</button></div>
+  <div id="nwlkm" class="msg"></div>`;
+}
+function bindNews(){
+  $("nwfbs").onclick=()=>sendFb("news","nwfb","nwfbm","");
+  $("nwlks").onclick=submitNewsLink;
+}
+async function submitNewsLink(){
+  const v=$("nwlk").value.trim();
+  const ok=/^https?:\/\//i.test(v)&&/(youtube\.com|youtu\.be|tiktok\.com|instagram\.com|reddit\.com)/i.test(v);
+  if(!ok){$("nwlkm").textContent="Paste a full YouTube, TikTok, Instagram or Reddit link.";return}
+  if(!sbOn()){$("nwlkm").textContent="Links need the database. Try again later.";return}
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_skin_request",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,n:PROF.name||"Anonymous",lk:v})});
+    if(!r.ok)throw new Error(r.status);
+    $("nwlkm").textContent="Thanks! We'll review your link and unlock the Notre Dame skin once it's approved.";$("nwlk").value="";
+  }catch(e){$("nwlkm").textContent="Couldn’t send the link. Try again."}
+}
 const NEWS_TEXT="We Need YOUR HELP to spread Walk-On. If you make one social media post (YouTube, TikTok, Instagram, Reddit) and provide a valid link to it, we will give you the rare Notre Dame Color Rush Uniform along with the FIU Color Rush, Georgia Tech and UNC!<br><br>If you would like to do this, please click on the Notre Dame uniform in your profile and then click ATTACH LINK. Once we approve it, the skins are yours.<br><br>Please help spread this game!<br><br>Thank you so much - Finn920 :P";
 function openLinkPopup(){
   $("lkIn").value="";$("lkMsg").textContent="";$("linkpop").hidden=false;
@@ -1395,7 +1419,7 @@ $("rsb").onclick=rsOpen;
 $("topback").onclick=()=>location.reload();
 $("newsX").onclick=()=>{$("newsbox").hidden=true};
 $("newsl").onclick=e=>{e.preventDefault();$("newsbox").hidden=false};
-$("newsSub").onclick=()=>{$("newsbox").hidden=true;openLinkPopup()};
+
 $("lkX").onclick=()=>{$("linkpop").hidden=true};
 $("lkGo").onclick=()=>submitLink();
 $("profb").onclick=()=>{showStage();$("stage").classList.add("end");$("stage").innerHTML=`<div class="tabs"><button class="on">PROFILE</button></div><div id="tc"></div>`;TAB="p";profTab()};
@@ -1460,11 +1484,12 @@ sbCount();
   try{const rr=await fetch("/redshirt.json",{cache:"no-store"});if(rr.ok){const j=await rr.json();Object.keys(j).forEach(k=>{RS_DAYS[k]=j[k]})}}catch(e){}
   if(PROF.name)regAccount();
   await syncCodes();
-  $("newsTxt").innerHTML="";
+  $("newsTxt").innerHTML=newsHtml(); bindNews();
+  $("newsbox").hidden=false; $("newsl").style.display="inline";
   grantXmas();
   grantNy27();
   nyDecorate();
-  if(TODAY===NO_NEWS_DAY){$("newsbox").hidden=true;$("newsl").style.display="none"}
+
   if(TODAY>=VOTE_DAY){attachVotePreviews();bindVoteButtons();loadMyVote();if(TODAY!==NO_NEWS_DAY)$("newsl").style.display="inline";
     if(!lsGet("wo:votepop:"+VOTE_DAY,null)){lsSet("wo:votepop:"+VOTE_DAY,1);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}}
   if(TODAY>=PROMO_DAY&&!lsGet("wo:promo:"+PROMO_DAY,null)){lsSet("wo:promo:"+PROMO_DAY,1);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}
