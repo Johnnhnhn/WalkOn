@@ -1961,5 +1961,83 @@
       "hdesc": "A Private University in Oklahoma founded in 1836",
       "counts": {}
     }
+  ],
+  "2026-12-28": [
+    {
+      "q": "Name a Former FBS Team That Has Dropped Down to FCS",
+      "kind": "team",
+      "common": "Marshall, Louisiana Tech|La tech, Appalachian State|App State|App St|Appalachian St, Arkansas State|ARKST",
+      "fcs": "Furman, Holy Cross, Drake, Colgate",
+      "mid": "Western Carolina, Chattanooga, East Tennessee State, Indiana State",
+      "p4": "Brown, Columbia, Cornell, Dartmouth, Harvard, Idaho, Illinois State, McNeese, North Texas|UNT, Penn, Princeton, Richmond, Southern Illinois, The Citadel, Louisiana–Monroe|ULM|Louisiana Monroe, UT Arlington, VMI, West Texas A&M, William & Mary, Yale",
+      "heisman": "Lamar",
+      "counts": {},
+      "hdesc": "Football Program was Discontinued in the 80s, but has recently come back at the FCS level"
+    },
+    {
+      "q": "Name an FBS Team That Has Played in the Orange Bowl",
+      "kind": "team",
+      "common": "Florida State|FSU, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Clemson, Alabama|Bama",
+      "fcs": "Ohio State|Ohio St|OSU, Notre Dame, Oklahoma, Penn State|Pennsylvania State|Pennsylvania St|Penn St",
+      "mid": "Kentucky, Louisville, Cincinnati|Cinci, Tulsa",
+      "p4": "Arkansas, Auburn, Baylor, Boston College|BC, Colorado, Duke, Florida, Georgia, Georgia Tech|GT, Iowa, Kansas|KU, LSU|Louisiana State|Louisiana St, Maryland, Michigan, Michigan State|Mich St|Michigan St, Mississippi State|MSST|Mississippi St, Missouri|Mizzou|MIZ, Navy, Nebraska|NEB, North Carolina|UNC, Northern Illinois|NIU, Ole Miss|Mississippi, Oregon, Stanford, Syracuse, TCU|Texas Christian, Tennessee, Texas, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Texas Tech|Tx Tech, USC|Southern California|Southern Cal, Virginia|UVA, Virginia Tech|Va Tech|VT, Wake Forest|Wake, Washington, West Virginia, Wisconsin",
+      "heisman": "Rice",
+      "counts": {},
+      "hdesc": "Last played in 1947 and beat Tennessee 8-0"
+    },
+    {
+      "q": "Name an FBS Team That Has Had Multiple Heisman Trophy Winners",
+      "kind": "team",
+      "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Notre Dame, USC|Southern California|Southern Cal",
+      "fcs": "Oklahoma, Texas, Florida, Georgia",
+      "mid": "Army, Navy, Nebraska|NEB, Wisconsin",
+      "p4": "Colorado, Florida State|FSU, LSU|Louisiana State|Louisiana St, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Michigan, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM",
+      "heisman": "Auburn",
+      "counts": {},
+      "hdesc": "Pat Sullivan, Bo Jackson, and Cam Newton"
+    },
+    {
+      "q": "Name an FBS Team That Has Beaten a Top-5 Ranked Opponent as an Unranked Team post 2000",
+      "kind": "team",
+      "common": "Michigan, Notre Dame, USC|Southern California|Southern Cal, Oklahoma",
+      "fcs": "Florida, Clemson, Louisville, Stanford",
+      "mid": "Iowa, Arizona, Illinois, Wisconsin",
+      "p4": "Arizona State|Arizona St|ASU, Arkansas, Auburn, Baylor, Florida State|FSU, Georgia Tech|GT, Indiana|IU, Iowa State|ISU, Kansas State|K-State|Kansas St|K St|K state, Kentucky, Maryland, Michigan State|Mich St|Michigan St, Mississippi State|MSST|Mississippi St, Missouri|Mizzou|MIZ, Northern Illinois|NIU, Northwestern, Oklahoma State|OKST|Oklahoma St, Oregon State|Oregon St, Pittsburgh|Pitt, Purdue, South Carolina, Syracuse, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, UCF|University of Central Florida|Central Florida, Vanderbilt|Vandy",
+      "heisman": "NC State|NCST|North Carolina State|North Carolina St",
+      "counts": {},
+      "hdesc": "beat #3 FSU in 2012"
+    },
+    {
+      "q": "Name an FBS Team That Has Had a Player Selected In The First Round in the NFL Draft in 2025",
+      "kind": "team",
+      "common": "Alabama|Bama, Georgia, Ohio State|Ohio St|OSU, LSU|Louisiana State|Louisiana St",
+      "fcs": "Michigan, Texas, Oregon, Penn State|Pennsylvania State|Pennsylvania St|Penn St",
+      "mid": "Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Ole Miss|Mississippi, Tennessee, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM",
+      "p4": "Arizona, Boise State|Boise|Boise St, Colorado, Kentucky, Missouri|Mizzou|MIZ, North Carolina|UNC",
+      "heisman": "North Dakota State|NDSU|North Dakota St",
+      "counts": {},
+      "hdesc": "Greg Zabel, Selected 18th as a Guard"
+    },
+    {
+      "q": "Name a College Football Program That Has Had a 2,000-Yard Rusher",
+      "kind": "team",
+      "common": "Ohio State|Ohio St|OSU, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Texas, Wisconsin",
+      "fcs": "Alabama|Bama, Nebraska|NEB, Stanford, USC|Southern California|Southern Cal",
+      "mid": "Boston College|BC, Navy, TCU|Texas Christian, UCF|University of Central Florida|Central Florida",
+      "p4": "Boise State|Boise|Boise St, California|Cal, Colorado, UConn|Conneiticut|University of Connecticut, Indiana|IU, Iowa State|ISU, Oklahoma State|OKST|Oklahoma St, Rutgers, Texas Tech|Tx Tech, Tulane",
+      "heisman": "San Diego State|SDSU|San Diego St",
+      "counts": {},
+      "hdesc": "Pumphrey and Penny both ran for over 2000 yards in 2016 and 2017"
+    },
+    {
+      "q": "Name an FBS Team That Has Defeated a Number-One-Ranked Opponent",
+      "kind": "team",
+      "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Michigan, Notre Dame",
+      "fcs": "Oklahoma, Texas, Florida, Clemson",
+      "mid": "Oregon, LSU|Louisiana State|Louisiana St, Florida State|FSU, Penn State|Pennsylvania State|Pennsylvania St|Penn St",
+      "p4": "Air Force, Arizona, Arizona State|Arizona St|ASU, Arkansas, Army, Auburn, Baylor, Boise State|Boise|Boise St, Boston College|BC, BYU|Brigham Young, California|Cal, Colorado, Duke, Fresno State|Fresno St, Georgia, Georgia Tech|GT, Houston, Illinois, Indiana|IU, Iowa, Iowa State|ISU, Kansas|KU, Kentucky, Louisville, Maryland, Memphis, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Michigan State|Mich St|Michigan St, Minnesota, Mississippi State|MSST|Mississippi St, Navy, NC State|NCST|North Carolina State|North Carolina St, Nebraska|NEB, North Carolina|UNC, Northwestern, Oklahoma State|OKST|Oklahoma St, Ole Miss|Mississippi, Oregon State|Oregon St, Pittsburgh|Pitt, Purdue, Rice, San Diego State|SDSU|San Diego St, SMU|Southern Methodist, South Carolina, Stanford, Syracuse, TCU|Texas Christian, Temple, Tennessee, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Texas Tech|Tx Tech, Tulane, Tulsa, UCLA|University of California Los Angeles|Los Angeles, USC|Southern California|Southern Cal, Vanderbilt|Vandy, Virginia|UVA, Virginia Tech|Va Tech|VT, Wake Forest|Wake, Washington, Washington State|Washington St, West Virginia, Wisconsin",
+      "heisman": "Kansas State|K-State|Kansas St|K St|K state",
+      "counts": {}
+    }
   ]
 }
