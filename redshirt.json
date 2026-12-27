@@ -225,5 +225,15 @@
     "p4": "Air Force, Appalachian State|App State|App St|Appalachian St, Arizona, Arizona State|Arizona St|ASU, Arkansas, Army, Ball State|Ball St, Baylor, Boston College|BC, Bowling Green, BYU|Brigham Young, California|Cal, Central Michigan|CMU, Cincinnati|Cinci, Coastal Carolina|Coastal, Colorado, Colorado State|Colorado St, Duke, East Carolina|ECU, Florida, Florida Atlantic|FAU, Fresno State|Fresno St, Georgia Tech|GT, Hawaii|Hawai’i, Houston, Illinois, Indiana|IU, James Madison|JMU, Kansas|KU, Kent State|Kent St, Kentucky, Liberty, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Louisiana Tech|La tech, Marshall, Maryland, Memphis, Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Michigan State|Mich St|Michigan St, Minnesota, Mississippi State|MSST|Mississippi St, Missouri|Mizzou|MIZ, Navy, NC State|NCST|North Carolina State|North Carolina St, Nevada, North Carolina|UNC, North Texas|UNT, Northwestern, Ohio, Oregon State|Oregon St, Pittsburgh|Pitt, Purdue, Rutgers, San Diego State|SDSU|San Diego St, San Jose State|SJST|San Jose St, SMU|Southern Methodist, South Carolina, South Florida|USF, Southern Miss|Southern Mississippi, Syracuse, TCU|Texas Christian, Temple, Texas Tech|Tx Tech, Toledo, Troy, Tulane, Tulsa, UCLA|University of California Los Angeles|Los Angeles, UConn|Conneiticut|University of Connecticut, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, UTSA|university of texas san antonio|San Antonio, Vanderbilt|Vandy, Virginia|UVA, Wake Forest|Wake, Washington State|Washington St, West Virginia, Western Kentucky|WKU, Western Michigan|WMU",
     "heisman": "Northern Illinois|NIU",
     "counts": {}
+  },
+  "2026-12-28": {
+    "q": "Name a FBS Program to have a player rank top-3 in heisman voting",
+    "kind": "team",
+    "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Notre Dame, Oklahoma",
+    "fcs": "USC|Southern California|Southern Cal, Texas, Georgia, LSU|Louisiana State|Louisiana St",
+    "mid": "Michigan, Florida State|FSU, Nebraska|NEB, Miami (FL)|Miami of Florida|Miami FL|Miami Florida",
+    "p4": "Arizona State|Arizona St|ASU, Arkansas, Army, Auburn, Baylor, Boise State|Boise|Boise St, Boston College|BC, BYU|Brigham Young, California|Cal, Clemson, Colorado, Florida, Georgia Tech|GT, Hawaii|Hawai’i, Houston, Illinois, Indiana|IU, Iowa, Iowa State|ISU, Kansas State|K-State|Kansas St|K St|K state, Kentucky, Louisville, Maryland, Michigan State|Mich St|Michigan St, Minnesota, Missouri|Mizzou|MIZ, Navy, North Carolina|UNC, Northern Illinois|NIU, Northwestern, Oklahoma State|OKST|Oklahoma St, Ole Miss|Mississippi, Oregon, Oregon State|Oregon St, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Pittsburgh|Pitt, Purdue, San Diego State|SDSU|San Diego St, SMU|Southern Methodist, South Carolina, Stanford, Syracuse, TCU|Texas Christian, Temple, Tennessee, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Tulsa, UCLA|University of California Los Angeles|Los Angeles, Vanderbilt|Vandy, Virginia Tech|Va Tech|VT, Wake Forest|Wake, Washington, Washington State|Washington St, West Virginia, Wisconsin",
+    "heisman": "Utah",
+    "counts": {}
   }
 }
