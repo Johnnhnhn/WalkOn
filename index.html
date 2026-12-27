@@ -172,7 +172,7 @@ body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 
   </div>
   <div class="stag" id="counts" style="opacity:.9"></div>
   <div class="stag" style="opacity:.85">7 QUESTIONS · 25 SECONDS EACH</div>
-  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="newsl" style="font-size:7px;display:none">News</a><a href="#" id="fbl" style="font-size:7px">Feedback</a><a href="#" id="codeb" style="font-size:7px">Special Codes</a></div>
+  <div class="hl"><a href="#" id="hw">How to Play Walk On Daily</a><a href="#" id="hr">How to Play Redshirt</a><a href="#" id="hofl">Hall of Fame</a><a href="#" id="newsl" style="font-size:7px;display:none">News</a><a href="#" id="fbl" style="font-size:7px">Feedback</a><a href="#" id="codeb" style="font-size:7px">Special Codes</a></div>
   <div class="stag" style="opacity:.7;font-size:8px;margin-top:6px">Made by Finn 920 :P</div>
   <details class="seo-bio" style="margin-top:10px;font-size:11px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,sans-serif">
     <summary style="cursor:pointer;list-style:none;display:inline-block;padding:4px 10px;color:#cfd6ea;text-decoration:underline">About</summary>
@@ -195,6 +195,7 @@ body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 
 <div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
 <div id="newsbox" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">NEWS</div><div class="hp" id="newsTxt"></div><div class="row" style="margin-top:12px;gap:10px"><button class="go sm" id="newsX" style="background:#7b818c">CLOSE</button></div></div></div>
 <div id="linkpop" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">ATTACH A LINK</div><div class="sub">Paste a link to your post (YouTube, TikTok, Instagram or Reddit).</div><input id="lkIn" placeholder="https://" style="width:100%"><div class="row" style="margin-top:8px;gap:10px"><button class="go sm" id="lkGo">SUBMIT</button><button class="go sm" id="lkX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="lkMsg"></div></div></div>
+<div id="hof" class="pop" hidden><div class="pbox"><div class="pa-h">HALL OF FAME</div><div class="hp" id="hofB"></div><div class="row" style="margin-top:10px"><button class="go sm" id="hofX">CLOSE</button></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
@@ -1308,6 +1309,53 @@ async function loadRsAdmin(){
     });
   }catch(e){$("rsal").textContent="Couldn’t load the Redshirt leaderboard."}
 }
+function openHof(){
+  $("hofB").innerHTML=`<p style="margin:0 0 10px;line-height:1.5">Do you think you should be in the Hall of Fame?</p>
+  <p style="margin:0 0 12px;line-height:1.5"><b>Only Ten People Can Be Selected for the Class of 2026.</b></p>
+  <div class="row" style="margin:8px 0"><button class="go" id="hofEnter">ENTER HERE</button></div>
+  <div class="sub" style="margin-top:12px">CLASS OF 2026</div><div id="hofList" class="msg">Loading…</div>`;
+  $("hof").hidden=false;
+  $("hofX").onclick=()=>$("hof").hidden=true;
+  $("hofEnter").onclick=showHofForm;
+  loadHofList();
+}
+function showHofForm(){
+  $("hofB").innerHTML=`<div class="sub">EXPLAIN YOUR CASE</div>
+  <label style="font-size:12px">Display name</label>
+  <input id="hofName" maxlength="40" value="${esc(PROF.name||"")}" style="width:100%;padding:8px;border:2px solid #1b2a44;border-radius:6px;margin:4px 0 10px">
+  <textarea id="hofCase" maxlength="800" placeholder="Explain your case" style="width:100%;min-height:120px;font:inherit;padding:8px;border:2px solid #1b2a44;border-radius:6px"></textarea>
+  <div class="row" style="margin:8px 0"><button class="go sm" id="hofSend">SUBMIT CASE</button></div>
+  <div id="hofMsg" class="msg"></div>`;
+  $("hofSend").onclick=submitHof;
+}
+async function submitHof(){
+  const n=$("hofName").value.trim(), c=$("hofCase").value.trim();
+  if(!n||!c){$("hofMsg").textContent="Add a display name and explain your case.";return}
+  if(!sbOn()){$("hofMsg").textContent="The Hall needs the database. Try again later.";return}
+  $("hofSend").disabled=true;
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/submit_hof_claim",{method:"POST",headers:sbHeaders,body:JSON.stringify({dv:DEV,n,c})});
+    if(!r.ok)throw new Error(r.status);
+    $("hofMsg").textContent="Thanks! Your case is in review.";
+  }catch(e){$("hofSend").disabled=false;$("hofMsg").textContent="Couldn’t send your case. Try again."}
+}
+async function loadHofList(){
+  if(!sbOn()){$("hofList").textContent="Inductees appear here once the database is connected.";return}
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_hof_approved",{method:"POST",headers:sbHeaders,body:"{}"});
+    if(!r.ok)throw new Error(r.status);const rows=await r.json();
+    $("hofList").innerHTML=rows.length?rows.map(x=>`<div>${esc(x.display_name)}</div>`).join(""):"No inductees yet.";
+  }catch(e){$("hofList").textContent="Couldn’t load the class."}
+}
+async function loadHofAdmin(){
+  $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">HALL OF FAME CLAIMS</div><div id="hfl" class="msg">Loading…</div>`);
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_hof_claims",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW})});
+    if(!r.ok)throw new Error(r.status);const rows=await r.json();
+    const pending=rows.filter(x=>x.status==="pending");
+    $("hfl").innerHTML=pending.length?pending.map(x=>`<div class="li"><div style="flex:1">${esc(x.display_name)}<small>${esc(x.case_text)}</small></div><button class="go sm hfa" data-id="${x.id}" style="font-size:8px;padding:6px 8px">APPROVE</button> <button class="go sm hfd" data-id="${x.id}" style="font-size:8px;padding:6px 8px;background:#7b818c">DISMISS</button></div>`).join(""):"No pending claims.";
+    const setSt=async(b,st)=>{b.disabled=true;try{const r2=await fetch(SB_URL+"/rest/v1/rpc/set_hof_status",{method:"POST",headers:sbHeaders,body:JSON.stringify({pw:ADMIN_PW,rid:+b.dataset.id,st})});if(!r2.ok)throw new Error(r2.status);b.closest(".li").remove();if(!document.querySelector(".hfa"))$("hfl").textContent="No pending claims."}catch(e){b.disabled=false;alert(st==="approved"?"Couldn’t approve. The class may already be full (10).":"Couldn’t dismiss. Check the database setup.")}};
+    document.querySelectorAll(".hfa").forEach(b=>b.onclick=()=>setSt(b,"approved"));
+    document.querySelectorAll(".hfd").forEach(b=>b.onclick=()=>setSt(b,"dismissed"));
+  }catch(e){$("hfl").textContent="Couldn’t load Hall of Fame claims. Check the database setup."}
+}
 async function loadSkinReqAdmin(){
   $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">SKIN LINK REQUESTS</div><div id="srl" class="msg">Loading…</div>`);
   try{
@@ -1353,6 +1401,7 @@ async function openLBAdmin(){
   loadSug();
   loadFbAdmin();
   loadSkinReqAdmin();
+  loadHofAdmin();
   loadVoteAdmin();
   loadRsAdmin();
   try{
@@ -1432,6 +1481,7 @@ $("rsb").onclick=rsOpen;
 $("topback").onclick=()=>location.reload();
 $("newsX").onclick=()=>{$("newsbox").hidden=true};
 $("newsl").onclick=e=>{e.preventDefault();$("newsbox").hidden=false};
+$("hofl").onclick=e=>{e.preventDefault();openHof()};
 
 $("lkX").onclick=()=>{$("linkpop").hidden=true};
 $("lkGo").onclick=()=>submitLink();
@@ -1516,5 +1566,4 @@ sbCount();
 </script>
 </body>
 </html>
-
 
