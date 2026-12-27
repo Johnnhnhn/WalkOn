@@ -790,7 +790,7 @@ function renderSkinsSub(msg,skinRows){
   $("tc").innerHTML=`<div class="tabs" style="margin-top:8px">${subTabsHtml()}</div>
   <div class="row" style="flex-wrap:wrap;gap:6px;margin:8px 0">${groups.map(g=>`<button class="go sm" data-pg="${g}" style="${g===PROF_SKIN_GROUP?"":"opacity:.55"}">${g.toUpperCase()}</button>`).join("")}</div>
   ${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}
-  <div class="sub">${PROF_SKIN_GROUP.toUpperCase()}</div>${skinRows(SKIN_TABS[PROF_SKIN_GROUP]||[])}
+  <div class="sub">${PROF_SKIN_GROUP.toUpperCase()}</div>${skinRows((SKIN_TABS[PROF_SKIN_GROUP]||[]).filter(k=>!(SKINS[k].xmas&&!skinUnlocked(k,SKINS[k]))))}
   <div class="msg" id="pm">${msg||""}</div>
   <div class="row" style="margin-top:12px"><button class="go sm" id="profBack" style="background:#7b818c">BACK</button></div>`;
   wireSubTabs();
