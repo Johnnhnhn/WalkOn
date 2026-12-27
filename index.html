@@ -155,6 +155,8 @@ body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 
 .ny-deco .cf{position:absolute;top:-4%;width:7px;height:12px;animation:fall linear infinite;opacity:.9}
 @keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(120vh) rotate(360deg)}}
 .ny-deco .ny-line{position:absolute;top:3%;left:0;right:0;text-align:center;font:12px "Press Start 2P",monospace;color:#ffd34d;text-shadow:2px 2px 0 #0b1020}
+.hof-gold{font-weight:700;background:linear-gradient(90deg,#b8860b,#ffd34d,#fff6c2,#ffd34d,#b8860b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hofshine 3s linear infinite;filter:drop-shadow(1px 1px 0 #3b2a00)}
+@keyframes hofshine{to{background-position:200% 0}}
 </style>
 </head>
 <body class="pre">
@@ -1368,9 +1370,12 @@ async function submitHof(){
   }catch(e){$("hofSend").disabled=false;$("hofMsg").textContent="Couldn’t send your case. Try again."}
 }
 async function loadHofSpots(){
-  let names=[];
-  if(sbOn()){try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_hof_approved",{method:"POST",headers:sbHeaders,body:"{}"});if(!r.ok)throw new Error(r.status);names=(await r.json()).map(x=>x.display_name)}catch(e){$("hofSpots").textContent="Couldn’t load the class.";return}}
-  $("hofSpots").innerHTML=Array.from({length:10},(_,i)=>{const nm=names[i];return `<div class="li"><div>${i+1}. ${nm?esc(nm):'<span style="opacity:.6">UNCLAIMED</span>'}</div></div>`}).join("");
+  let rows=[];
+  if(sbOn()){try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_hof_approved",{method:"POST",headers:sbHeaders,body:"{}"});if(!r.ok)throw new Error(r.status);rows=await r.json()}catch(e){$("hofSpots").textContent="Couldn’t load the class.";return}}
+  $("hofSpots").innerHTML=Array.from({length:10},(_,i)=>{const x=rows[i];
+    if(!x) return `<div class="li"><div>${i+1}. <span style="opacity:.6">UNCLAIMED</span></div></div>`;
+    return `<div class="li"><div style="flex:1">${i+1}. <span class="hof-gold">${esc(x.display_name)}</span><small>Longest streak: ${x.best_streak} · Team: ${esc(x.team||"None")} · Average score: ${x.avg_score}</small></div></div>`;
+  }).join("");
 }
 async function loadHofAdmin(){
   $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">HALL OF FAME CLAIMS</div><div id="hfl" class="msg">Loading…</div>`);
