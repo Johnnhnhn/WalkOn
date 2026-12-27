@@ -195,7 +195,6 @@ body.ny .l1,body.ny .l2{text-shadow:-3px -3px 0 #ffd34d,3px -3px 0 #ffd34d,-3px 
 <div id="fbgen" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">FEEDBACK</div><div class="sub">Tell us what you think about the game.</div><textarea id="fbgt" maxlength="500" style="width:100%;min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="go sm" id="fbgs">SEND</button><button class="go sm" id="fbgx" style="background:#7b818c">CLOSE</button></div><div class="msg" id="fbgm"></div></div></div>
 <div id="newsbox" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">NEWS</div><div class="hp" id="newsTxt"></div><div class="row" style="margin-top:12px;gap:10px"><button class="go sm" id="newsX" style="background:#7b818c">CLOSE</button></div></div></div>
 <div id="linkpop" class="pop" hidden><div class="pbox" style="max-width:460px"><div class="pa-h">ATTACH A LINK</div><div class="sub">Paste a link to your post (YouTube, TikTok, Instagram or Reddit).</div><input id="lkIn" placeholder="https://" style="width:100%"><div class="row" style="margin-top:8px;gap:10px"><button class="go sm" id="lkGo">SUBMIT</button><button class="go sm" id="lkX" style="background:#7b818c">CLOSE</button></div><div class="msg" id="lkMsg"></div></div></div>
-<div id="hof" class="pop" hidden><div class="pbox"><div class="pa-h">HALL OF FAME</div><div class="hp" id="hofB"></div><div class="row" style="margin-top:10px"><button class="go sm" id="hofX">CLOSE</button></div></div></div>
 <div id="help" class="pop" hidden><div class="pbox"><div class="pa-h" id="helpT"></div><div class="hp" id="helpB"></div><div class="row" style="margin-top:12px"><button class="go sm" id="helpX">CLOSE</button></div></div></div>
 <div id="cel" hidden><div class="cel-t">NEW SKIN UNLOCKED!</div><div class="cel-s" id="celS"></div></div>
 <script>
@@ -666,7 +665,7 @@ function done(){
   if(CUR&&S.a.length>=QS.length&&!PROF.name)showNamePopup();
 }
 function showTab(t){
-  if(t==="hof"){openHof();return}
+  if(t==="hof"){document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="hof"));hofTab();return}
   if(!$("tc"))return;TAB=t;clearInterval(cdT);
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
   ({r:resTab,l:lbTab,p:profTab,s:skinsTab,a:archiveTab,rs:()=>rsOpen(),hb:heismanTab,hub:hubTab})[t]();
@@ -1182,7 +1181,7 @@ function rsView(key){
     if(b.dataset.r==="h"){TAB="hub";hubTab();return}
     if(b.dataset.r==="p"){TAB="p";profTab();return}
     if(b.dataset.r==="s"){TAB="s";skinsTab();return}
-    if(b.dataset.r==="hof"){openHof();return}
+    if(b.dataset.r==="hof"){hofTab();return}
     b.dataset.r==="r"?rsResTab(key,rr):b.dataset.r==="l"?rsLbTab():rsArcTab();
   });
   rsResTab(key,rr);
@@ -1338,18 +1337,19 @@ async function loadRsAdmin(){
     });
   }catch(e){$("rsal").textContent="Couldn’t load the Redshirt leaderboard."}
 }
-function openHof(){
-  $("hofB").innerHTML=`<p style="margin:0 0 10px;line-height:1.5">Do you think you should be in the Hall of Fame?</p>
-  <p style="margin:0 0 12px;line-height:1.5"><b>Only Ten People Can Be Selected for the Class of 2026.</b></p>
+function hofTab(){
+  setTopBack(true);
+  $("tc").innerHTML=`<div class="sub">CLASS OF 2026</div>
+  <div class="msg">Do you think you should be in the Hall of Fame? Only Ten People Can Be Selected for the Class of 2026.</div>
   <div class="row" style="margin:8px 0"><button class="go" id="hofEnter">ENTER HERE</button></div>
-  <div class="sub" style="margin-top:12px">CLASS OF 2026</div><div id="hofList" class="msg">Loading…</div>`;
-  $("hof").hidden=false;
-  $("hofX").onclick=()=>$("hof").hidden=true;
+  <div id="hofForm"></div>
+  <div class="sub" style="margin-top:12px">THE TEN SPOTS</div>
+  <div id="hofSpots" class="msg">Loading…</div>`;
   $("hofEnter").onclick=showHofForm;
-  loadHofList();
+  loadHofSpots();
 }
 function showHofForm(){
-  $("hofB").innerHTML=`<div class="sub">EXPLAIN YOUR CASE</div>
+  $("hofForm").innerHTML=`<div class="sub">EXPLAIN YOUR CASE</div>
   <label style="font-size:12px">Display name</label>
   <input id="hofName" maxlength="40" value="${esc(PROF.name||"")}" style="width:100%;padding:8px;border:2px solid #1b2a44;border-radius:6px;margin:4px 0 10px">
   <textarea id="hofCase" maxlength="800" placeholder="Explain your case" style="width:100%;min-height:120px;font:inherit;padding:8px;border:2px solid #1b2a44;border-radius:6px"></textarea>
@@ -1367,12 +1367,10 @@ async function submitHof(){
     $("hofMsg").textContent="Thanks! Your case is in review.";
   }catch(e){$("hofSend").disabled=false;$("hofMsg").textContent="Couldn’t send your case. Try again."}
 }
-async function loadHofList(){
-  if(!sbOn()){$("hofList").textContent="Inductees appear here once the database is connected.";return}
-  try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_hof_approved",{method:"POST",headers:sbHeaders,body:"{}"});
-    if(!r.ok)throw new Error(r.status);const rows=await r.json();
-    $("hofList").innerHTML=rows.length?rows.map(x=>`<div>${esc(x.display_name)}</div>`).join(""):"No inductees yet.";
-  }catch(e){$("hofList").textContent="Couldn’t load the class."}
+async function loadHofSpots(){
+  let names=[];
+  if(sbOn()){try{const r=await fetch(SB_URL+"/rest/v1/rpc/get_hof_approved",{method:"POST",headers:sbHeaders,body:"{}"});if(!r.ok)throw new Error(r.status);names=(await r.json()).map(x=>x.display_name)}catch(e){$("hofSpots").textContent="Couldn’t load the class.";return}}
+  $("hofSpots").innerHTML=Array.from({length:10},(_,i)=>{const nm=names[i];return `<div class="li"><div>${i+1}. ${nm?esc(nm):'<span style="opacity:.6">UNCLAIMED</span>'}</div></div>`}).join("");
 }
 async function loadHofAdmin(){
   $("stage").insertAdjacentHTML("beforeend",`<div class="sub" style="margin-top:12px">HALL OF FAME CLAIMS</div><div id="hfl" class="msg">Loading…</div>`);
@@ -1510,7 +1508,7 @@ $("rsb").onclick=rsOpen;
 $("topback").onclick=()=>location.reload();
 $("newsX").onclick=()=>{$("newsbox").hidden=true};
 $("newsl").onclick=e=>{e.preventDefault();$("newsbox").hidden=false};
-$("hofl").onclick=e=>{e.preventDefault();openHof()};
+$("hofl").onclick=e=>{e.preventDefault();showStage();$("stage").classList.add("end");$("stage").innerHTML=`<div class="tabs"><button class="on">HALL OF FAME</button></div><div id="tc"></div>`;hofTab()};
 
 $("lkX").onclick=()=>{$("linkpop").hidden=true};
 $("lkGo").onclick=()=>submitLink();
