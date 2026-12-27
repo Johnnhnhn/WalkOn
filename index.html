@@ -776,14 +776,40 @@ async function loadProfileExtras(){
     set("st_mean",s.mean_rank??"–");set("st_one",s.number_ones??0);set("st_hm",s.heismans??0);set("st_days",s.days??0);
   }catch(e){}
 }
-function profTab(msg){
+let PROF_SUB="profile", PROF_SKIN_GROUP="Streaks";
+function subTabsHtml(){
+  return `<button class="${PROF_SUB==="profile"?"on":""}" data-ps="profile">PROFILE</button><button class="${PROF_SUB==="skins"?"on":""}" data-ps="skins">SKINS</button>`;
+}
+function wireSubTabs(){
+  document.querySelectorAll("[data-ps]").forEach(b=>b.onclick=()=>profTab("",b.dataset.ps));
+}
+function renderSkinsSub(msg,skinRows){
+  const groups=Object.keys(SKIN_TABS);
+  $("tc").innerHTML=`<div class="tabs" style="margin-top:8px">${subTabsHtml()}</div>
+  <div class="row" style="flex-wrap:wrap;gap:6px;margin:8px 0">${groups.map(g=>`<button class="go sm" data-pg="${g}" style="${g===PROF_SKIN_GROUP?"":"opacity:.55"}">${g.toUpperCase()}</button>`).join("")}</div>
+  ${PROF.name?"":'<div class="msg">Save a display name to wear skins.</div>'}
+  <div class="sub">${PROF_SKIN_GROUP.toUpperCase()}</div>${skinRows(SKIN_TABS[PROF_SKIN_GROUP]||[])}
+  <div class="msg" id="pm">${msg||""}</div>
+  <div class="row" style="margin-top:12px"><button class="go sm" id="profBack" style="background:#7b818c">BACK</button></div>`;
+  wireSubTabs();
+  document.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{PROF_SKIN_GROUP=b.dataset.pg;profTab("","skins")});
+  $("profBack").onclick=()=>location.reload();
+  attachSkinPreviews();
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
+    if(!PROF.name){$("pm").textContent="Save a display name first.";return}
+    PROF.skin=b.dataset.s;saveProf();profTab("Skin equipped.","skins");
+  });
+}
+function profTab(msg,sub){
   setTopBack(true);
-  const sk=Object.entries(SKINS).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
+  if(sub) PROF_SUB=sub;
+  const skinRows=keys=>Object.entries(SKINS).filter(([k])=>keys.includes(k)).map(([k,v])=>{const ok=skinUnlocked(k,v),cur=PROF.skin===k;
     return `<div class="li"><span class="skpv" data-k="${k}" style="flex:none;display:inline-block;width:48px;height:78px;margin-right:8px"></span><div>${v.name}${(v.score||v.need>0||v.code==="nd"||v.xmas||v.ny27)?`<small>${v.ny27?"Unlocks for Free on Dec. 31 or Jan. 1":v.freeFrom?"free for everyone":v.xmas?"unlocks automatically on Dec 24 or 25":v.score?"reach "+(v.score-1)+"+ points in a daily game":v.code==="nd"?"post a link to unlock":v.code==="olemiss"?"Unlockable with promo code (see news tab)":v.code?"special code":v.need?"unlocks at a "+v.need+"-day best streak":"starter skin"}</small>`:""}</div><div>${cur?"<b>WEARING</b>":ok?`<button class="go sm" data-s="${k}">WEAR</button>`:(k==="nd"?`<button class="go sm" data-link="1">ATTACH LINK</button>`:"🔒")}</div></div>`}).join("");
+  if(PROF_SUB==="skins"){renderSkinsSub(msg,skinRows);return}
   const tm=PROF.team?teamOf(PROF.team):null;
   const p=tm?tm.primary:"#000000",s=tm?tm.secondary:"#000000";
   const ink=tm?bannerInk(p,s):{c:"#fff",sh:"2px 2px 0 #000"};
-  $("tc").innerHTML=`<div class="sub">YOUR PROFILE</div>
+  $("tc").innerHTML=`<div class="tabs" style="margin-top:8px">${subTabsHtml()}</div><div class="sub">YOUR PROFILE</div>
   <div class="pbanner" style="background:linear-gradient(90deg,${p},${s});color:${ink.c};text-shadow:${ink.sh}"><div class="pnum">#<span id="jn">–</span></div><div class="pname">${esc(PROF.name||"Pick a name below")}</div>${PROF.team?`<div class="pteam">${esc(PROF.team)}${tm?" · "+esc(tm.nickname):""}</div>`:""}<div class="pbadge" id="pbadge">${badgeFor(PROF.seq)}</div></div>
   <div class="sub">DISPLAY NAME</div><div class="row" style="margin:8px 0"><input id="nm" maxlength="20" value="${esc(PROF.name||"")}" placeholder="Pick a display name"><button class="go" id="sv">SAVE</button></div>
   <div class="li"><span>Current streak</span><b>${eff(PROF)}</b></div>
@@ -799,10 +825,11 @@ function profTab(msg){
   <div class="li"><span>Mean leaderboard ranking</span><b id="st_mean">–</b></div>
   <div class="li"><span>#1 finishes</span><b id="st_one">–</b></div>
   <div class="row" style="margin:6px 0"><button class="go" id="pickTeam" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button></div>
-  <div class="sub" style="margin-top:12px">SKINS</div>${sk}
+  
   <div class="row" style="margin-top:12px"><button class="go sm" id="profBack" style="background:#7b818c">BACK</button></div>
   <div class="msg" id="pm">${msg||""}</div>`;
   $("profBack").onclick=()=>location.reload();
+  wireSubTabs();
   if($("sv"))$("sv").onclick=async()=>{
     const v=$("nm").value.trim().slice(0,20);
     if(v.length<2){$("pm").textContent="Use at least 2 characters.";return}
@@ -1566,4 +1593,3 @@ sbCount();
 </script>
 </body>
 </html>
-
