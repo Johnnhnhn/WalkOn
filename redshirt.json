@@ -235,5 +235,15 @@
     "p4": "Arizona State|Arizona St|ASU, Arkansas, Army, Auburn, Baylor, Boise State|Boise|Boise St, Boston College|BC, BYU|Brigham Young, California|Cal, Clemson, Colorado, Florida, Georgia Tech|GT, Hawaii|Hawai’i, Houston, Illinois, Indiana|IU, Iowa, Iowa State|ISU, Kansas State|K-State|Kansas St|K St|K state, Kentucky, Louisville, Maryland, Michigan State|Mich St|Michigan St, Minnesota, Missouri|Mizzou|MIZ, Navy, North Carolina|UNC, Northern Illinois|NIU, Northwestern, Oklahoma State|OKST|Oklahoma St, Ole Miss|Mississippi, Oregon, Oregon State|Oregon St, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Pittsburgh|Pitt, Purdue, San Diego State|SDSU|San Diego St, SMU|Southern Methodist, South Carolina, Stanford, Syracuse, TCU|Texas Christian, Temple, Tennessee, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Tulsa, UCLA|University of California Los Angeles|Los Angeles, Vanderbilt|Vandy, Virginia Tech|Va Tech|VT, Wake Forest|Wake, Washington, Washington State|Washington St, West Virginia, Wisconsin",
     "heisman": "Utah",
     "counts": {}
+  },
+  "2026-12-29": {
+    "q": "Name an FBS team with a two or more word nickname",
+    "kind": "team",
+    "common": "Alabama|Bama, Duke, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Notre Dame",
+    "fcs": "Georgia Tech|GT, Texas Tech|Tx Tech, Wake Forest|Wake, Old Dominion|ODU",
+    "mid": "Army, Kent State|Kent St, Tulsa, Southern Miss|Southern Mississippi",
+    "p4": "Arizona State|Arizona St|ASU, Arkansas State|ARKST, California|Cal, Delaware, Illinois, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Marshall, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, Minnesota, Nevada, North Carolina|UNC, North Dakota State|State, North Texas|UNT, TCU|Texas Christian, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas",
+    "heisman": "Rutgers",
+    "counts": {}
   }
 }
