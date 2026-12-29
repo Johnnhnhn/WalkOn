@@ -796,7 +796,7 @@ function renderSkinsSub(msg,skinRows){
   <div class="row" style="margin-top:12px"><button class="go sm" id="profBack" style="background:#7b818c">BACK</button></div>`;
   wireSubTabs();
   document.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{PROF_SKIN_GROUP=b.dataset.pg;profTab("","skins")});
-  $("profBack").onclick=()=>location.reload();
+  $("profBack").onclick=()=>goTitle();
   attachSkinPreviews();
   document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
     if(!PROF.name){$("pm").textContent="Save a display name first.";return}
@@ -831,7 +831,7 @@ function profTab(msg,sub){
   
   <div class="row" style="margin-top:12px"><button class="go sm" id="profBack" style="background:#7b818c">BACK</button></div>
   <div class="msg" id="pm">${msg||""}</div>`;
-  $("profBack").onclick=()=>location.reload();
+  $("profBack").onclick=()=>goTitle();
   wireSubTabs();
   if($("sv"))$("sv").onclick=async()=>{
     const v=$("nm").value.trim().slice(0,20);
@@ -1284,7 +1284,7 @@ async function hubTab(view){
   setTopBack(true);
   if(view) HUB_VIEW=view;
   $("tc").innerHTML=`<div class="sub">TEAM HUB</div><div class="row" style="margin:8px 0"><button class="go" id="hubPick" style="font-size:15px;padding:18px 24px;width:100%">PICK YOUR TEAM</button><button class="go sm" id="hubBack" style="background:#7b818c">BACK</button></div><div class="row" style="gap:8px;margin:6px 0"><button class="go sm" id="hubAvg" style="${HUB_VIEW==='avg'?'':'opacity:.55'}">AVERAGE SCORE</button><button class="go sm" id="hubCnt" style="${HUB_VIEW==='cnt'?'':'opacity:.55'}">PLAYER COUNT</button></div><div class="msg" id="hm">Loading…</div><div id="hl"></div>`;
-  $("hubBack").onclick=()=>location.reload();
+  $("hubBack").onclick=()=>goTitle();
   $("hubPick").onclick=()=>openTeamMap();
   $("hubAvg").onclick=()=>hubTab('avg');
   $("hubCnt").onclick=()=>hubTab('cnt');
@@ -1301,6 +1301,7 @@ async function hubTab(view){
 }
 /* ===================== admin (password protected) ===================== */
 let MENU_ON=false;
+function goTitle(){history.replaceState({},"","/");location.reload()}
 function setTopBack(on){const b=$("topback");if(b)b.style.display=on?"block":"none";MENU_ON=!!on}
 function showStage(){
   setTopBack(false);if($("start"))$("start").remove();document.body.classList.remove("pre")}
@@ -1430,7 +1431,7 @@ async function loadFbAdmin(){
 }
 async function openLBAdmin(){
   $("stage").innerHTML=`<div class="sub">REMOVE FROM LEADERBOARD · today</div><div class="msg" id="am">Loading…</div><div id="ral"></div><div class="row" style="margin-top:8px"><button class="go sm" id="axb">BACK</button></div><div class="sub" style="margin-top:12px">PLAYER-SUGGESTED ANSWERS</div><div id="sugl" class="msg">Loading…</div>`;
-  $("axb").onclick=()=>location.reload();
+  $("axb").onclick=()=>goTitle();
   loadSug();
   loadFbAdmin();
   loadSkinReqAdmin();
@@ -1471,7 +1472,7 @@ function renderAdmin(date,qs,msg){
   qs.forEach((x,i)=>{document.querySelector(`select[data-i="${i}"]`).value=x.kind||"team"});
   document.querySelectorAll("[data-d]").forEach(a=>a.onclick=e=>{e.preventDefault();renderAdmin(a.dataset.d,DBDAYS[a.dataset.d])});
   $("ald").onclick=()=>{const d=$("ad").value.trim();renderAdmin(d,DBDAYS[d]||blankQs())};
-  $("ax").onclick=()=>location.reload();
+  $("ax").onclick=()=>goTitle();
   $("asv").onclick=async()=>{
     const d=$("ad").value.trim(),qs2=readAdmin();
     if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$("am").textContent="Date must look like 2026-12-01.";return}
@@ -1511,7 +1512,7 @@ startLabel();
 $("sbtn").onclick=()=>{if(!QS.length){noQ();return}snd(523,.1,"square",.05);snd(784,.12,"square",.05,.1);showStage();S.a.length>=QS.length?done():ask()};
 $("arc").onclick=()=>{showStage();$("stage").innerHTML=`<div class="tabs"><button class="on">PAST GAMES</button></div><div id="tc"></div>`;TAB="a";archiveTab()};
 $("rsb").onclick=rsOpen;
-$("topback").onclick=()=>location.reload();
+$("topback").onclick=()=>goTitle();
 $("newsX").onclick=()=>{$("newsbox").hidden=true};
 $("newsl").onclick=e=>{e.preventDefault();$("newsbox").hidden=false};
 $("hofl").onclick=e=>{e.preventDefault();showStage();$("stage").classList.add("end");$("stage").innerHTML=`<div class="tabs"><button class="on">HALL OF FAME</button></div><div id="tc"></div>`;hofTab()};
@@ -1581,17 +1582,17 @@ sbCount();
   if(PROF.name)regAccount();
   await syncCodes();
   $("newsTxt").innerHTML=newsHtml(); bindNews();
-  $("newsbox").hidden=false; $("newsl").style.display="inline";
+  $("newsbox").hidden=true; $("newsl").style.display="inline";
   grantXmas();
   grantNy27();
   nyDecorate();
 
   if(TODAY>=VOTE_DAY){attachVotePreviews();bindVoteButtons();loadMyVote();if(TODAY!==NO_NEWS_DAY)$("newsl").style.display="inline";
-    if(!lsGet("wo:votepop:"+VOTE_DAY,null)){lsSet("wo:votepop:"+VOTE_DAY,1);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}}
-  if(TODAY>=PROMO_DAY&&!lsGet("wo:promo:"+PROMO_DAY,null)){lsSet("wo:promo:"+PROMO_DAY,1);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}
+    if(!lsGet("wo:votepop:"+VOTE_DAY,null)){lsSet("wo:votepop:"+VOTE_DAY,1);0}}
+  if(TODAY>=PROMO_DAY&&!lsGet("wo:promo:"+PROMO_DAY,null)){lsSet("wo:promo:"+PROMO_DAY,1);0}
   const NEWS_DAYS=4*24*60*60*1000;
   let nstart=lsGet("wo:newsstart",null);
-  if(!nstart){nstart=Date.now();lsSet("wo:newsstart",nstart);if(TODAY!==NO_NEWS_DAY)$("newsbox").hidden=false}
+  if(!nstart){nstart=Date.now();lsSet("wo:newsstart",nstart);0}
   if(Date.now()-nstart<NEWS_DAYS&&TODAY!==NO_NEWS_DAY)$("newsl").style.display="inline";
   try{const tr=await fetch("/teams.json",{cache:"no-store"});if(tr.ok){FBS_TEAMS=(await tr.json()).teams}}catch(e){}
   try{const r=await fetch("/questions.json",{cache:"no-store"});if(!r.ok)throw new Error("file returned HTTP "+r.status);const j=await r.json();Object.keys(j).forEach(k=>{const v=j[k];DBDAYS[k]=Array.isArray(v)?v:v.qs});loadDay(CUR?null:PLAY);startLabel()}catch(e){QERR=String(e.message||e);startLabel()}
