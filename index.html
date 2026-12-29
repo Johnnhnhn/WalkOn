@@ -1436,7 +1436,6 @@ async function openLBAdmin(){
   loadFbAdmin();
   loadSkinReqAdmin();
   loadHofAdmin();
-  loadVoteAdmin();
   loadRsAdmin();
   try{
     const rows=await sbGet("lb_daily?day=eq."+TODAY+"&select=device,name,score&order=score.desc&limit=100");
