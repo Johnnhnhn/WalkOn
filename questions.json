@@ -2116,5 +2116,84 @@
       "heisman": "Louisville",
       "counts": {}
     }
+  ],
+  "2026-12-30": [
+    {
+      "q": "Name a College Football Stadium With a Capacity of Over 80,000",
+      "kind": "team",
+      "common": "Michigan Stadium|The Big House, Ohio Stadium|The Horseshoe, Beaver Stadium, Neyland Stadium, Tiger Stadium",
+      "fcs": "Kyle Field, Bryant–Denny Stadium|Bryant-Denny, Rose Bowl|Rose Bowl Stadium, Sanford Stadium",
+      "mid": "Darrell K Royal–Texas Memorial Stadium|DKR|Texas Memorial Stadium|Darrell K Royal, Ben Hill Griffin Stadium|The Swamp, Gaylord Family Oklahoma Memorial Stadium|Oklahoma Memorial Stadium|Gaylord",
+      "p4": "Jordan-Hare Stadium|Jordan Hare, Memorial Stadium (Clemson)|Clemson Memorial Stadium",
+      "heisman": "Memorial Stadium (Nebraska)|Nebraska Memorial Stadium",
+      "counts": {},
+      "hdesc": "Home of a famous sellout streak that began in 1962"
+    },
+    {
+      "q": "Name an FBS Team That Has Played in the Sun Belt Conference",
+      "kind": "team",
+      "common": "Appalachian State|App State|App St|Appalachian St, Troy, Coastal Carolina|Coastal, James Madison|JMU, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette",
+      "fcs": "Arkansas State|ARKST, Georgia Southern|GA Southern, Marshall, Southern Miss|Southern Mississippi, Old Dominion|ODU, South Alabama|USA, Texas State|Texas St|TXST",
+      "mid": "Georgia State|Georgia St, Louisiana–Monroe|ULM|Louisiana Monroe, Louisiana Tech|La tech",
+      "p4": "Western Kentucky|WKU, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, North Texas|UNT, Florida Atlantic|FAU, FIU|Florida International, Idaho, New Mexico State|NMST|New Mexico St",
+      "heisman": "Utah State|Utah St",
+      "counts": {},
+      "hdesc": "Played Sun Belt football in 2003 and 2004 before leaving for the WAC"
+    },
+    {
+      "q": "Name a College Football Player Who Won the Biletnikoff Award",
+      "kind": "player",
+      "common": "DeVonta Smith, Jeremiah Smith, Ja'Marr Chase|Chase, Marvin Harrison Jr.|Harrison, Travis Hunter|Hunter, Larry Fitzgerald|Fitzgerald, Calvin Johnson|Johnson, Randy Moss|Moss",
+      "fcs": "Amari Cooper|Cooper, Michael Crabtree|Crabtree, Makai Lemon|Lemon, Justin Blackmon|Blackmon, Golden Tate|Tate, Jerry Jeudy|Jeudy",
+      "mid": "Jordan Addison|Addison, Braylon Edwards, Jalin Hyatt|Hyatt, Brandin Cooks|Cooks, Dede Westbrook|Westbrook",
+      "p4": "Marqise Lee|Lee, Corey Coleman|Coleman, James Washington|Washington, Charles Rogers|Rogers, Terry Glenn|Glenn, Troy Edwards, Josh Reed|Reed, Antonio Bryant|Bryant, Bobby Engram|Engram, Troy Walters|Walters, Mike Hass|Hass",
+      "heisman": "Marcus Harris|Harris",
+      "counts": {},
+      "hdesc": "Wyoming receiver who won the award in 1996"
+    },
+    {
+      "q": "Name a College Football Team That Has an All-Time Winning Percentage Above .600",
+      "kind": "team",
+      "common": "Ohio State|Ohio St|OSU, Alabama|Bama, Notre Dame, Michigan, Oklahoma, Georgia, Texas",
+      "fcs": "USC|Southern California|Southern Cal, LSU|Louisiana State|Louisiana St, Penn State|Pennsylvania State|Pennsylvania St|Penn St, Clemson, Florida State|FSU, Miami (FL)|Miami of Florida|Miami FL|Miami Florida, Tennessee, Florida",
+      "mid": "Nebraska|NEB, Boise State|Boise|Boise St, North Dakota State|NDSU|North Dakota St, Auburn, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Washington",
+      "p4": "Appalachian State|App State|App St|Appalachian St, James Madison|JMU, Coastal Carolina|Coastal, Georgia Southern|GA Southern, Utah",
+      "heisman": "Kennesaw State|Kennesaw St",
+      "counts": {},
+      "hdesc": "Did not play its first football game until 2015"
+    },
+    {
+      "q": "Name a College Football Team That Has an All-Time Winning Percentage Below .400",
+      "kind": "team",
+      "common": "",
+      "fcs": "",
+      "mid": "",
+      "p4": "Charlotte, Georgia State|Georgia St, Kent State|Kent St, UTEP|University of Texas El Paso|Texas El Paso|El Paso",
+      "heisman": "FIU|Florida International",
+      "counts": {},
+      "hdesc": "Miami school that started playing football in 2002"
+    },
+    {
+      "q": "Name a College Football Rivalry That Has Been Played Over 100 Times",
+      "kind": "team",
+      "common": "Michigan Ohio State|The Game|Ohio State Michigan, Navy Army|Army-Navy Game|Army Navy, Texas Oklahoma|Red River Rivalry|Oklahoma Texas, Ole Miss Mississippi State|Egg Bowl|Mississippi State Ole Miss, Alabama Tennessee|Third Saturday in October|Tennessee Alabama, Georgia Georgia Tech|Clean Old-Fashioned Hate|Georgia Tech Georgia, Oklahoma Oklahoma State|Bedlam Series|Oklahoma State Oklahoma, Washington Washington State|Apple Cup|Washington State Washington, Georgia Auburn|Deep South's Oldest Rivalry|Auburn Georgia, Minnesota Wisconsin|Paul Bunyan's Axe|Wisconsin Minnesota, Georgia Florida|World's Largest Outdoor Cocktail Party|Florida Georgia",
+      "fcs": "Oregon Oregon State|Civil War|Oregon State Oregon, Clemson South Carolina|Palmetto Bowl|South Carolina Clemson, Michigan Minnesota|Little Brown Jug|Minnesota Michigan, Texas Texas A&M|Lone Star Showdown|Texas A&M Texas, Pittsburgh West Virginia|Backyard Brawl|West Virginia Pittsburgh, Arizona Arizona State|Territorial Cup|Arizona State Arizona, Stanford California|Big Game|California Stanford, Minnesota Iowa|Floyd of Rosedale|Iowa Minnesota, Purdue Indiana|Old Oaken Bucket|Indiana Purdue, Virginia Tech Virginia|Commonwealth Cup|Virginia Virginia Tech, Michigan Michigan State|Paul Bunyan Trophy|Michigan State Michigan, Utah BYU|Holy War|BYU Utah",
+      "mid": "Kansas Kansas State|Sunflower Showdown|Kansas State Kansas, Missouri Kansas|Border War|Kansas Missouri, North Carolina NC State|Tobacco Road|NC State North Carolina, North Carolina Duke|Victory Bell|Duke North Carolina, LSU Ole Miss|Magnolia Bowl|Ole Miss LSU, Iowa State Kansas State|Farmageddon|Kansas State Iowa State, TCU SMU|Battle for the Iron Skillet|SMU TCU, North Carolina Virginia|South's Oldest Rivalry|Virginia North Carolina, Ohio State Illinois|Battle for Illibuck|Illinois Ohio State, Iowa Wisconsin|Heartland Trophy|Wisconsin Iowa, Penn State Pittsburgh|The Keystone Classic|Pittsburgh Penn State, Washington Oregon|Cascade Clash|Oregon Washington, Cincinnati Miami (OH)|Victory Bell|Miami (OH) Cincinnati, Utah Utah State|Battle of the Brothers|Utah State Utah",
+      "p4": "Tennessee Kentucky|Battle for the Barrel|Kentucky Tennessee, TCU Baylor|The Revivalry|Baylor TCU, Tennessee Vanderbilt|Tennessee-Vanderbilt Rivalry|Vanderbilt Tennessee, Illinois Northwestern|Land of Lincoln Trophy|Northwestern Illinois, NC State Wake Forest|Tobacco Road|Wake Forest NC State, LSU Mississippi State|LSU-Mississippi State Rivalry|Mississippi State LSU, Colorado State Wyoming|Border War|Wyoming Colorado State, Nebraska Kansas|Nebraska-Kansas Rivalry|Kansas Nebraska, New Mexico New Mexico State|Rio Grande Rivalry|New Mexico State New Mexico, Oklahoma Kansas State|Oklahoma-Kansas State Rivalry|Kansas State Oklahoma, Oklahoma Kansas|Oklahoma-Kansas Rivalry|Kansas Oklahoma, Texas Baylor|Texas-Baylor Rivalry|Baylor Texas, North Carolina Wake Forest|Tobacco Road|Wake Forest North Carolina, Washington State Oregon State|Northwest Championship|Oregon State Washington State, USC California|USC-California Rivalry|California USC, Alabama Mississippi State|Battle for Highway 82|Mississippi State Alabama, Texas A&M Baylor|Battle of the Brazos|Baylor Texas A&M, Washington Oregon State|Northwest Championship|Oregon State Washington, Wisconsin Northwestern|Wisconsin-Northwestern Rivalry|Northwestern Wisconsin, Duke Wake Forest|Tobacco Road|Wake Forest Duke, Kansas Iowa State|Kansas-Iowa State Rivalry|Iowa State Kansas, Nebraska Iowa State|Nebraska-Iowa State Rivalry|Iowa State Nebraska, Missouri Iowa State|Telephone Trophy|Iowa State Missouri, Nebraska Missouri|Victory Bell|Missouri Nebraska, Miami (OH) Ohio|Battle of the Bricks|Ohio Miami (OH), USC Stanford|USC-Stanford Rivalry|Stanford USC, Purdue Illinois|Battle for the Purdue Cannon|Illinois Purdue, UTEP New Mexico State|Battle of I-10|New Mexico State UTEP, Washington California|Washington-California Rivalry|California Washington, Oregon Washington State|Northwest Championship|Washington State Oregon, Ohio State Indiana|Ohio State-Indiana Rivalry|Indiana Ohio State, Minnesota Northwestern|Minnesota-Northwestern Rivalry|Northwestern Minnesota",
+      "heisman": "Central Michigan Eastern Michigan|Central Michigan-Eastern Michigan Rivalry|Eastern Michigan Central Michigan",
+      "counts": {},
+      "hdesc": "In-state MAC rivalry between the Chippewas and the Eagles"
+    },
+    {
+      "q": "Name an FCS Team That Has Appeared in the FCS National Championship Game",
+      "kind": "team",
+      "common": "North Dakota State|NDSU|North Dakota St, South Dakota State, Montana State, James Madison|JMU, Appalachian State|App State|App St|Appalachian St, Georgia Southern|GA Southern",
+      "fcs": "Montana, Youngstown State, Sam Houston|Sam Houston State|Sam Houston St|SHTU, Eastern Washington, Delaware, Villanova",
+      "mid": "Richmond, Furman, Marshall, Northern Iowa, Illinois State, Jacksonville State|Jacksonville St|J-State|J st|J State, UMass|Massachusetts|University of Massachusetts",
+      "p4": "Arkansas State|ARKST, Boise State|Boise|Boise St, Colgate, Eastern Kentucky, Florida A&M, Lehigh, Louisiana Tech|La tech, Louisiana–Monroe|ULM|Louisiana Monroe, McNeese, Nevada, Southern Illinois, Stephen F. Austin, Towson, Western Carolina, Western Kentucky|WKU",
+      "heisman": "Idaho State",
+      "counts": {},
+      "hdesc": "Won the 1981 national title"
+    }
   ]
 }
