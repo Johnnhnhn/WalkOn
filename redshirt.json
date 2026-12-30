@@ -245,5 +245,16 @@
     "p4": "Arizona State|Arizona St|ASU, Arkansas State|ARKST, California|Cal, Delaware, Illinois, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Marshall, Middle Tennessee|MTSU|Middle Tennessee St|Middle Tennessee State, Minnesota, Nevada, North Carolina|UNC, North Dakota State|State, North Texas|UNT, TCU|Texas Christian, UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas",
     "heisman": "Rutgers",
     "counts": {}
+  },
+  "2026-12-30": {
+    "q": "Name an FCS School That Has Won a Conference Championship Since 2000",
+    "kind": "team",
+    "common": "North Dakota State|NDSU|North Dakota St, South Dakota State, Montana State, Montana, James Madison|JMU, Harvard, Sam Houston|Sam Houston State|Sam Houston St|SHTU, Appalachian State|App State|App St|Appalachian St",
+    "fcs": "Georgia Southern|GA Southern, Eastern Washington, Villanova, Yale, Jackson State, South Dakota, Delaware, Richmond, Furman, Northern Iowa, Youngstown State, Tarleton State, Princeton, Dartmouth",
+    "mid": "Jacksonville State|Jacksonville St|J-State|J st|J State, Kennesaw State|Kennesaw St, Coastal Carolina|Coastal, UC Davis, Weber State, Sacramento State|Sacramento St|SAC State|SACST, Florida A&M, Grambling State, Southern, Wofford, William & Mary, Chattanooga, Illinois State, New Hampshire, Penn, Lehigh, Holy Cross, Colgate, Liberty, Incarnate Word, Southeast Missouri State, Central Arkansas, North Carolina A&T, North Carolina Central, South Carolina State, Alcorn State, Mercer",
+    "p4": "Abilene Christian, Alabama A&M, Alabama State, Albany, Austin Peay, Bethune-Cookman, Bryant, Cal Poly, Central Connecticut, Charleston Southern, Columbia, Davidson, Dayton, Delaware State, Drake, Duquesne, Eastern Illinois, Eastern Kentucky, Elon, Fordham, Gardner-Webb, Hampton, Howard, Idaho, Indiana State, Iona, Jacksonville, La Salle, Lafayette, Lindenwood, Maine, Marist, McNeese, Missouri State|Missouri St, Monmouth, Morehead State, Morgan State, Murray State, Nicholls, Norfolk State, North Dakota, Northeastern, Northern Arizona, Northern Colorado, Northwestern State, Portland State, Prairie View A&M, Rhode Island, Robert Morris, Sacred Heart, Saint Francis, Saint Peter's, Samford, San Diego, Southeastern Louisiana, Southern Illinois, Southern Utah, St. Thomas, Stephen F. Austin, Stony Brook, Tennessee State, Tennessee Tech, Texas State|Texas St|TXST, The Citadel, Towson, UMass|Massachusetts|University of Massachusetts, UT Martin, Wagner, Western Carolina, Western Illinois, Western Kentucky|WKU",
+    "heisman": "Butler",
+    "counts": {},
+    "hdesc": "Indianapolis school that shared the Pioneer League title in 2009"
   }
 }
