@@ -2260,5 +2260,78 @@
       "heisman": "UCF|University of Central Florida|Central Florida",
       "counts": {}
     }
+  ],
+  "2027-01-01": [
+    {
+      "q": "Name a team (Past or Present FBS membership) that has played in the Rose Bowl",
+      "kind": "team",
+      "common": "USC|Southern California|Southern Cal, Michigan, Ohio State|Ohio St|OSU, Alabama|Bama, UCLA|University of California Los Angeles|Los Angeles, Oregon, Wisconsin, Washington, Penn State|Pennsylvania State|Pennsylvania St|Penn St|PSU, Nebraska|NEB",
+      "fcs": "Iowa, Michigan State|Mich St|Michigan St, Illinois, Oklahoma, Texas, Georgia, Minnesota, Tennessee, Notre Dame|ND, Purdue, Indiana|IU, Northwestern, Arizona State|Arizona St|ASU, Oregon State|Oregon St, Washington State|Washington St, California|Cal",
+      "mid": "Navy, Tulane, SMU|Southern Methodist, TCU|Texas Christian, Miami (FL)|Miami of Florida|Miami FL|Miami Florida|Miami|UM, Georgia Tech|GT, Duke, Pittsburgh|Pitt, Utah, Florida State|FSU, Stanford",
+      "p4": "Brown|BRWN, Penn|PENN, Harvard|HARV, Columbia|COL, Washington & Jefferson, Mare Island Marines, Camp Lewis Army",
+      "heisman": "Great Lakes Navy",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team whose primary colour is orange",
+      "kind": "team",
+      "common": "Auburn, Clemson, Tennessee, Texas, Florida, Miami (FL)|Miami of Florida|Miami FL|Miami Florida|Miami|UM, Illinois, Boise State|State",
+      "fcs": "Oklahoma State|OKST|Oklahoma St, Oregon State|Oregon St, Bowling Green, Sam Houston|Houston, Syracuse",
+      "mid": "Bucknell|BUCK, Campbell|CAMP, Mercer|MER, Princeton|PRIN",
+      "p4": "Morgan State|MORG, Idaho State|State|ISU, Florida A&M|A&M|FAMU",
+      "heisman": "UT Rio Grande Valley|UTRGV",
+      "counts": {}
+    },
+    {
+      "q": "Name a college football team (FBS OR FCS) whose nickname is the Wildcats",
+      "kind": "team",
+      "common": "Arizona, Kansas State|K-State|Kansas St|K St|K state, Kentucky, Northwestern",
+      "fcs": "Villanova|VILL, New Hampshire|UNH",
+      "mid": "Davidson|DAV, Weber State|WEB",
+      "p4": "Bethune-Cookman|Bethune Cookman|BCU",
+      "heisman": "Abilene Christian|ACU",
+      "counts": {}
+    },
+    {
+      "q": "Name a Heisman Trophy winner who played for a school in Florida",
+      "kind": "player",
+      "common": "Tim Tebow|Tebow, Jameis Winston|Winston",
+      "fcs": "Steve Spurrier|Spurrier, Vinny Testaverde|Testaverde",
+      "mid": "Chris Weinke|Weinke, Gino Torretta|Torretta",
+      "p4": "Charlie Ward|Ward",
+      "heisman": "Danny Wuerffel|Wuerffel",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team located in the state of Ohio",
+      "kind": "team",
+      "common": "Ohio State|Ohio St|OSU, Cincinnati|Cinci",
+      "fcs": "Miami (OH)|Miami of Ohio|Miami OH|Miami Ohio, Toledo, Akron",
+      "mid": "Bowling Green, Kent State|Kent St",
+      "p4": "Ohio, Dayton|DAY",
+      "heisman": "Youngstown State|State|YSU",
+      "counts": {}
+    },
+    {
+      "q": "Name a college football team (FBS membership at some point) that has played in the Cotton Bowl",
+      "kind": "team",
+      "common": "Texas, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Arkansas, Alabama|Bama, Notre Dame|ND, Ohio State|Ohio St|OSU, LSU|Louisiana State|Louisiana St, Ole Miss|Mississippi",
+      "fcs": "Tennessee, TCU|Texas Christian, Houston, Nebraska|NEB, Penn State|Pennsylvania State|Pennsylvania St|Penn St|PSU, SMU|Southern Methodist, Missouri|Mizzou|MIZ, Oklahoma State|OKST|Oklahoma St, Texas Tech|Tx Tech, Rice, Oklahoma, Kansas State|K-State|Kansas St|K St|K state",
+      "mid": "USC|Southern California|Southern Cal, Baylor, Georgia, Michigan State|Mich St|Michigan St, Miami (FL)|Miami of Florida|Miami FL|Miami Florida|Miami|UM, Boston College|BC, UCLA|University of California Los Angeles|Los Angeles, Auburn, Syracuse, Georgia Tech|GT, Navy, Clemson, Colorado, Duke, Maryland, Pittsburgh|Pitt, Kentucky, Air Force",
+      "p4": "BYU|Brigham Young, Florida State|FSU, Oregon, Mississippi State|MSST|Mississippi St, Western Michigan|WMU, Memphis, Florida, Cincinnati|Cinci, Tulane, Marquette|Golden Eagles, Saint Mary's (CA)|Saint Marys|Gaels|Saint Mary's|St. Mary's, Randolph Field|Randolph Field Ramblers|Randolph Field Bombers",
+      "heisman": "Fordham|Rams",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team who has beaten Georgia since 2019",
+      "kind": "team",
+      "common": "LSU|Louisiana State|Louisiana St, Alabama|Bama",
+      "fcs": "Florida, Ole Miss|Mississippi",
+      "mid": "Notre Dame|ND",
+      "p4": "Auburn",
+      "heisman": "South Carolina",
+      "counts": {}
+    }
   ]
 }
+
