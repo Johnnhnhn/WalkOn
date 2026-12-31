@@ -265,5 +265,15 @@
     "p4": "Arizona, Arkansas, Colorado, Idaho|UI, Illinois, Indiana|IU, Iowa, Kansas|KU, Kentucky, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Mississippi, Nevada, New Mexico, New York, North Carolina|UNC, Oklahoma, South Carolina, Tennessee, West Virginia, Wisconsin",
     "heisman": "Massachusetts|UMass",
     "counts": {}
+  },
+  "2027-01-01": {
+    "q": "Name an FBS team that has won a national championship in the 1990s or 2000s",
+    "kind": "team",
+    "common": "Alabama|Bama, Ohio State|Ohio St|OSU, Michigan, USC|Southern California|Southern Cal",
+    "fcs": "Florida State|FSU, Nebraska|NEB, Oklahoma, LSU|Louisiana State|Louisiana St",
+    "mid": "Miami (FL)|Miami of Florida|Miami FL|Miami Florida|Miami|UM, Washington, Florida, Tennessee",
+    "p4": "Colorado, Georgia Tech|GT",
+    "heisman": "Texas",
+    "counts": {}
   }
 }
