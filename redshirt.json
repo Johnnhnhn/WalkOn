@@ -249,12 +249,21 @@
   "2026-12-30": {
     "q": "Name an FCS School That Has Won a Conference Championship Since 2000",
     "kind": "team",
-    "common": "North Dakota State|NDSU|North Dakota St, South Dakota State, Montana State, Montana, James Madison|JMU, Harvard, Sam Houston|Sam Houston State|Sam Houston St|SHTU, Appalachian State|App State|App St|Appalachian St",
-    "fcs": "Georgia Southern|GA Southern, Eastern Washington, Villanova, Yale, Jackson State, South Dakota, Delaware, Richmond, Furman, Northern Iowa, Youngstown State, Tarleton State, Princeton, Dartmouth",
-    "mid": "Jacksonville State|Jacksonville St|J-State|J st|J State, Kennesaw State|Kennesaw St, Coastal Carolina|Coastal, UC Davis, Weber State, Sacramento State|Sacramento St|SAC State|SACST, Florida A&M, Grambling State, Southern, Wofford, William & Mary, Chattanooga, Illinois State, New Hampshire, Penn, Lehigh, Holy Cross, Colgate, Liberty, Incarnate Word, Southeast Missouri State, Central Arkansas, North Carolina A&T, North Carolina Central, South Carolina State, Alcorn State, Mercer",
-    "p4": "Abilene Christian, Alabama A&M, Alabama State, Albany, Austin Peay, Bethune-Cookman, Bryant, Cal Poly, Central Connecticut, Charleston Southern, Columbia, Davidson, Dayton, Delaware State, Drake, Duquesne, Eastern Illinois, Eastern Kentucky, Elon, Fordham, Gardner-Webb, Hampton, Howard, Idaho, Indiana State, Iona, Jacksonville, La Salle, Lafayette, Lindenwood, Maine, Marist, McNeese, Missouri State|Missouri St, Monmouth, Morehead State, Morgan State, Murray State, Nicholls, Norfolk State, North Dakota, Northeastern, Northern Arizona, Northern Colorado, Northwestern State, Portland State, Prairie View A&M, Rhode Island, Robert Morris, Sacred Heart, Saint Francis, Saint Peter's, Samford, San Diego, Southeastern Louisiana, Southern Illinois, Southern Utah, St. Thomas, Stephen F. Austin, Stony Brook, Tennessee State, Tennessee Tech, Texas State|Texas St|TXST, The Citadel, Towson, UMass|Massachusetts|University of Massachusetts, UT Martin, Wagner, Western Carolina, Western Illinois, Western Kentucky|WKU",
-    "heisman": "Butler",
-    "counts": {},
-    "hdesc": "Indianapolis school that shared the Pioneer League title in 2009"
+    "common": "Appalachian State|State, James Madison|Madison, Montana|MONT, North Dakota State|State",
+    "fcs": "Villanova|VILL, Delaware, Richmond|RICH, Holy Cross|HC",
+    "mid": "Harvard|HARV, Princeton|PRIN, Penn|PENN, Dartmouth|DART",
+    "p4": "Abilene Christian|ACU, Alabama A&M|AAMU, Alabama State|ALST, Albany|ALB, Alcorn State|Alcorn|ALCN, Austin Peay|APSU, Bethune-Cookman|Bethune Cookman|BCU, Bryant|BRY, Butler|BUT, Cal Poly|CP, Central Arkansas|UCA, Central Connecticut|CCSU, Charleston Southern|CHSO, Chattanooga|UTC, Coastal Carolina|Coastal, Colgate|COLG, Columbia|COL, Davidson|DAV, Dayton|DAY, Delaware State|DSU, Drake|DRKE, Duquesne|DUQ, Eastern Illinois|EIU, Eastern Kentucky|Kentucky, Eastern Washington|Washington, Elon|ELON, Florida A&M|A&M, Fordham|Rams, Furman|FUR, Gardner-Webb|Gardner Webb|GWU, Georgia Southern|Southern, Grambling State|Grambling|GRAM, Hampton|HAMP, Howard|HOW, Idaho|UI, Illinois State|ILST, Incarnate Word|UIW, Indiana State|INST, Iona, Jackson State|JSU2, Jacksonville, Jacksonville State|Jacksonville St|J-State|J st|J State, Kennesaw State|Kennesaw St, La Salle, Lafayette|LAF, Lehigh|LEH, Liberty, Lindenwood|LIN, Maine|ME, Marist|MRST, McNeese|MCN, Mercer|MER, Missouri State|Missouri St, Monmouth|MONM, Montana State|State, Morehead State|MORE, Morgan State|MORG, Murray State|MURR, New Hampshire|UNH, Nicholls|NICH, Norfolk State|NSU, North Carolina A&T, North Carolina Central, North Dakota|UND, Northeastern, Northern Arizona|NAU, Northern Colorado|UNCO, Northern Iowa|UNI, Northwestern State|NSU2, Portland State|PSU2, Prairie View A&M|Prairie View|PVAM, Rhode Island|URI, Robert Morris|RMU, Sacramento State|Sacramento St|SAC State|SACST, Sacred Heart|SHU, Saint Francis|SFU|St. Francis, Saint Peter's, Sam Houston|Houston, Samford|SAM, San Diego|USD, South Carolina State, South Dakota|SDAK, South Dakota State|State, Southeast Missouri State|Southeast Missouri|SEMO, Southeastern Louisiana|SELA, Southern|SOU, Southern Illinois|Illinois, Southern Utah|SUU, St. Thomas|STT, Stephen F. Austin|SFA, Stony Brook|SBU, Tarleton State|TAR, Tennessee State|TNST, Tennessee Tech, Texas State|Texas St|TXST, The Citadel|CIT, Towson|TOW, UC Davis|UCD, UMass|Massachusetts|University of Massachusetts, UT Martin|Tennessee-Martin|UTM, Wagner|WAG, Weber State|WEB, Western Carolina|WCU, Western Illinois|WIU, Western Kentucky|Kentucky, William & Mary|William and Mary, Wofford|WOF, Youngstown State|State",
+    "heisman": "Yale|YALE",
+    "counts": {}
+  },
+  "2026-12-31": {
+    "q": "Name a state that has more than one FBS team",
+    "kind": "team",
+    "common": "Alabama|Bama, California|Cal, Florida, Ohio",
+    "fcs": "Texas, Michigan, Georgia, Pennsylvania",
+    "mid": "Oregon, Washington, Virginia|UVA, Utah",
+    "p4": "Arizona, Arkansas, Colorado, Idaho|UI, Illinois, Indiana|IU, Iowa, Kansas|KU, Kentucky, Louisiana|UL-Lafayette|ULL|Louisiana Lafayette|UL Lafayette, Mississippi, Nevada, New Mexico, New York, North Carolina|UNC, Oklahoma, South Carolina, Tennessee, West Virginia, Wisconsin",
+    "heisman": "Massachusetts|UMass",
+    "counts": {}
   }
 }
