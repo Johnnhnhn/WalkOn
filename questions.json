@@ -2332,6 +2332,77 @@
       "heisman": "South Carolina",
       "counts": {}
     }
+  ],
+  "2027-01-02": [
+    {
+      "q": "Name an FBS team that has played in the Gator Bowl",
+      "kind": "team",
+      "common": "Florida, Georgia, Tennessee, Michigan, Ohio State|Ohio St|OSU, Alabama|Bama, Texas, Notre Dame|ND, Clemson, LSU|Louisiana State|Louisiana St",
+      "fcs": "Auburn, Penn State|Pennsylvania State|Pennsylvania St|Penn St|PSU, Oklahoma, Florida State|FSU, Ole Miss|Mississippi, Kentucky, Iowa, Nebraska|NEB, Michigan State|Mich St|Michigan St, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, South Carolina, Stanford, Maryland, Indiana|IU",
+      "mid": "Georgia Tech|GT, Miami (FL)|Miami of Florida|Miami FL|Miami Florida|Miami|UM, Louisville, Oklahoma State|OKST|Oklahoma St, Northwestern, Pittsburgh|Pitt, North Carolina|UNC, NC State|NCST|North Carolina State|North Carolina St, West Virginia, Mississippi State|MSST|Mississippi St, Duke, Virginia|UVA, Arkansas, Syracuse, Texas Tech|Tx Tech|TTU, Rutgers, Baylor",
+      "p4": "Air Force, Colorado, Missouri|Mizzou|MIZ, Tulsa, Vanderbilt|Vandy, Virginia Tech|Va Tech|VT, Wake Forest|Wake",
+      "heisman": "Wyoming",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team whose nickname is a water based",
+      "kind": "team",
+      "common": "Florida, Oregon, Alabama|Bama, Navy",
+      "fcs": "Maryland, Tulane, Oregon State|Oregon St, Utah State|Utah St",
+      "mid": "Delaware, East Carolina|ECU, Stony Brook|SBU, Wagner|WAG, Maine|ME",
+      "p4": "LIU|LIU, Youngstown State|State|YSU",
+      "heisman": "Mercyhurst|MERC",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team located in the state of Texas",
+      "kind": "team",
+      "common": "Texas, Texas A&M|Texas AM|Texas A and M|TAMU|TXAM, Baylor, TCU|Texas Christian",
+      "fcs": "Houston, SMU|Southern Methodist, Texas Tech|Tx Tech|TTU",
+      "mid": "Rice, North Texas|UNT, Texas State|Texas St|TXST",
+      "p4": "Sam Houston|Houston, UTEP|University of Texas El Paso|Texas El Paso|El Paso",
+      "heisman": "UTSA|university of texas san antonio|San Antonio",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS team located in the Pacific time zone",
+      "kind": "team",
+      "common": "USC|Southern California|Southern Cal, UCLA|University of California Los Angeles|Los Angeles, Oregon, Washington",
+      "fcs": "Stanford, California|Cal, Washington State|Washington St",
+      "mid": "Oregon State|Oregon St, Fresno State|Fresno St, San Diego State|SDSU|San Diego St, Nevada",
+      "p4": "UNLV|University of Nevada Las Vegas|Las Vegas|Nevada Las Vegas, San Jose State|SJST|San Jose St",
+      "heisman": "Sacramento State|Sacramento St|SAC State|SACST",
+      "counts": {}
+    },
+    {
+      "q": "Name a Heisman Trophy winner who played at a Big Ten school",
+      "kind": "player",
+      "common": "Archie Griffin|Griffin, Eddie George|George, Charles Woodson|Woodson, Desmond Howard|Howard",
+      "fcs": "Troy Smith|Smith, Ron Dayne|Dayne, Tom Harmon|Harmon, Alan Ameche|Ameche",
+      "mid": "Howard Cassady|Cassady, Vic Janowicz|Janowicz, Les Horvath|Horvath, Nile Kinnick|Kinnick",
+      "p4": "Jay Berwanger|Berwanger, Fernando Mendoza|Mendoza, Jeremiah Smith|Smith",
+      "heisman": "Bruce Smith|Smith",
+      "counts": {}
+    },
+    {
+      "q": "Name an FCS team located in the state of Texas",
+      "kind": "team",
+      "common": "Lamar|LAM, Stephen F. Austin|SFA, Abilene Christian|ACU",
+      "fcs": "Texas Southern|TSU, Prairie View A&M|Prairie View|PVAM|PVAMU, Incarnate Word|UIW",
+      "mid": "UT Rio Grande Valley|UTRGV, East Texas A&M",
+      "p4": "Houston Christian|HCU",
+      "heisman": "Tarleton State|TAR",
+      "counts": {}
+    },
+    {
+      "q": "Name an FBS or FCS team whose nickname is the Bulldogs",
+      "kind": "team",
+      "common": "Georgia, Mississippi State|MSST|Mississippi St, Fresno State|Fresno St, Louisiana Tech|La tech|LT",
+      "fcs": "Butler|BUT, Yale|YALE, Samford|SAM, The Citadel|CIT",
+      "mid": "Drake|DRKE, Bryant|BRY, Alabama A&M|AAMU",
+      "p4": "South Carolina State",
+      "heisman": "Gardner-Webb|Gardner Webb|GWU",
+      "counts": {}
+    }
   ]
 }
-
