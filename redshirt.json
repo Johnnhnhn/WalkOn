@@ -275,5 +275,15 @@
     "p4": "Colorado, Georgia Tech|GT",
     "heisman": "Texas",
     "counts": {}
+  },
+  "2027-01-02": {
+    "q": "Name an FBS or FCS team located in the state of Georgia or Alabama",
+    "kind": "team",
+    "common": "Alabama|Bama, Auburn, Georgia, Georgia Tech|GT",
+    "fcs": "Georgia Southern|Southern|GSU, Jacksonville State|Jacksonville St|J-State|J st|J State|JSU, Troy, South Alabama|USA",
+    "mid": "Georgia State|Georgia St|GSU, Kennesaw State|Kennesaw St|KSU, Samford|SAM, UAB|University of Alabama at Birmingham|Alabama Birmingham|Alabama-Birmingham",
+    "p4": "Alabama A&M|AAMU, Alabama State|ALST|ASU, Mercer|MER, North Alabama|UNA",
+    "heisman": "West Georgia|UWG",
+    "counts": {}
   }
 }
